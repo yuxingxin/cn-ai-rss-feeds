@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kimi 官方博客 &amp; 开放平台动态</title>
+    <link>https://www.kimi.com/blog/</link>
+    <description>月之暗面（Moonshot AI / Kimi）研究博客、K 系列模型发布与开放平台更新日志。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 31 Oct 2026 16:00:00 GMT</lastBuildDate>
+    <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_kimi.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kimi 开放平台：托管智能体新增 GitHub 仓库资源</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=202611-942e4554</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=202611-942e4554</guid>
+      <pubDate>Sat, 31 Oct 2026 16:00:00 GMT</pubDate>
+      <description>创建会话或触发器时，可以挂载公开或私有 GitHub 仓库，并指定分支、完整 commit SHA 和挂载路径。智能体可以直接读取代码、修改文件并运行测试，适用于代码审查、问题修复和代码迁移等任务。 仓库绑定 ： SessionResource 新增 github repository 类型，默认每个会话最多绑定 4 个仓库；仓库绑定在会话创建后不能新增、修改或删除，响应包含 created at 和 updated at 配置校验 ：创建或更新时同步拒绝非法 URL、checkout 或挂载路径、路径冲突、重复仓库 URL 及不支持自动挂载的自托管环境；重复 URL 和路径冲突返回字段级错误 Repo skills ：仓库首次准备就绪后可以发现其中的 SKILL.md ；正常 resume 不重新扫描，Repo skills 之间以及 Repo skill 与 attached skill…</description>
+      <content:encoded><![CDATA[<h3>托管智能体新增 GitHub 仓库资源</h3>
+<p>创建会话或触发器时，可以挂载公开或私有 GitHub 仓库，并指定分支、完整 commit SHA 和挂载路径。智能体可以直接读取代码、修改文件并运行测试，适用于代码审查、问题修复和代码迁移等任务。</p>
+<ul>
+<li><strong>仓库绑定</strong>：<code>SessionResource</code> 新增 <code>github_repository</code> 类型，默认每个会话最多绑定 4 个仓库；仓库绑定在会话创建后不能新增、修改或删除，响应包含 <code>created_at</code> 和 <code>updated_at</code></li>
+<li><strong>配置校验</strong>：创建或更新时同步拒绝非法 URL、checkout 或挂载路径、路径冲突、重复仓库 URL 及不支持自动挂载的自托管环境；重复 URL 和路径冲突返回字段级错误</li>
+<li><strong>Repo skills</strong>：仓库首次准备就绪后可以发现其中的 <code>SKILL.md</code>；正常 resume 不重新扫描，Repo skills 之间以及 Repo skill 与 attached skill 同名时可以共存，并通过不同路径区分</li>
+<li><strong>工作区恢复</strong>：正常 checkpoint resume 保留未提交修改和本地 commit，不重新 clone；fresh sandbox 按首次成功检出的 commit 重建，未进入持久 checkpoint 的修改不能恢复</li>
+<li><strong>准备错误</strong>：<code>SessionErrorType</code> 新增仓库认证、检出、权限、仓库不存在和克隆失败 5 类错误，用于报告仓库异步准备失败</li>
+</ul>
+<p>详见 <a href="https://platform.kimi.com/docs/hosted-agents/github.md">GitHub 仓库使用指南</a>。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
+      <title>Kimi 开放平台：托管智能体新增项目 Webhook</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=202611-c99ded1b</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=202611-c99ded1b</guid>
+      <pubDate>Sat, 31 Oct 2026 15:59:00 GMT</pubDate>
+      <description>项目内资源变更提交成功后，可以向配置的 HTTPS 地址发送签名事件通知，用于更新业务状态、处理待办或响应异常。 事件订阅 ：覆盖会话与子线程、凭据库与凭据、智能体、触发器、运行记录、执行环境和记忆库 7 类共 35 种事件；每个项目最多保存 32 个 Webhook，新配置默认禁用 配置管理 ：支持创建、查询、更新、启停、删除配置和轮换签名密钥；完整 signing secret 仅在创建或轮换时返回 安全处理 ：遵循 Standard Webhooks 签名规范；接收方应验证签名和时间戳，按事件 ID 去重，并在可靠接收后返回 2xx 投递规则 ：事件可能重复或乱序，每个事件与目标的组合最多尝试 3 次，单次请求超时为 10 秒；24 小时窗口内的最终失败任务数超过 20 时，平台自动禁用对应配置 状态核对 ：通知不包含完整资源快照，也不保证完整变化历史；收到通知后可以通过资源 API 查询详情和最新状态 详见 项目…</description>
+      <content:encoded><![CDATA[<h3>托管智能体新增项目 Webhook</h3>
+<p>项目内资源变更提交成功后，可以向配置的 HTTPS 地址发送签名事件通知，用于更新业务状态、处理待办或响应异常。</p>
+<ul>
+<li><strong>事件订阅</strong>：覆盖会话与子线程、凭据库与凭据、智能体、触发器、运行记录、执行环境和记忆库 7 类共 35 种事件；每个项目最多保存 32 个 Webhook，新配置默认禁用</li>
+<li><strong>配置管理</strong>：支持创建、查询、更新、启停、删除配置和轮换签名密钥；完整 <code>signing_secret</code> 仅在创建或轮换时返回</li>
+<li><strong>安全处理</strong>：遵循 Standard Webhooks 签名规范；接收方应验证签名和时间戳，按事件 ID 去重，并在可靠接收后返回 2xx</li>
+<li><strong>投递规则</strong>：事件可能重复或乱序，每个事件与目标的组合最多尝试 3 次，单次请求超时为 10 秒；24 小时窗口内的最终失败任务数超过 20 时，平台自动禁用对应配置</li>
+<li><strong>状态核对</strong>：通知不包含完整资源快照，也不保证完整变化历史；收到通知后可以通过资源 API 查询详情和最新状态</li>
+</ul>
+<p>详见 <a href="https://platform.kimi.com/docs/hosted-agents/webhooks.md">项目 Webhook 使用指南</a>。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
+      <title>Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence</title>
+      <link>https://www.kimi.com/en/blog/kimi-k3-1-pro</link>
+      <guid isPermaLink="true">https://www.kimi.com/en/blog/kimi-k3-1-pro</guid>
+      <pubDate>Fri, 23 Oct 2026 16:00:00 GMT</pubDate>
+      <description>Introducing Kimi K3.1 Pro, our most capable 3T-class open-weight model with 1M-token context and major advances in coding, 3D modeling, and financial research.</description>
+      <content:encoded><![CDATA[<h3>Introducing Kimi K3.1 Pro</h3>
+<p>We&#39;re introducing Kimi K3.1 Pro , the first model in our new K3.1 series and our most capable 3T-class open-weight model to date, with a 1-million-token context window. It delivers substantial improvements across coding, 3D creation, financial research, and other agentic capabilities.</p>
+<p>We are also releasing Kimi K3.1 Pro Highspeed , which delivers 2-3× the speed of K3.1 Pro for more responsive interactions.</p>
+<p>Kimi K3.1 Pro and Kimi K3.1 Pro Highspeed are available today on Kimi.com , Kimi Work , Kimi Code , and the Kimi API . The full model weights will be released by Nov 4.</p>
+<h3>Advancing the Frontier of Open Intelligence</h3>
+<p>Kimi K3.1 Pro is a post-trained version of Kimi K3, with substantially larger post-training compute. To enable large-scale joint RL across hundreds of downstream domains , we optimized every layer of the stack — the RL framework, long-context inference, training efficiency, sandbox infrastructure, rollout scheduling, and a shared platform for environment quality checks — so that each increment of RL compute delivers stable, predictable returns. As a result, K3.1 Pro achieves consistent gains in every domain.</p>
+<p>Across coding, agentic, and knowledge benchmarks, K3.1 Pro matches or approaches the strongest proprietary models. On Terminal-Bench 4.0 , which evaluates coding agents on realistic, resource-constrained terminal tasks using strict task-specific tests, K3.1 Pro scores 65.7%, ahead of GPT-6 Astra (58.2%) and narrowly behind Claude Opus 5.5 (66.4%) . And on Kimi Code Bench 3.0 Long-horizon , our internal benchmark that tests coding agents&#39; multi-step execution, tool use, and end-to-end problem solving across diverse engineering domains, K3.1 Pro scores 61.2% , above K3&#39;s 55.95% .</p>
+<h3>Coding</h3>
+<p>K3.1 Pro covers the full range of coding work, from quick fixes in real codebases to full-project builds. It also brings a more considered visual style to games and web experiences, and knows how to build them with the right tools.</p>
+<p>K3.1 Pro works effectively across game engines such as Unity, Unreal Engine, and Godot , combining them with web search and 3D generation to create complete experiences. Its front-end pages, interactive Three.js scenes, and 3D assets show stronger composition, typography, animation, and polish. The examples below were created end to end by K3.1 Pro:</p>
+<p>K3.1 Pro&#39;s long-horizon coding capabilities are also strengthened through large-scale reinforcement learning. In one internal test, it built a human walking dynamics simulator with integrated training and evaluation pipelines on top of human-atlas , an open-source anatomical model of the human body comprising 296 skeletal components, including cartilage, and 402 muscle components. Across 167 missions and 420 independent reviews, it analyzed experimental results, diagnosed problems, and iteratively refined the walking controller, enabling the simulated human to go from collapsing within seconds to walking continuously with alternating strides for 11.2 seconds. When reward shaping failed to improve arm motion, K3.1 Pro did not simply keep adjusting the reward: it ran open-loop probes of the simulator&#39;s dynamics, identified and corrected 36 errors in shoulder-muscle moment-arm calculations, and then retrained the controller.</p>
+<h3>3D Modeling and Design</h3>
+<p>K3.1 Pro is strong at 3D creation and spatial reasoning. On BenchCAD , which tests 3D reconstruction from multi-view renderings through CAD code generation, K3.1 Pro scores 92.7% with tools , approaching the performance of Claude Opus 5.5 (96.2%) and GPT-6 Astra (95.9%) . From a text brief, sketch, or reference image, it can infer shape, proportions, and spatial relationships to create usable 3D models. It also has a stronger grasp of existing asset libraries and model collections.</p>
+<p>K3.1 Pro particularly excels at parametric modeling, from mechanical parts and architectural models to configurable products and custom furniture. Without MCP connectors, it can write and run scripts for tools like Blender and CAD software to build and refine assets, edit components, and adjust geometry, materials, and scene layout.</p>
+<p>Below are examples of 3D assets K3.1 Pro created for brand films, games, and interactive web experiences:</p>
+<p>3D Make is now live on kimi.com and the Kimi app — preview and edit your 3D models online, download them ready for 3D printing, or export them as videos or Live Photos to share anywhere.</p>
+<h3>Finance</h3>
+<p>With stronger reasoning and agentic capability, K3.1 Pro is capable of end-to-end delivery of complete financial workflows. K3.1 Pro achieves state-of-the-art results on OfficeQA Pro v2 (64.4), which tests complex fiscal data analysis over real financial documents through retrieval, cross-document verification, and multi-step numerical reasoning. K3.1 Pro also improves over K3 on Frontier Finance, which measures support for complete investment workflows from screening to profitability analysis.</p>
+<p>K3.1 Pro also improves significantly across all our internal finance benchmarks:</p>
+<ul>
+<li>Financial Modeling evaluates formula linkage, financial logic, and final workbook quality in real-world modeling tasks. K3.1 Pro improves on K3 by 7.2 points.</li>
+<li>Financial Research evaluates whether models can produce auditable research under evidence and cutoff constraints. K3.1 Pro improves on K3 by 11.6 points.</li>
+<li>Business Operation evaluates long-horizon management and decision-making in a simulated business environment. K3.1 Pro achieves about 4.2× K3&#39;s performance.</li>
+</ul>
+<p>Financial analysis and investment research demand a high degree of factual accuracy. To address this, we made targeted improvements to K3.1 Pro&#39;s factual accuracy on real-world tasks and challenging prompts. On Kimi Hallu Bench Hard bench, an internal benchmark designed to stress-test factual accuracy, its claim-level hallucination rate fell from 23.4% for K3 to 8.3%, while the share of responses containing at least one factual error was just 42.4% of its predecessor&#39;s rate. (The evaluation is a stres…</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>研究博客</category>
+    </item>
+    <item>
+      <title>Kimi 开放平台：Batch API 支持 Kimi K3.1 Pro 与 Kimi K3</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=202610-2c88d185</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=202610-2c88d185</guid>
+      <pubDate>Wed, 30 Sep 2026 16:00:00 GMT</pubDate>
+      <description>Batch API 批量推理新增支持 kimi k3.1 pro 和 kimi k3 模型（此前仅支持 kimi k2.7 code 与 kimi k2.6 ），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 kimi k3.1 pro 、 kimi k3 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 Batch API 指南 与 批量推理定价。</description>
+      <content:encoded><![CDATA[<h3>Batch API 支持 Kimi K3.1 Pro 与 Kimi K3</h3>
+<p>Batch API 批量推理新增支持 <code>kimi-k3.1-pro</code> 和 <code>kimi-k3</code> 模型（此前仅支持 <code>kimi-k2.7-code</code> 与 <code>kimi-k2.6</code>），国内外同步上线。批量推理价格仍为标准价格的 60%；其中 <code>kimi-k3.1-pro</code>、<code>kimi-k3</code> 的批量任务同样收取缓存写入（Cache Write）费用，且由于批处理请求为异步并发处理，缓存命中为尽力而为。详见 <a href="https://platform.kimi.com/docs/guide/use-batch-api.md">Batch API 指南</a> 与 <a href="https://platform.kimi.com/docs/pricing/batch.md">批量推理定价</a>。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
+      <title>Kimi 开放平台：Kimi 托管智能体（Hosted Agents）Beta 上线</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=20269-8cf9f887</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=20269-8cf9f887</guid>
+      <pubDate>Mon, 31 Aug 2026 16:00:00 GMT</pubDate>
+      <description>在模型推理 API 之上，我们封装了 Kimi Durable Harness，为企业提供 7x24 小时全托管的智能体运行环境——无需自建沙箱与会话基础设施，就能让 Agent 高质量、可持续地执行长程任务。 开箱即用的 Harness ：会话历史、工具执行、沙箱、失败恢复、超时重试全部由平台托管，你只需关注任务本身 控制台 + API + kha CLI 三种用法 ：网页上快速体验，API 集成进自有系统，或在终端用自然语言初始化智能体 多智能体编排 ：支持子智能体委派与协作，把复杂任务拆成「调研 + 编码 + 测试」等多角色流水线 技能、插件与凭据库 ：挂载版本化技能包、官方插件，通过凭据库安全注入第三方服务凭据 记忆与梦境 ：跨会话持久化记忆，平台自动整理关键信息，Agent 用得越多越懂你的项目 Beta 版当前面向国内企业认证用户开放。详见 托管智能体快速开始、使用控制台、托管智能体定价。</description>
+      <content:encoded><![CDATA[<h3>Kimi 托管智能体（Hosted Agents）Beta 上线</h3>
+<p>在模型推理 API 之上，我们封装了 Kimi Durable Harness，为企业提供 7x24 小时全托管的智能体运行环境——无需自建沙箱与会话基础设施，就能让 Agent 高质量、可持续地执行长程任务。</p>
+<ul>
+<li><strong>开箱即用的 Harness</strong>：会话历史、工具执行、沙箱、失败恢复、超时重试全部由平台托管，你只需关注任务本身</li>
+<li><strong>控制台 + API + kha CLI 三种用法</strong>：网页上快速体验，API 集成进自有系统，或在终端用自然语言初始化智能体</li>
+<li><strong>多智能体编排</strong>：支持子智能体委派与协作，把复杂任务拆成「调研 + 编码 + 测试」等多角色流水线</li>
+<li><strong>技能、插件与凭据库</strong>：挂载版本化技能包、官方插件，通过凭据库安全注入第三方服务凭据</li>
+<li><strong>记忆与梦境</strong>：跨会话持久化记忆，平台自动整理关键信息，Agent 用得越多越懂你的项目</li>
+</ul>
+<p>Beta 版当前面向国内企业认证用户开放。详见 <a href="https://platform.kimi.com/docs/hosted-agents/quickstart.md">托管智能体快速开始</a>、<a href="https://platform.kimi.com/docs/hosted-agents/console.md">使用控制台</a>、<a href="https://platform.kimi.com/docs/pricing/hosted-agents.md">托管智能体定价</a>。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
+      <title>Kimi 开放平台：联网搜索 API</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=20269-0e45d920</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=20269-0e45d920</guid>
+      <pubDate>Mon, 31 Aug 2026 15:59:00 GMT</pubDate>
+      <description>通过 /v1/tools/search 与 /v1/tools/search pro 发起网页搜索，返回结构化搜索结果，适用于需要自行编排搜索逻辑的 Agent 应用；支持组织/项目级搜索 QPS 限额配置。详见 联网搜索 Basic、联网搜索 Pro、联网搜索最佳实践、联网搜索定价。</description>
+      <content:encoded><![CDATA[<h3>联网搜索 API</h3>
+<p>通过 <code>/v1/tools/search</code> 与 <code>/v1/tools/search_pro</code> 发起网页搜索，返回结构化搜索结果，适用于需要自行编排搜索逻辑的 Agent 应用；支持组织/项目级搜索 QPS 限额配置。详见 <a href="https://platform.kimi.com/docs/api/tools-search.md">联网搜索 Basic</a>、<a href="https://platform.kimi.com/docs/api/tools-search-pro.md">联网搜索 Pro</a>、<a href="https://platform.kimi.com/docs/guide/best-practices-for-web-search.md">联网搜索最佳实践</a>、<a href="https://platform.kimi.com/docs/pricing/websearch.md">联网搜索定价</a>。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
+      <title>Kimi 开放平台：计费方式调整</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=20269-06a37073</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=20269-06a37073</guid>
+      <pubDate>Mon, 31 Aug 2026 15:58:00 GMT</pubDate>
+      <description>账户消耗按现金、代金券各 50% 的统一比例扣除；当其中一类用尽时，后续消耗全额从另一类扣除；已签署合同的用户以合同约定为准，继续优先消耗代金券。</description>
+      <content:encoded><![CDATA[<h3>计费方式调整</h3>
+<p>账户消耗按现金、代金券各 50% 的统一比例扣除；当其中一类用尽时，后续消耗全额从另一类扣除；已签署合同的用户以合同约定为准，继续优先消耗代金券。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
+      <title>Kimi 开放平台：Kimi K3 上线开放平台 API</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=20267-f887854e</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=20267-f887854e</guid>
+      <pubDate>Tue, 30 Jun 2026 16:00:00 GMT</pubDate>
+      <description>Kimi 面向长程编程与端到端知识工作的旗舰模型 K3 正式通过开放平台 API 提供，1M token 上下文，综合智能达到领先水平。详见 Kimi K3 快速开始。同期 kimi k2.5 和 moonshot v1 系列停止向新注册用户开放。账户概览新增当日实时消费金额展示，平台服务协议同步更新。</description>
+      <content:encoded><![CDATA[<h3>Kimi K3 上线开放平台 API</h3>
+<p>Kimi 面向长程编程与端到端知识工作的旗舰模型 K3 正式通过开放平台 API 提供，1M token 上下文，综合智能达到领先水平。详见 <a href="https://platform.kimi.com/docs/guide/kimi-k3-quickstart.md">Kimi K3 快速开始</a>。同期 <code>kimi-k2.5</code> 和 <code>moonshot-v1</code> 系列停止向新注册用户开放。账户概览新增当日实时消费金额展示，平台服务协议同步更新。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DeepSeek 官方动态</title>
+    <link>https://api-docs.deepseek.com/zh-cn/updates/</link>
+    <description>DeepSeek（深度求索）官方模型发布、技术报告与 API 重大更新公告。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 13 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_deepseek.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news261214/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news261214/</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <description>DeepSeek V4.1 Flash 通过英伟达 GPU 和昇腾 950DT 联合训练，现已迭代至最新版本 V4.1-Flash-1214，官方网页端、APP 与 API 模型已同步变更为新模型，API 调用方式保持不变。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位</h3>
+<p>DeepSeek V4.1 Flash 通过英伟达 GPU 和昇腾 950DT 联合训练，现已迭代至最新版本 V4.1-Flash-1214 ，官方网页端、APP 与 API 模型已同步变更为新模型，API 调用方式保持不变。</p>
+<h3>性能-耗时帕累托改进</h3>
+<p>新版本针对前代模型遗留的若干痛点问题进行了系统性优化。基准测试数据显示，V4.1-Flash-1214 的整体性能已媲美参数规模为其数倍的其他开源模型，但仍与海外顶尖模型存在差距。</p>
+<p>此外，相比 1017 版本，V4.1-Flash-1214 在总输出长度相近的情况下，借助并行工具调用，显著压缩了模型等待工具返回结果的次数与时间，将端到端任务耗时极大缩短。</p>
+<p>如图所示，在 Coding 任务（DeepSWE v1.1）与长程任务（Terminal-Bench 4.1）上，性能—墙钟时间帕累托前沿显著优化。</p>
+<h3>代理操作电脑，执行复杂任务</h3>
+<p>V4.1-Flash-1214 在 Agent 能力全面提升的基础上，着重强化了 模型自主使用电脑执行长程复杂任务的 CUA（Computer Use Agent）能力 。通过一定的 Agent 框架，用户只需提供对应权限和明确指令，模型即可通过后台使用电脑、读取屏幕信息并完成一系列操作行为，替用户达成实际任务目标、节省大量时间精力。</p>
+<p>新模型的 CUA 能力在 DeepSeek Harness（需升级至 0.3.0-rc2 版本）、Codex、Claude Code 以及 OpenCode 等框架中均支持调用，并适配了 DSH CUA、Trycua、Codex CUA 等各类 Computer Use 后端组合，具体配置方法可参考官方 API 文档： API 指南 - 自动电脑操作 。</p>
+<p>以下是 V4.1-Flash-1214 模型在多种工作任务与生活场景内操作电脑执行复杂任务的展示：</p>
+<h3>示例 1：分析需求挑选商品自动加购下单</h3>
+<p>在 Codex 中向模型提出购物需求</p>
+<p>模型根据需求搜索商品，浏览评论区分类查看各类真实评价</p>
+<p>模型主动与客服沟通确认商品性能细节</p>
+<p>选定商品后加入购物车，等待用户确认付款</p>
+<h3>示例 2：筛选合适岗位自动投递简历</h3>
+<p>在 DSH 中输入投递要求并提供简历</p>
+<p>模型根据指令要求和简历信息，搜索确定合适的企业岗位</p>
+<p>注册企业招聘网站，提交简历文件</p>
+<p>依据简历内容，在招聘网站内自动填写个人信息</p>
+<h3>示例 3：建模还原一张室内场景照片并设计海报</h3>
+<p>给模型提供一张室内家居场景的静态照片，要求进行建模</p>
+<p>模型在 Blender 中对照片内容进行还原建模</p>
+<p>对建模进行渲染</p>
+<p>利用建模结果，在 PS 中进行平面海报设计制图</p>
+<h3>示例 4：更换 PPT 视觉主题并增加动效</h3>
+<p>在 DSH 中输入修改要求并提供原始版本的 PPT 文档</p>
+<p>模型主动搜索插图素材、编辑替换并逐页添加动画效果</p>
+<p>修改前后的 PPT 展示效果对比</p>
+<h3>许愿式编程持续强化</h3>
+<p>DeepSeek-V4.1-Flash-1214 模型在 3D 建模等从零开始构建完整项目方面的能力也得到了进阶提升，能够通过较少的指令提示和素材参照对一些复杂的视频动态场景进行建模还原。</p>
+<p>利用 three.js 和自定义 GLSL shader 制作的金属鹈鹕骑钻石自行车 3D 模型</p>
+<p>建模复刻机械手解魔方的视频片段</p>
+<h3>模型递归自我改进</h3>
+<p>V4.1-Flash-1214 对算子编写、框架设计等模型自我训练所需的能力进行了增强。为此，我们构造了两个内部评测集：Internal-RSI-Infra-Bench 涵盖分布式并行与通信、强化学习基础设施、Agent Harness 开发、容错存储以及大规模集群故障与性能排查等核心工程能力；Internal-Ascend-Kernel-Bench 专门评测在昇腾 950DT 计算卡上编写复杂算子的能力。以下是 V4.1-Flash-1214 模型在自我训练相关任务内部评测集上的表现：</p>
+<h3>模型开源</h3>
+<p>DeepSeek-V4.1-Flash-1214 模型权重下载地址：</p>
+<p>Hugging Face:</p>
+<p>https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</p>
+<p>ModelScope:</p>
+<p>https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek 发布全家桶应用 API</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news261113/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news261113/</guid>
+      <pubDate>Thu, 12 Nov 2026 16:00:00 GMT</pubDate>
+      <description>在 DeepSeek App（含网页端）的对话服务中，联网搜索、文件输入、阅读链接、语音交互及安全等能力与模型推理相互配合，构成了用户熟悉的对话体验。而开发者如果想要在应用中实现类似功能，除接入原有 DeepSeek API 外，往往还需耗费大量精力去对接外部工具、处理调用衔接。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek 发布全家桶应用 API</h3>
+<p>在 DeepSeek App（含网页端）的对话服务中，联网搜索、文件输入、阅读链接、语音交互及安全等能力与模型推理相互配合，构成了用户熟悉的对话体验。而开发者如果想要在应用中实现类似功能，除接入原有 DeepSeek API 外，往往还需耗费大量精力去对接外部工具、处理调用衔接。</p>
+<p>今天，我们正式开放这套 全家桶应用 API ：在原有 API 中开启对应参数，即可获得深度思考搜索、文件输入等对话功能；语音及相关底层能力也已开放独立接口（含 OCR、ASR、TTS 等），支持单独或组合调用。开发者可以在自己的应用中轻松实现复杂的对话功能，甚至 1:1 复刻出完整的 DeepSeek App。</p>
+<h3>全面开放应用功能，支持独立调用</h3>
+<p>本次更新将 DeepSeek App 的各项交互功能直接整合进原有 API。开启对应参数后，相关工具调用与上下文拼接均由服务端自动完成。目前，V4.1-Flash 模型（ deepseek-flash ）已在 Messages 、 Responses 与 Chat Completions 接口下支持以下能力：</p>
+<ul>
+<li>联网搜索 ：在非思考模式下，打开 deepseek_web_search 工具后，模型可根据提问自动发起网页或图片搜索并附引用作答；</li>
+<li>深度思考搜索 ：在思考模式下，打开 deepseek_web_search 工具后，模型可在多步推理中自主联网搜索与阅读链接；</li>
+<li>文件输入 ：支持上传 PDF、Office、图片等格式的文件，完成纯文本提取或图文混排解析后，拼入对话上下文供模型作答；</li>
+<li>阅读链接 ：将 deepseek_read_url 工具打开后，模型可自动识别用户消息中的链接，抓取网页内容并结合上下文作答；</li>
+<li>模型安全 ：开启安全校验参数后，我们将提供基础风控，审核模型输入输出，命中风险时返回拒答标识。如您对外提供应用服务，请务必开启该参数，并承担内容安全审核、大模型登记、AI 标识等义务。</li>
+</ul>
+<p>此外，为方便开发者更灵活地接入自有工作流，上述底层能力及语音能力 均支持作为独立接口单独调用 ，包括：Search、Fetch、OCR、ASR、TTS。</p>
+<p>使用上述接口，开发者即可实现与 DeepSeek App 基本一致的功能。为直观演示这一效果，我们基于新版 API 构建并开源了一份轻量的前端 Demo，支持直接导入 DeepSeek 历史对话。</p>
+<ul>
+<li>Demo 体验入口： https://cdn.deepseek.com/chat-demo</li>
+<li>示例代码入口 ： https://github.com/deepseek-ai/chat-demo</li>
+</ul>
+<p>更详细的参数定义与调用说明，请参考 DeepSeek 官方 API 文档 API 指南 - 构建 Chatbot 。</p>
+<h3>API 定价说明</h3>
+<p>用户调用 DeepSeek API 使用扩展能力时，除收取 Token 费用外，也将收取相关工具的调用费用。各项工具价格如下表所示：</p>
+<h3>写在后面的话</h3>
+<p>我们相信，人与模型的交互依然充满无限可能，而 DeepSeek 现有的对话产品只是较为基础的一种形态。</p>
+<p>现在，官方产品背后的各项能力均已支持通过 DeepSeek API 随心调用、自由组合，我们期待开发者能够借此省去重复的基础工作，打造出更多样、更极致、更具想象力的产品。</p>
+<p>欢迎使用 DeepSeek API，尽情创造。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash 新版本：许愿式编程一键成真</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news261017/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news261017/</guid>
+      <pubDate>Fri, 16 Oct 2026 16:00:00 GMT</pubDate>
+      <description>DeepSeek V4.1 Flash 现已更新至 V4.1-Flash-1017 版本，官方网页端、APP 与 API 模型已同步变更为新模型。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek V4.1 Flash 新版本：许愿式编程一键成真</h3>
+<p>DeepSeek V4.1 Flash 现已更新至 V4.1-Flash-1017 版本，官方网页端、APP 与 API 模型已同步变更为新模型。</p>
+<h3>性能–费用的帕累托改进</h3>
+<p>相比上一版本的 DeepSeek V4.1 Flash，新模型在各方面的基准测试中取得了长足的提升。</p>
+<p>在提升性能的同时，我们还缩短了模型的任务运行时间与输出长度，让用户能够以更低成本、更快速度完成任务（如下图所示），在多个 Harness 下达到了新的性能-费用帕累托最优。特别地，本次我们着重针对 DeepSeek Harness、腾讯 CodeBuddy、WorkBuddy 等平台框架进行了优化。请升级到 DeepSeek Harness 0.2.1-rc.1 及以上版本，以获得适配新版模型的最优体验。</p>
+<p>DeepSeek V4.1 Flash 1017 使用 mini-swe-v2 框架测试 DeepSWE 的性能/成本图</p>
+<h3>从零开始的完整项目开发</h3>
+<p>DeepSeek V4.1 Flash 1017 通过基于自反馈的强化学习（RL）训练技术，提升了在游戏开发、3D 建模等方面从零开始构建完整项目的能力，能够支持实现更多“许愿式”编程任务及项目开发请求。以下案例展示了新版本模型在较少的提示词与素材参考条件下，在 DeepSeek Harness 框架环境内通过极短的交互轮次直接实现的项目效果：</p>
+<p>示例1：故宫 3D 建模展示效果</p>
+<p>示例2：网页版赛车游戏开发效果</p>
+<p>示例3：基于 godot 引擎开发的《传送门2》游戏复刻效果</p>
+<p>示例4：Valley of Ages-以 3D 场景动态展现从史前时代到现代的发展历程</p>
+<h3>开放自研搜索 API</h3>
+<p>长期以来，DeepSeek 网页端与 API 端的搜索能力均由自研 DeepSeek 搜索引擎提供底层支持，稳定处理每天来自全球各地的数亿次搜索请求。</p>
+<p>DeepSeek 搜索是 AI 原生的通用搜索引擎，索引了全球千亿级网页，支持多语言搜索，实时返回高相关、高权威、高时效的优质结果。针对 SEO 作弊、GEO 操纵和低质 AIGC，我们通过严格的识别机制对其进行过滤，确保向用户与 LLM 呈现权威可信的信息。</p>
+<p>本次新版本发布 DeepSeek API 新增对 Search 与 Fetch 接口的支持，相关能力正式向公众开放。两个接口价格均为 5 元 / 千次， 详细使用方法请参考官方 API 文档： API 指南 - 网页搜索与抓取 。</p>
+<p>请注意，当前用户在 DeepSeek Harness / Claude Code / Codex 中使用 DeepSeek API 时，已经会通过 Server 端工具调用访问到 Search/Fetch 接口， 这部分 Search/Fetch 接口调用目前未计费，并将在两周后（北京时间 2026 年 11 月 1 日 00:00）开始按次收取调用费用。</p>
+<h3>模型开源</h3>
+<p>DeepSeek-V4.1-Flash-1017 模型权重下载地址如下：</p>
+<p>HuggingFace:</p>
+<p>https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017</p>
+<p>ModelScope:</p>
+<p>https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash：更强、更快、更普惠</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news260910/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news260910/</guid>
+      <pubDate>Wed, 09 Sep 2026 16:00:00 GMT</pubDate>
+      <description>今天，我们正式发布 DeepSeek V4.1 Flash 模型。这是我们全新模型结构系列中的最小尺寸的模型，具备原生多模态视觉理解能力。新模型结构的设计初衷是：能力上限更高、推理速度更快、吞吐更大、可扩展到更大参数模型。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek V4.1 Flash：更强、更快、更普惠</h3>
+<p>今天，我们正式发布 DeepSeek V4.1 Flash 模型。这是我们全新模型结构系列中的最小尺寸的模型，具备原生多模态视觉理解能力。新模型结构的设计初衷是：能力上限更高、推理速度更快、吞吐更大、可扩展到更大参数模型。</p>
+<h3>非对称模型结构，小成本大智能</h3>
+<p>DeepSeek V4.1 Flash 为 552B 参数的 MoE 模型，采用了全新的 Causal-Encoder-Decoder 结构，输入和输出不对称，输入激活只有 8B，输出激活 16B，成本显著低于已知的同尺寸模型。同时，V4.1 Flash 还采用了新的预训练方式、经过了更大规模的强化学习后训练，在基准测试中，成功超越了包括 DeepSeek V4 Pro 在内的一众旗舰模型的智能水平。</p>
+<p>DeepSeek-V4.1-Flash 与主流前沿模型在 Agentic Benchmark 上的性能对比</p>
+<h3>更少缓存，更省成本</h3>
+<p>新一代模型大幅减少了 KV Cache 缓存的大小，与上一代模型相比，对 HBM 的需求减少到 1/4，对 SSD 的需求减少到 1/8。在 Agent 使用场景中，缓存命中的费用往往占比较高，对 KV Cache 的压缩大幅降低了 Agent 类任务的使用成本。</p>
+<p>如图展示了 DeepSeek 在减少上下文存储方面的持续进展。相对于初代模型，KV Cache 已经缩小了 437 倍。</p>
+<h3>API 支持</h3>
+<p>DeepSeek V4.1 Flash 已同步上线 DeepSeek API，原生支持多模态，将模型名称更改为 deepseek-flash 即可调用最新的 V4.1 Flash 模型。旧版本模型 V4 Flash 与 V4 Flash Vision Exp 现已下线，出于兼容考虑，模型名 deepseek-v4-flash 、 deepseek-v4-flash-vision-exp 将被暂时路由到 V4.1 Flash。</p>
+<p>同时，经多方测试，V4.1 Flash 在性能、费用、速度、总用时等各项指标上已全面超越 V4 Pro，因此我们计划有序下线 V4 Pro 模型。北京时间 2026 年 9 月 14 日 12:00 之后，至未来 V4.1 Pro 上线之前，用户访问 deepseek-v4-pro 的请求将全部路由到 V4.1 Flash，并按 V4.1 Flash 单价计费。</p>
+<p>腾讯（WorkBuddy、CodeBuddy）和 OpenCode 作为官方合作伙伴，现已全量接入 DeepSeek V4.1 Flash，欢迎使用！</p>
+<h3>API 定价调整</h3>
+<p>得益于模型架构的创新，DeepSeek V4.1 Flash 能够以更低的成本服务更多的用户，因此我们相应下调了 V4.1 Flash 的定价。同时，为了更合理地调配资源，我们仍然采用峰谷定价，闲时价格为高峰时段价格的一半，鼓励用户根据实际使用情况调整任务时间。新价格于 2026 年 9 月 10 日 12:00 开始生效。</p>
+<h3>模型开源</h3>
+<p>我们将会全力支持开源社区进行新模型的推理适配，并尝试通过各种方式扩大部署的范围。如果您有大规模部署的需求且具备相应的资源（2k 卡 GPU、有存储集群），欢迎与我们联系。</p>
+<p>模型开源链接：</p>
+<p>https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash</p>
+<p>论文链接：</p>
+<p>https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>V4-Flash-Vision-Exp 上线，开启多模态 API 服务</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news260821/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news260821/</guid>
+      <pubDate>Thu, 20 Aug 2026 16:00:00 GMT</pubDate>
+      <description>今天，全新的多模态视觉理解模型 DeepSeek-V4-Flash-Vision-Exp 上线 DeepSeek API 平台，这是一个实验性质的模型，用户可以通过设置 model=&apos;deepseek-v4-flash-vision-exp&apos; 访问该模型。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>V4-Flash-Vision-Exp 上线，开启多模态 API 服务</h3>
+<p>今天，全新的多模态视觉理解模型 DeepSeek-V4-Flash-Vision-Exp 上线 DeepSeek API 平台，这是一个实验性质的模型，用户可以通过设置 model=&#39;deepseek-v4-flash-vision-exp&#39; 访问该模型。</p>
+<h3>平衡文本与多模态能力</h3>
+<p>*对于公开基准测试集中的 Code Agent 文本任务，DeepSeek 系列模型使用 DeepSeek Harness 极简模式作为框架进行测试，使用 max 档位，temperature=1.0，topp=0.95；</p>
+<p>**在 ApexBench 与 Agents&#39; Last Exam 测评中，文本模型 DeepSeek-V4-Flash 会忽略其中的多模态元素。</p>
+<ul>
+<li>在纯文本能力（Agent、推理、世界知识等）方面，DeepSeek-V4-Flash-Vision-Exp 与 DeepSeek-V4-Flash 正式版持平；</li>
+<li>在需要视觉理解的 Agent Benchmark 上，DeepSeek-V4-Flash-Vision-Exp 相比 DeepSeek-V4-Flash 实现了大幅跃升，多模态 Agent 能力已接近 Opus-4.8。</li>
+</ul>
+<h3>多模态能力解锁更多 Agent 场景</h3>
+<p>V4-Flash-Vision-Exp 在各类 Agent 框架内展现出了较好的多模态适配能力，能够有效支持大家借助多样化的 Agent 工具解锁更多实用的工作场景。</p>
+<p>示例 1：在 Agent 框架下生成商业定制西藏自驾游 PPT</p>
+<p>Prompt：帮我做个西藏攻略的 ppt，藏南 + 藏北，一个月，自驾游，我是高端定制游，只做私人服务，和别的旅行团不一样，核心调性：野性、原始、探索感——不是常规打卡路线，是深入无人区级别的体验。视觉风格要大气、粗粝、有力量感，拒绝小清新和网红风。ppt 要发送给高净值客户，要足够大气、野性、高端美观且最后给到三种真实定价方案，所有配图使用真实摄影图片风格（实拍质感）</p>
+<p>上下滑动或点击放大查看 PPT 内页完整内容效果</p>
+<p>示例 2：对 DeepSeek Harness 官网进行二次创作</p>
+<p>要求模型用黑蓝深海、玻璃 UI 和 ASCII 原子像素等视觉要素，经过长多轮交互后重构得到的未来主义风格开发者网站</p>
+<p>示例 3：制作黏土怪物风格动态特效的前端 Mini Demo</p>
+<p>提示模型在「一群可爱的 3D 黏土小怪物加入一个跃动的复古舞池派对」的灵感下进行创作</p>
+<h3>API 支持</h3>
+<p>用户可以通过设置 model=&#39;deepseek-v4-flash-vision-exp&#39; 来访问 V4-Flash-Vision-Exp 模型的 API。在 API 服务中，图片会转换成 token 后按 token 计费，一张图片最多占 384 tokens，计费价格与 V4-Flash 模型一致。</p>
+<p>多模态 API 支持 Chat Completions、Messages、Responses 三种格式调用，可以方便接入各类 Agent 工具中使用，支持图文混合输入，支持 base64 内联、外部 URL、Files API 三种图片传入方式。使用说明请参考官方 API 文档： API 指南 - 图像理解 。</p>
+<h3>Files API 上线</h3>
+<p>Files API 现已开放，该 API 不收费，用户可先将图片上传到平台，再在请求中通过 file_id 引用，从而节省请求带宽。同一张图片在多个请求中无需重复上传。详细使用说明请参考官方 API 文档： API 指南 - Files API 。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-V4-Pro 正式版上线</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news260813/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news260813/</guid>
+      <pubDate>Wed, 12 Aug 2026 16:00:00 GMT</pubDate>
+      <description>今天，我们发布 DeepSeek V4 Pro 正式版。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-V4-Pro 正式版上线</h3>
+<p>今天，我们发布 DeepSeek V4 Pro 正式版。</p>
+<p>当前，DeepSeek V4 Pro 正式版已同步在 APP、网页端和 API 更新上线。用户可以通过 APP 或网页端选择“专家模式”使用全新的 V4 Pro 正式版模型，API 模型名不变，其他更新细节详见 DeepSeek API 官方接口文档。</p>
+<h3>Agent 能力大幅提升</h3>
+<p>正式版 DeepSeek V4 Pro 增强了 Agent 能力，在生产环境中的性能表现提升尤为显著。</p>
+<p>*对于公开基准测试集中的 Code Agent 任务，DeepSeek-V4-Pro-0813 使用 DeepSeek Harness 极简模式作为框架进行测试（使用 max 档位，topp=0.95，temperature=1.0），其他框架下结果可能略有不同。</p>
+<h3>API 支持</h3>
+<h3>原生支持 Responses API</h3>
+<p>DeepSeek API 现已原生支持 OpenAI Responses API 格式，并针对性适配 Codex。用户可以参考官方 API 文档： 快速开始 - 接入 Agent 工具 - Codex ，通过一键配置脚本完成 Codex 的配置。</p>
+<h3>更灵活的思考强度控制</h3>
+<p>V4-Pro 和 V4-Flash 思考模式现支持 low / high / max 三档思考强度，用户在实际使用中可以根据任务复杂度灵活选择：简单任务使用 low，日常 Agent 任务使用 high，高度复杂的任务场景使用 max。设置方法请参考官方 API 文档： API 指南 - 思考模式 。</p>
+<h3>API 定价调整</h3>
+<p>随着 DeepSeek V4 全系列模型正式版上线，我们将对 API 价格进行更新调整。为了更加合理地调配资源，我们将采用峰谷定价， 闲时价格为高峰时段价格的一半 ，鼓励用户根据实际使用情况调整任务时间。新价格将于 北京时间 2026 年 8 月 17 日 0 时 开始生效。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-V4 预览版：迈入百万上下文普惠时代</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news260424/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news260424/</guid>
+      <pubDate>Thu, 23 Apr 2026 16:00:00 GMT</pubDate>
+      <description>今天，我们全新系列模型 DeepSeek-V4 的预览版本正式上线并同步开源。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-V4 预览版：迈入百万上下文普惠时代</h3>
+<p>今天，我们全新系列模型 DeepSeek-V4 的预览版本正式上线并同步开源。</p>
+<p>DeepSeek-V4 拥有百万字超长上下文，在 Agent 能力、世界知识和推理性能上均实现国内与开源领域的领先。模型按大小分为两个版本：</p>
+<p>即日起登录官网 chat.deepseek.com 或官方App，即可与最新的 DeepSeek-V4 对话，探索 1M 超长上下文记忆的全新体验。API 服务已同步更新，通过修改 model_name 为 deepseek-v4-pro 或 deepseek-v4-flash 即可调用。</p>
+<h3>DeepSeek-V4-Pro：性能比肩顶级闭源模型</h3>
+<ul>
+<li>Agent 能力大幅提高： 相比前代模型，DeepSeek-V4-Pro 的 Agent 能力显著增强。在 Agentic Coding 评测中，V4-Pro 已达到当前开源模型最佳水平，并在其他 Agent 相关评测中同样表现优异。目前 DeepSeek-V4 已成为公司内部员工使用的 Agentic Coding 模型，据评测反馈使用体验优于 Sonnet 4.5，交付质量接近 Opus 4.6 非思考模式，但仍与 Opus 4.6 思考模式存在一定差距。</li>
+<li>丰富的世界知识： DeepSeek-V4-Pro 在世界知识测评中，大幅领先其他开源模型，仅稍逊于顶尖闭源模型 Gemini-Pro-3.1。</li>
+<li>世界顶级推理性能： 在数学、STEM、竞赛型代码的测评中，DeepSeek-V4-Pro 超越当前所有已公开评测的开源模型，取得了比肩世界顶级闭源模型的优异成绩。</li>
+</ul>
+<h3>DeepSeek-V4-Flash：更快捷高效的经济之选</h3>
+<ul>
+<li>相比 DeepSeek-V4-Pro，DeepSeek-V4-Flash 在世界知识储备方面稍逊一筹，但展现出了接近的推理能力。而由于模型参数和激活更小，相较之下 V4-Flash 能够提供更加快捷、经济的 API 服务。</li>
+<li>在 Agent 测评中，DeepSeek-V4-Flash 在简单任务上与 DeepSeek-V4-Pro 旗鼓相当，但在高难度任务上仍有差距。</li>
+</ul>
+<h3>结构创新和超高上下文效率</h3>
+<p>DeepSeek-V4 开创了一种全新的注意力机制，在 token 维度进行压缩，结合 DSA 稀疏注意力（DeepSeek Sparse Attention），实现了全球领先的长上下文能力，并且相比于传统方法大幅降低了对计算和显存的需求。从现在开始，1M（一百万）上下文将是 DeepSeek 所有官方服务的标配。</p>
+<h3>Agent 能力专项优化</h3>
+<p>DeepSeek-V4 针对 Claude Code 、OpenClaw、OpenCode、CodeBuddy 等主流的 Agent 产品进行了适配和优化，在代码任务、文档生成任务等方面表现均有提升。下图为 V4-Pro 在某 Agent 框架下生成的 PPT 内页示例：</p>
+<h3>API 访问</h3>
+<p>目前，DeepSeek API 已同步上线 V4-Pro 与 V4-Flash，支持 OpenAI ChatCompletions 接口与 Anthropic 接口。访问新模型时，base_url 不变, model 参数需要改为 deepseek-v4-pro 或 deepseek-v4-flash。</p>
+<p>V4-Pro 与 V4-Flash 最大上下文长度为 1M，均同时支持非思考模式与思考模式，其中思考模式支持 reasoning_effort 参数设置思考强度（high/max）。对于复杂的 Agent 场景建议使用思考模式，并设置强度为 max。模型调用与参数调整方法请参考 思考模式指南 。</p>
+<p>请大家注意：旧有的 API 接口的两个模型名 deepseek-chat 与deepseek-reasoner 将于三个月后（2026-07-24）停止使用。当前阶段内，这两个模型名分别指向deepseek-v4-flash 的非思考模式与思考模式。</p>
+<h3>开源权重和本地部署</h3>
+<ul>
+<li>DeepSeek-V4 模型开源链接：</li>
+</ul>
+<p>https://huggingface.co/collections/deepseek-ai/deepseek-v4</p>
+<p>https://modelscope.cn/collections/deepseek-ai/DeepSeek-V4</p>
+<ul>
+<li>DeepSeek-V4 技术报告：</li>
+</ul>
+<p>https://arxiv.org/abs/2606.19348</p>
+<p>「不诱于誉，不恐于诽，率道而行，端然正己。」</p>
+<p>感谢每一位用户的信任与支持，大家的肯定、建议和期许，是我们不竭探索、持续进步的动力，也让我们始终坚守初心，专注于不懈的创新。</p>
+<p>我们将始终秉持长期主义的原则理念，在尝试与思考中踏实前行，努力向实现 AGI 的目标不断靠近。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news251201/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news251201/</guid>
+      <pubDate>Sun, 30 Nov 2025 16:00:00 GMT</pubDate>
+      <description>两个月前，我们发布了实验性的 DeepSeek-V3.2-Exp，并收到了众多热心用户反馈的对比测试结果。目前未发现 V3.2-Exp 在任何特定场景中显著差于 V3.1-Terminus，这验证了 DSA 稀疏注意力机制的有效性。也感谢广大用户一直以来的积极反馈与支持，为我们的持续创新注入了更多信心与动力。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理</h3>
+<p>两个月前，我们发布了实验性的 DeepSeek-V3.2-Exp，并收到了众多热心用户反馈的对比测试结果。目前未发现 V3.2-Exp 在任何特定场景中显著差于 V3.1-Terminus，这验证了 DSA 稀疏注意力机制的有效性。也感谢广大用户一直以来的积极反馈与支持，为我们的持续创新注入了更多信心与动力。</p>
+<p>今天，我们同时发布两个正式版模型： DeepSeek-V3.2 和 DeepSeek-V3.2-Speciale 。官方网页端、App 和 API 均已更新为正式版 DeepSeek-V3.2，欢迎使用。Speciale 版本目前仅以临时 API 服务形式开放，以供社区评测与研究。</p>
+<p>新模型技术报告已同步发布： https://modelscope.cn/models/deepseek-ai/DeepSeek-V3.2/resolve/master/assets/paper.pdf</p>
+<h3>推理能力全球领先</h3>
+<ul>
+<li>DeepSeek-V3.2 的目标是平衡推理能力与输出长度，适合日常使用，例如问答场景和通用 Agent 任务场景。在公开的推理类 Benchmark 测试中，DeepSeek-V3.2 达到了 GPT-5 的水平，仅略低于 Gemini-3.0-Pro；相比 Kimi-K2-Thinking，V3.2 的输出长度大幅降低，显著减少了计算开销与用户等待时间。</li>
+<li>DeepSeek-V3.2-Speciale 的目标是将开源模型的推理能力推向极致，探索模型能力的边界。V3.2-Speciale 是 DeepSeek-V3.2 的长思考增强版，同时结合了 DeepSeek-Math-V2 的定理证明能力。该模型具备出色的指令跟随、严谨的数学证明与逻辑验证能力，在主流推理基准测试上的性能表现媲美 Gemini-3.0-Pro（见下表）。更令人瞩目的是，V3.2-Speciale 模型成功斩获 IMO 2025（国际数学奥林匹克）、CMO 2025（中国数学奥林匹克）、ICPC World Finals 2025（国际大学生程序设计竞赛全球总决赛）及 IOI 2025（国际信息学奥林匹克）金牌。其中，ICPC 与 IOI 成绩分别达到了人类选手第二名与第十名的水平。</li>
+</ul>
+<p>Tips：在高度复杂任务上，Speciale 模型大幅优于标准版本，但消耗的 Tokens 也显著更多，成本更高。目前，DeepSeek-V3.2-Speciale 仅供研究使用，不支持工具调用，暂未针对日常对话与写作任务进行专项优化。</p>
+<p>表1：DeepSeek-V3.2 与其他模型在各类数学、代码与通用领域评测集上的得分（括号内为消耗 Tokens 总量约数）</p>
+<h3>思考融入工具调用</h3>
+<ul>
+<li>不同于过往版本在思考模式下无法调用工具的局限，DeepSeek-V3.2 是我们推出的首个将思考融入工具使用的模型，并且同时支持思考模式与非思考模式的工具调用。我们提出了一种大规模 Agent 训练数据合成方法，构造了大量「难解答，易验证」的强化学习任务（1800+ 环境，85,000+ 复杂指令），大幅提高了模型的泛化能力。</li>
+</ul>
+<p>表2：DeepSeek-V3.2 与其他模型在各类智能体工具调用评测集上的得分</p>
+<ul>
+<li>如上表所示，DeepSeek-V3.2 模型在智能体评测中达到了当前开源模型的最高水平，大幅缩小了开源模型与闭源模型的差距。值得说明的是，V3.2 并没有针对这些测试集的工具进行特殊训练，所以我们相信，V3.2 在真实应用场景中能够展现出较强的泛化性。</li>
+</ul>
+<p>示例为通过 LobeChat 使用 DeepSeek-V3.2 的深度思考+工具调用能力得到更加详细准确的回复</p>
+<h3>开源</h3>
+<ul>
+<li>DeepSeek-V3.2</li>
+</ul>
+<p>** HuggingFace: https://huggingface.co/deepseek-ai/DeepSeek-V3.2</p>
+<p>** ModelScope: https://modelscope.cn/models/deepseek-ai/DeepSeek-V3.2</p>
+<ul>
+<li>DeepSeek-V3.2-Speciale</li>
+</ul>
+<p>** HuggingFace: https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale</p>
+<p>** ModelScope: https://modelscope.cn/models/deepseek-ai/DeepSeek-V3.2-Speciale</p>
+<h3>网页端、APP 与 API 更新</h3>
+<p>DeepSeek-V3.2 是我们当前正式提供服务的模型，官网网页、APP、API 模型均已由 DeepSeek-V3.2-Exp 升级为正式版 DeepSeek-V3.2，使用方式不变。</p>
+<p>同时，为了方便社区评测与研究，我们非正式部署了 DeepSeek-V3.2-Speciale 的 API 服务，API 用户可以通过设置 base_url=&quot;https://api.deepseek.com/v3.2_speciale_expires_on_20251215&quot; 访问该模型。该模型 API 价格不变，只支持思考模式下的对话功能，不支持工具调用等功能，最大输出长度默认为 128K，支持时间截止至北京时间 2025-12-15 23:59。</p>
+<h3>思考模式下的工具调用</h3>
+<p>本次 API 更新支持了 DeepSeek-V3.2 思考模式下的工具调用能力。当前在思考模式下，模型能够经过多轮的思考 + 工具调用，最终给出更详尽准确的回答。下图为思考模式下进行工具调用的 API 请求示意图：</p>
+<ul>
+<li>在回答问题 1 过程中（请求 1.1 - 1.3），模型进行了多次思考 + 工具调用后给出答案。在这个过程中，用户需回传思维链内容（reasoning_content）给 API，以让模型继续思考。</li>
+<li>在下一个用户问题开始时（请求 2.1），需删除之前的思维链，并保留其它内容发送给 API。</li>
+<li>更详细的使用方法请参考 思考模式指南 。</li>
+</ul>
+<p>DeepSeek-V3.2 的思考模式也增加了对 Claude Code 的支持，用户可以通过将模型名改为 deepseek-reasoner，或在 Claude Code CLI 中按 Tab 键开启思考模式进行使用。但需要注意的是，思考模式未充分适配 Cline、RooCode 等使用非标准工具调用的组件，我们建议用户在使用此类组件时继续使用非思考模式。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-V3.2-Exp 发布，训练推理提效，API 同步降价</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news250929/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news250929/</guid>
+      <pubDate>Sun, 28 Sep 2025 16:00:00 GMT</pubDate>
+      <description>今天，我们正式发布 DeepSeek-V3.2-Exp 模型，这是一个实验性（Experimental）的版本。作为迈向新一代架构的中间步骤，V3.2-Exp 在 V3.1-Terminus 的基础上引入了 DeepSeek Sparse Attention（一种稀疏注意力机制），针对长文本的训练和推理效率进行了探索性的优化和验证。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-V3.2-Exp 发布，训练推理提效，API 同步降价</h3>
+<p>今天，我们正式发布 DeepSeek-V3.2-Exp 模型，这是一个实验性（Experimental）的版本。作为迈向新一代架构的中间步骤，V3.2-Exp 在 V3.1-Terminus 的基础上引入了 DeepSeek Sparse Attention（一种稀疏注意力机制），针对长文本的训练和推理效率进行了探索性的优化和验证。</p>
+<p>目前，官方 App、网页端、小程序均已同步更新为 DeepSeek-V3.2-Exp，同时 API 大幅度降价 ，欢迎广大用户体验测试并向我们反馈意见。</p>
+<h3>DeepSeek Sparse Attention（DSA）稀疏注意力机制</h3>
+<p>DeepSeek Sparse Attention（DSA） 首次实现了细粒度稀疏注意力机制，在几乎不影响模型输出效果的前提下，实现了长文本训练和推理效率的大幅提升。</p>
+<p>为了严谨地评估引入稀疏注意力带来的影响，我们特意把 DeepSeek-V3.2-Exp 的训练设置与 V3.1-Terminus 进行了严格的对齐。在各领域的公开评测集上，DeepSeek-V3.2-Exp 的表现与 V3.1-Terminus 基本持平。</p>
+<h3>论文链接 &amp; 模型开源</h3>
+<p>DeepSeek-V3.2-Exp 模型现已在 Huggingface 与魔搭开源：</p>
+<ul>
+<li>HuggingFace： https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp</li>
+<li>ModelScope： https://modelscope.cn/models/deepseek-ai/DeepSeek-V3.2-Exp</li>
+<li>论文也已同步公开： https://github.com/deepseek-ai/DeepSeek-V3.2-Exp/blob/main/DeepSeek_V3_2.pdf</li>
+</ul>
+<h3>TileLang &amp; CUDA 算子开源</h3>
+<p>在新模型的研究过程中，需要设计和实现很多新的 GPU 算子。我们使用高级语言 TileLang 进行快速原型开发，以支持更深入的探索。在最后阶段，以 TileLang 作为精度基线，逐步使用底层语言实现更高效的版本。因此，本次开源的主要算子包含 TileLang 与 CUDA 两种版本。我们建议社区在进行研究性实验时，使用基于 TileLang 的版本以方便调试和快速迭代。</p>
+<h3>API 支持</h3>
+<p>得益于新模型服务成本的大幅降低，官方 API 价格也相应下调，新价格即刻生效。</p>
+<p>在新的价格政策下，开发者调用 DeepSeek API 的成本将降低 50% 以上。</p>
+<p>目前 API 的模型版本为 DeepSeek-V3.2-Exp，访问方式保持不变。欢迎用户使用 DeepSeek 官方的 API 服务。</p>
+<h3>用户场景对比测试</h3>
+<p>作为一个实验性的版本，DeepSeek-V3.2-Exp 虽然已经在公开评测集上得到了有效性验证，但仍然需要在用户的真实使用场景中进行范围更广、规模更大的测试，以排除在某些场景下效果欠佳的可能。为方便用户进行对比测试，我们为 DeepSeek-V3.1-Terminus 临时保留了额外的 API 访问接口。用户只需修改 base_url=&quot;https://api.deepseek.com/v3.1_terminus_expires_on_20251015&quot; 即可访问 V3.1-Terminus，调用价格与 V3.2-Exp 相同。该接口将 保留到北京时间 2025 年 10 月 15 日 23:59 ，更详细的使用方法请参考 对比测试指南 。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-V3.1 版本更新</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news250922/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news250922/</guid>
+      <pubDate>Sun, 21 Sep 2025 16:00:00 GMT</pubDate>
+      <description>DeepSeek-V3.1 现已更新至 DeepSeek-V3.1-Terminus 版本。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-V3.1 版本更新</h3>
+<p>DeepSeek-V3.1 现已更新至 DeepSeek-V3.1-Terminus 版本。</p>
+<p>此次更新在保持模型原有能力的基础上，针对用户反馈的问题进行了改进，包括：</p>
+<ul>
+<li>语言一致性： 缓解了中英文混杂、偶发异常字符等情况；</li>
+<li>Agent 能力： 进一步优化了 Code Agent 与 Search Agent 的表现。</li>
+</ul>
+<p>DeepSeek-V3.1-Terminus 的输出效果相比前一版本更加稳定，新模型各领域测评结果如下：</p>
+<p>目前，官方 App、网页端、小程序与 DeepSeek API 模型 均已同步更新为 DeepSeek-V3.1-Terminus。</p>
+<p>开源版本下载地址如下：</p>
+<ul>
+<li>Hugging Face： https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus</li>
+<li>ModelScope： https://modelscope.cn/models/deepseek-ai/DeepSeek-V3.1-Terminus</li>
+</ul>
+<p>感谢并欢迎广大用户积极反馈在使用 DeepSeek 模型过程中遇到的各类问题，我们将持续迭代提升模型性能，优化用户使用体验。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-V3.1 发布</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news250821/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news250821/</guid>
+      <pubDate>Wed, 20 Aug 2025 16:00:00 GMT</pubDate>
+      <description>今天，我们正式发布 DeepSeek-V3.1。本次升级包含以下主要变化：</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-V3.1 发布</h3>
+<p>今天，我们正式发布 DeepSeek-V3.1。本次升级包含以下主要变化：</p>
+<ul>
+<li>混合推理架构：一个模型同时支持思考模式与非思考模式；</li>
+<li>更高的思考效率：相比 DeepSeek-R1-0528，DeepSeek-V3.1-Think 能在更短时间内给出答案；</li>
+<li>更强的 Agent 能力：通过 Post-Training 优化，新模型在工具使用与智能体任务中的表现有较大提升。</li>
+</ul>
+<p>官方 App 与网页端模型已同步升级为 DeepSeek-V3.1。用户可以通过“深度思考”按钮，实现思考模式与非思考模式的自由切换。</p>
+<p>DeepSeek API 也已同步升级，deepseek-chat 对应非思考模式，deepseek-reasoner 对应思考模式，且上下文均已扩展为 128K。同时，API Beta 接口支持了 strict 模式的 Function Calling，以确保输出的 Function 满足 schema 定义。详见 官方文档</p>
+<p>另外，我们增加了对 Anthropic API 格式的支持，让大家可以轻松将 DeepSeek-V3.1 的能力接入 Claude Code 框架。详见 官方文档</p>
+<h3>工具调用/智能体支持增强</h3>
+<h3>编程智能体</h3>
+<p>在代码修复测评 SWE 与命令行终端环境下的复杂任务（Terminal-Bench）测试中，DeepSeek-V3.1 相比之前的 DeepSeek 系列模型有明显提高。</p>
+<h3>搜索智能体</h3>
+<p>DeepSeek-V3.1 在多项搜索评测指标上取得了较大提升。在需要多步推理的复杂搜索测试（browsecomp）与多学科专家级难题测试（HLE）上，DeepSeek-V3.1 性能已大幅领先 R1-0528。</p>
+<h3>思考效率提升</h3>
+<p>我们的测试结果显示，经过思维链压缩训练后，V3.1-Think 在输出 token 数减少 20%-50% 的情况下，各项任务的平均表现与 R1-0528 持平。</p>
+<p>同时，V3.1 在非思考模式下的输出长度也得到了有效控制，相比于 DeepSeek-V3-0324 ，能够在输出长度明显减少的情况下保持相同的模型性能。</p>
+<h3>API &amp; 模型开源</h3>
+<h3>模型开源</h3>
+<p>V3.1的 Base 模型在 V3 的基础上重新做了外扩训练，一共增加训练了 840B tokens。Base 模型与后训练模型均已在 Huggingface 与魔搭开源。</p>
+<p>Base 模型：</p>
+<ul>
+<li>Hugging Face： https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Base</li>
+<li>魔搭： https://modelscope.cn/models/deepseek-ai/DeepSeek-V3.1-Base</li>
+</ul>
+<p>后训练模型：</p>
+<ul>
+<li>Hugging Face： https://huggingface.co/deepseek-ai/DeepSeek-V3.1</li>
+<li>魔搭： https://modelscope.cn/models/deepseek-ai/DeepSeek-V3.1</li>
+</ul>
+<p>需要注意的是，DeepSeek-V3.1 使用了 UE8M0 FP8 Scale 的参数精度。另外，V3.1 对分词器及 chat template 进行了较大调整，与 DeepSeek-V3 存在明显差异。建议有部署需求的用户仔细阅读新版说明文档。</p>
+<h3>价格调整</h3>
+<p>我们将于北京时间 2025 年 9 月 6 日凌晨起，对 DeepSeek 开放平台 API 接口调用价格进行如下调整：</p>
+<ul>
+<li>执行新版价格表（如下图所示，详见 定价页面 ）</li>
+<li>取消夜间时段优惠</li>
+</ul>
+<p>在 9 月 6 日前，所有 API 服务仍按原价格政策计费，您可继续享受当前优惠。</p>
+<p>同时，为更好地满足用户的调用需求，我们已进一步扩容 API 服务资源，欢迎使用！</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-R1 更新，思考更深，推理更强</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news250528/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news250528/</guid>
+      <pubDate>Tue, 27 May 2025 16:00:00 GMT</pubDate>
+      <description>DeepSeek R1 模型已完成小版本升级，当前版本为 DeepSeek-R1-0528。用户通过官方网站、APP 或小程序进入对话界面后，开启“深度思考”功能即可体验最新版本。API 也已同步更新，调用方式不变。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-R1 更新，思考更深，推理更强</h3>
+<p>DeepSeek R1 模型已完成小版本升级，当前版本为 DeepSeek-R1-0528。用户通过官方网站、APP 或小程序进入对话界面后，开启“深度思考”功能即可体验最新版本。API 也已同步更新，调用方式不变。</p>
+<h3>深度思考能力强化</h3>
+<p>DeepSeek-R1-0528 仍然使用 2024 年 12 月所发布的 DeepSeek V3 Base 模型作为基座，但在后训练过程中投入了更多算力，显著提升了模型的思维深度与推理能力。</p>
+<p>更新后的 R1 模型在数学、编程与通用逻辑等多个基准测评中取得了当前国内所有模型中首屈一指的优异成绩，并且在整体表现上已接近其他国际顶尖模型，如 o3 与 Gemini-2.5-Pro。</p>
+<p>相较于旧版 R1，新版在复杂推理任务中的表现有了显著提升。例如在 AIME 2025 测试中，新版模型准确率由旧版的 70% 提升至 87.5%。这一进步得益于模型在推理过程中的思维深度增强：在 AIME 2025 测试集上，旧版模型平均每题使用 12K tokens，而新版模型平均每题使用 23K tokens，表明其在解题过程中进行了更为详尽和深入的思考。</p>
+<p>同时，我们蒸馏 DeepSeek-R1-0528 的思维链后训练 Qwen3-8B Base，得到了 DeepSeek-R1-0528-Qwen3-8B。该 8B 模型在数学测试 AIME 2024 中仅次于 DeepSeek-R1-0528，超越 Qwen3-8B （+10.0%），与 Qwen3-235B 相当。 我们相信，DeepSeek-R1-0528 的思维链对于学术界推理模型的研究和工业界针对小模型的开发都将具有重要意义。</p>
+<h3>其他能力更新</h3>
+<ul>
+<li>幻觉改善： 新版 DeepSeek R1 针对“幻觉”问题进行了优化。与旧版相比，更新后的模型在改写润色、总结摘要、阅读理解等场景中，幻觉率降低了 45～50% 左右，能够有效地提供更为准确、可靠的结果</li>
+<li>创意写作： 在旧版 R1 的基础上，更新后的 R1 模型针对议论文、小说、散文等文体进行了进一步优化，能够输出篇幅更长、结构内容更完整的长篇作品，同时呈现出更加贴近人类偏好的写作风格。</li>
+<li>工具调用： DeepSeek-R1-0528 支持工具调用（不支持在 thinking 中进行工具调用）。当前模型 Tau-Bench 测评成绩为 airline 53.5% / retail 63.9%，与 OpenAI o1-high 相当，但与 o3-High 以及 Claude 4 Sonnet 仍有差距。</li>
+</ul>
+<p>此外，DeepSeek-R1-0528 在前端代码生成、角色扮演等领域的能力均有更新和提升。</p>
+<h3>API 更新</h3>
+<p>API 已同步更新，接口与调用方式保持不变。新版 R1 API 仍支持查看模型思考过程，同时还增加了 Function Calling 和 JsonOutput 的支持。</p>
+<p>我们对新版 R1 API 中 max_tokens 参数的含义做了调整：现在 max_tokens用于限制模型单次输出的总长度（包括思考过程），默认为 32K，最大为 64K。请 API 用户及时调整 max_tokens 参数以防输出被提前截断。</p>
+<p>R1 模型的使用方法详见 思考模式指南 。</p>
+<p>本次 R1 更新后，官方网站、小程序、App 端和 API 中的模型上下文长度仍为 64K。如果用户对更长的上下文长度有需求，可以通过其他第三方平台调用上下文长度为 128K 的开源版本 R1-0528 模型。</p>
+<h3>模型开源</h3>
+<p>DeepSeek-R1-0528 与之前的 DeepSeek-R1 使用同样的 base 模型，仅改进了后训练方法。私有化部署时只需要更新 checkpoint 和 tokenizer_config.json（tool calls 相关变动）。模型参数为 685B（其中 14B 为 MTP 层），开源版本上下文长度为 128K（网页端、App 和 API 提供 64K 上下文）。</p>
+<p>DeepSeek-R1-0528 模型权重下载请参考：</p>
+<p>Model Scope: https://modelscope.cn/models/deepseek-ai/DeepSeek-R1-0528</p>
+<p>Huggingface: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528</p>
+<p>与旧版本的 DeepSeek-R1 保持一致，此次我们的开源仓库（包括模型权重）仍然统一采用 MIT License，并允许用户利用模型输出、通过模型蒸馏等方式训练其他模型。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-V3 模型更新，各项能力全面进阶</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news250325/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news250325/</guid>
+      <pubDate>Mon, 24 Mar 2025 16:00:00 GMT</pubDate>
+      <description>DeepSeek V3 模型已完成小版本升级，目前版本号 DeepSeek-V3-0324，用户登录官方网页、APP、小程序进入对话界面后，关闭深度思考即可体验。API 接口和使用方式保持不变。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-V3 模型更新，各项能力全面进阶</h3>
+<p>DeepSeek V3 模型已完成小版本升级，目前版本号 DeepSeek-V3-0324，用户登录官方网页、APP、小程序进入对话界面后， 关闭深度思考 即可体验。API 接口和使用方式保持不变。</p>
+<p>如非复杂推理任务，建议使用新版本 V3 模型，即刻享受速度更加流畅、效果全面提升的对话体验。</p>
+<h3>模型能力提升一览</h3>
+<h3>推理任务表现提高</h3>
+<p>新版 V3 模型借鉴 DeepSeek-R1 模型训练过程中所使用的强化学习技术，大幅提高了在推理类任务上的表现水平，在数学、代码类相关评测集上取得了超过 GPT-4.5 的得分成绩。</p>
+<h3>前端开发能力增强</h3>
+<p>在 HTML 等代码前端任务上，新版 V3 模型生成的代码可用性更高，视觉效果也更加美观、富有设计感。</p>
+<h3>中文写作升级</h3>
+<p>在中文写作任务方面，新版 V3 模型基于 R1 的写作水平进行了进一步优化，同时特别提升了中长篇文本创作的内容质量。</p>
+<h3>中文搜索能力优化</h3>
+<p>新版 V3 模型可以在联网搜索场景下，对于报告生成类指令输出内容更为详实准确、排版更加清晰美观的结果。</p>
+<p>此外，新版 V3 模型在 工具调用、角色扮演、问答闲聊 等方面也得到了一定幅度的能力提升。</p>
+<h3>模型开源</h3>
+<p>DeepSeek-V3-0324 与之前的 DeepSeek-V3 使用同样的 base 模型，仅改进了后训练方法。私有化部署时只需要更新 checkpoint 和 tokenizer_config.json（tool calls 相关变动）。模型参数约 660B，开源版本上下文长度为 128K（网页端、App 和 API 提供 64K 上下文）。V3-0324 模型权重下载请参考：</p>
+<ul>
+<li>Model Scope: https://modelscope.cn/models/deepseek-ai/DeepSeek-V3-0324</li>
+<li>Huggingface: https://huggingface.co/deepseek-ai/DeepSeek-V3-0324</li>
+</ul>
+<p>与 DeepSeek-R1 保持一致，此次我们的开源仓库（包括模型权重）统一采用 MIT License，并允许用户利用模型输出、通过模型蒸馏等方式训练其他模型。</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek-R1 发布，性能对标 OpenAI o1 正式版</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news250120/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news250120/</guid>
+      <pubDate>Sun, 19 Jan 2025 16:00:00 GMT</pubDate>
+      <description>今天，我们正式发布 DeepSeek-R1，并同步开源模型权重。</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek-R1 发布，性能对标 OpenAI o1 正式版</h3>
+<p>今天，我们正式发布 DeepSeek-R1，并同步开源模型权重。</p>
+<ul>
+<li>DeepSeek-R1 遵循 MIT License，允许用户通过蒸馏技术借助 R1 训练其他模型。</li>
+<li>DeepSeek-R1 上线 API，对用户开放思维链输出，通过设置 model=&#39;deepseek-reasoner&#39; 即可调用。</li>
+<li>DeepSeek 官网与 App 即日起同步更新上线。</li>
+</ul>
+<h3>性能对齐 OpenAI-o1 正式版</h3>
+<p>DeepSeek-R1 在后训练阶段大规模使用了强化学习技术，在仅有极少标注数据的情况下，极大提升了模型推理能力。在数学、代码、自然语言推理等任务上，性能比肩 OpenAI o1 正式版。</p>
+<p>在此，我们将 DeepSeek-R1 训练技术全部公开，以期促进技术社区的充分交流与创新协作。</p>
+<p>论文链接：</p>
+<p>https://github.com/deepseek-ai/DeepSeek-R1/blob/main/DeepSeek_R1.pdf</p>
+<h3>蒸馏小模型超越 OpenAI o1-mini</h3>
+<p>我们在开源 DeepSeek-R1-Zero 和 DeepSeek-R1 两个 660B 模型的同时，通过 DeepSeek-R1 的输出，蒸馏了 6 个小模型开源给社区，其中 32B 和 70B 模型在多项能力上实现了对标 OpenAI o1-mini 的效果。</p>
+<p>HuggingFace 链接：</p>
+<p>https://huggingface.co/deepseek-ai</p>
+<h3>开放的许可证和用户协议</h3>
+<p>为了推动和鼓励开源社区以及行业生态的发展，在发布并开源 R1 的同时，我们同步在协议授权层面也进行了如下调整：</p>
+<ul>
+<li>模型开源 License 统一使用 MIT。我们曾针对大模型开源的特点，参考当前行业的通行实践，特别引入 DeepSeek License 为开源社区提供授权，但实践表明非标准的开源 License 可能反而增加了开发者的理解成本。为此，此次我们的开源仓库（包括模型权重）统一采用标准化、宽松的 MIT License，完全开源，不限制商用，无需申请。</li>
+<li>产品协议明确可“模型蒸馏”。为了进一步促进技术的开源和共享，我们决定支持用户进行“模型蒸馏”。我们已更新线上产品的用户协议，明确允许用户利用模型输出、通过模型蒸馏等方式训练其他模型。</li>
+</ul>
+<h3>App与网页端</h3>
+<p>登录DeepSeek官网或官方App，打开“深度思考”模式，即可调用最新版 DeepSeek-R1 完成各类推理任务。</p>
+<h3>API 及定价</h3>
+<p>DeepSeek-R1 API 服务定价为每百万输入 tokens 1 元（缓存命中）/ 4 元（缓存未命中），每百万输出 tokens 16 元。</p>
+<p>详细的 API 调用指南请参考官方文档：</p>
+<p>思考模式指南</p>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+    <item>
+      <title>DeepSeek APP</title>
+      <link>https://api-docs.deepseek.com/zh-cn/news/news250115/</link>
+      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news250115/</guid>
+      <pubDate>Tue, 14 Jan 2025 16:00:00 GMT</pubDate>
+      <description>打开 Markdown DeepSeek APP</description>
+      <content:encoded><![CDATA[<p>打开 Markdown</p>
+<h3>DeepSeek APP</h3>]]></content:encoded>
+      <category>DeepSeek</category>
+      <category>官方公告</category>
+    </item>
+  </channel>
+</rss>

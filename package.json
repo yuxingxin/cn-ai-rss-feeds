@@ -1,0 +1,12 @@
+{
+  "name": "cn-ai-rss-feeds",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "generate": "node src/run.ts",
+    "test": "node --test test/*.test.ts"
+  }
+}
