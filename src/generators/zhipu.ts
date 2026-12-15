@@ -1,4 +1,13 @@
-import { cleanText, fetchText, markdownToHtml, shortHash, truncateSummary } from "../http.ts";
+import {
+  cleanText,
+  fetchOptionalText,
+  fetchText,
+  mapWithConcurrency,
+  markdownToHtml,
+  shortHash,
+  stripHtmlTags,
+  truncateSummary,
+} from "../http.ts";
 import type { FeedItem, FeedSpec } from "../types.ts";
 
 const RELEASES_MD_URL = "https://docs.bigmodel.cn/cn/update/new-releases.md";
@@ -29,7 +38,12 @@ function normalizeDocLinks(markdown: string): string {
   );
 }
 
-export function parseZhipuReleasesMarkdown(markdown: string): FeedItem[] {
+interface ParsedZhipuEntry {
+  item: FeedItem;
+  linkedDocMdUrl: string | null;
+}
+
+function parseZhipuEntries(markdown: string): ParsedZhipuEntry[] {
   const cleaned = stripMintlifyPreamble(markdown);
   const lines = cleaned.split("\n");
   const blocks: Array<{ date: string; lines: string[] }> = [];
@@ -53,7 +67,7 @@ export function parseZhipuReleasesMarkdown(markdown: string): FeedItem[] {
   if (current) blocks.push(current);
 
   const dateCounters = new Map<string, number>();
-  const items: FeedItem[] = [];
+  const entries: ParsedZhipuEntry[] = [];
 
   for (const block of blocks) {
     const nonEmpty = block.lines.map(l => l.trim()).filter(Boolean);
@@ -69,7 +83,11 @@ export function parseZhipuReleasesMarkdown(markdown: string): FeedItem[] {
     dateCounters.set(block.date, idx + 1);
     const publishedAt = new Date(baseDate.getTime() - idx * 60_000);
 
-    const bodyMd = normalizeDocLinks(block.lines.join("\n").trim());
+    const rawBodyMd = block.lines.join("\n").trim();
+    const linkedMatch = /\((https:\/\/docs\.bigmodel\.cn\/[^\s)#]+?\.md)(?:#[^\s)]*)?\)/.exec(rawBodyMd);
+    const linkedDocMdUrl = linkedMatch?.[1] ?? null;
+
+    const bodyMd = normalizeDocLinks(rawBodyMd);
     const bodyText = bodyMd
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .replace(/[*_`>#-]/g, " ");
@@ -78,22 +96,57 @@ export function parseZhipuReleasesMarkdown(markdown: string): FeedItem[] {
     const entryHash = shortHash(`${block.date}:${title}`);
     const url = `https://docs.bigmodel.cn/cn/update/new-releases?entry=${block.date}-${entryHash}`;
 
-    items.push({
-      title,
-      url,
-      publishedAt,
-      summary,
-      contentHtml: markdownToHtml(bodyMd),
-      categories: ["智谱 AI", "GLM"],
+    entries.push({
+      item: {
+        title,
+        url,
+        publishedAt,
+        summary,
+        contentHtml: markdownToHtml(bodyMd),
+        categories: ["智谱 AI", "GLM"],
+      },
+      linkedDocMdUrl,
     });
   }
 
-  return items.slice(0, 20);
+  return entries.slice(0, 20);
+}
+
+export function parseZhipuReleasesMarkdown(markdown: string): FeedItem[] {
+  return parseZhipuEntries(markdown).map(entry => entry.item);
 }
 
 async function generateZhipuItems(): Promise<FeedItem[]> {
   const md = await fetchText(RELEASES_MD_URL);
-  return parseZhipuReleasesMarkdown(md);
+  const entries = parseZhipuEntries(md);
+  const docCache = new Map<string, Promise<string>>();
+
+  const loadLinkedDoc = (docUrl: string): Promise<string> => {
+    let pending = docCache.get(docUrl);
+    if (!pending) {
+      pending = fetchOptionalText(docUrl, { timeoutMs: 8000 })
+        .then(res => (res.ok ? stripMintlifyPreamble(res.text).slice(0, 2200) : ""))
+        .catch(() => "");
+      docCache.set(docUrl, pending);
+    }
+    return pending;
+  };
+
+  return mapWithConcurrency(entries, 4, async ({ item, linkedDocMdUrl }) => {
+    const existingPlainLen = stripHtmlTags(item.contentHtml ?? "").length;
+    if (existingPlainLen >= 350 || !linkedDocMdUrl) {
+      return item;
+    }
+    const docMd = await loadLinkedDoc(linkedDocMdUrl);
+    if (!docMd) {
+      return item;
+    }
+    const docHtml = markdownToHtml(normalizeDocLinks(docMd), 2400);
+    return {
+      ...item,
+      contentHtml: [item.contentHtml, docHtml].filter(Boolean).join("\n"),
+    };
+  });
 }
 
 export const zhipuSpec: FeedSpec = {

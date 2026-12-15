@@ -19,7 +19,58 @@
 <li>支持 OpenAI Chat Completion / Response 与 Anthropic Message 协议接入</li>
 <li>原生支持图像、视频、文件多模态输入，1M 上下文，最大输出 128K</li>
 <li>标准API 端点默认开启保留式思考（<code>thinking.clear_thinking</code> 默认 <code>false</code>），其余协议与 GLM-5.3 保持一致</li>
-</ul>]]></content:encoded>
+</ul>
+<h2>GLM-5.4</h2>
+<h2>概览</h2>
+<p><strong>GLM-5.4</strong> 是智谱首款采用 <strong>Loop Transformer 架构</strong>的旗舰模型，新增视觉理解能力，并将编程拓展到<strong>视频制作、游戏开发、3D 建模和机械设计</strong>。我们把这一方向称为“泛 Coding”。在支持工具调用的环境中，开发者可以给出分镜、参考图或设计要求，让模型编写代码、调用专业软件，并根据运行结果继续修改作品。</p>
+<ul>
+<li><strong>极致的 Scaling Loop 提升智能上限</strong></li>
+</ul>
+<p>Loop Transformer 可以让一组共享权重的层循环执行，模型因此可以在参数量不变的情况下进行更深度的推理，让 GLM-5.4 的智能水平达到 2-3T 级模型。</p>
+<ul>
+<li><strong>更强的泛 Coding 与长程任务能力</strong></li>
+</ul>
+<p>在覆盖 200 个真实编程场景的内部实战评测中，GLM-5.4 的整体编程体验在参评国产模型中位居前列，在视觉 Coding、视觉复刻和长程任务中表现突出。</p>
+<blockquote><p>[card] 输入模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>视频、图像、文本、文件</p></blockquote>
+<blockquote><p>[card] 输出模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>文本</p></blockquote>
+<blockquote><p>[card] 上下文窗口</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>1M</p></blockquote>
+<blockquote><p>[card] 最大输出</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>128K</p></blockquote>
+<h2>如何使用</h2>
+<h4><strong>模型 API</strong></h4>
+<p><strong>Model Code</strong>：<code>glm-5.4</code></p>
+<p><strong>接口文档</strong>：<a href="https://docs.bigmodel.cn/api-reference/%e6%a8%a1%e5%9e%8b-api/%e5%af%b9%e8%af%9d%e8%a1%a5%e5%85%a8">Chat Completion API</a> \</p>
+<p><strong>参数说明</strong>：文本参数与 GLM-5.3 保持一致，支持 1M 上下文。\</p>
+<p><strong>图片参数</strong>：在 <code>messages[].content[]</code> 中添加 <code>type: image_url</code> 内容块，通过 <code>image_url.url</code> 传入图片 URL（推荐）或 Base64 Data URL；多图可添加多个 <code>image_url</code> 。\</p>
+<p><strong>推荐设置</strong>： <code>temperature: 1</code>、<code>top_p: 0.95</code>、<code>reasoning_effort: max</code>；<code>thinking.type</code> 仅支持 <code>enabled</code>，建议设置 <code>thinking.clear_thinking: false</code>。流式调用建议同时开启 <code>stream: true</code> 和 <code>tool_stream: true</code>。</p>
+<h4><strong>GLM Coding Plan</strong></h4>
+<p>您可以在常用工具中使用 GLM-5.4。有周限额用户使用 GLM-5.4 时，该模型的可用额度提升至 GLM-5.3 的 1.5 倍。\</p>
+<p>立即订阅：<a href="https://www.bigmodel.cn/glm-coding">个人版订阅</a>、<a href="https://bigmodel.cn/glm-coding?plantype=team">团队版订阅</a>。</p>
+<h2>能力支持</h2>
+<ul>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/thinking-mode">思考模式</a>：提供多种思考模式，覆盖不同任务需求</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/streaming">流式输出</a>：支持实时流式响应，提升用户交互体验</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/function-calling">Function Calling</a>：强大的工具调用能力，支持多种外部工具集成</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/vision">视觉理解</a>：原生支持图像、视频与文件输入的多模态理解</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/cache">上下文缓存</a>：智能缓存机制，优化长对话性能</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/struct-output">结构化输出</a>：支持 JSON 等结构化格式输出，便于系统集成</li>
+</ul>
+<h2>详细介绍</h2>
+<p>过去三个月，我们同时激进地 Scaling Loop 和模型大小。大家首先看到 Loop 架构带来的惊喜。Loop Transformer 可以让一组共享权重的层循环执行，模型因此可以在参数量不变的情况下进行更深度的推理，等效获得更大尺寸的模型效果。</p>
+<ul>
+<li><strong>GLM-5.4 是我们第一代采用 Loop Transformer 架构的旗舰模型。</strong> 收获了效果，智能水平达到 2-3T 级模型。</li>
+<li><strong>GLM-5.4 是“泛 Coding”的开启。</strong> 代码正在成为完成更广泛任务的基础，解锁了不少新能力。</li>
+</ul>
+<p>我们也发现了一些问题，比如模型很容易进入“雷霆大思考”模式（但我们发现这种长时间思考可以持续提升效果——模型在思考中不断反思、自我修正，这正是我们在长程任务上一直想要的能力）。</p>
+<h4>泛 Coding</h4>
+<p>代码（Co</p>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
     </item>
@@ -30,7 +81,47 @@
       <pubDate>Sun, 22 Nov 2026 16:00:00 GMT</pubDate>
       <description>Managed Agents 运行中引导 通过 Session Events 追加要求，符合条件的消息可在下一次模型请求前进入当前轮。通过成员消息追踪协作进度。</description>
       <content:encoded><![CDATA[<p>Managed Agents 运行中引导</p>
-<p>通过 <a href="https://docs.bigmodel.cn/cn/managed-agents/events#在执行中补充指令">Session Events</a> 追加要求，符合条件的消息可在下一次模型请求前进入当前轮。通过<a href="https://docs.bigmodel.cn/cn/managed-agents/multiagent">成员消息</a>追踪协作进度。</p>]]></content:encoded>
+<p>通过 <a href="https://docs.bigmodel.cn/cn/managed-agents/events#在执行中补充指令">Session Events</a> 追加要求，符合条件的消息可在下一次模型请求前进入当前轮。通过<a href="https://docs.bigmodel.cn/cn/managed-agents/multiagent">成员消息</a>追踪协作进度。</p>
+<h2>事件与流式输出</h2>
+<p>事件（Event）是你的应用与会话之间的唯一通信通道：用户消息、Agent 回复、工具调用与结果、状态变化，全部以事件形式流动，并在服务端持久化为事件历史。本页介绍事件类型、三个事件接口的用法，以及自定义工具、审批、打断等进阶场景。</p>
+<p>只需在会话空闲、定时任务触发或凭据异常时通知业务系统，可使用 <a href="https://docs.bigmodel.cn/cn/managed-agents/webhooks">Webhook 通知</a>。Webhook 不传递逐步输出，事件名与本页的 Session 事件流不同。</p>
+<h2>事件类型</h2>
+<h3>客户端 → 平台</h3>
+<p>| 事件 | 说明 |</p>
+<p>| - | - |</p>
+<p>| <strong>user.message</strong> | 用户消息。content 是非空内容块数组：text / image / document（text 或 file source）。图片支持 base64、url 或 file 来源，格式与限制见[图片输入](#图片输入)。 |</p>
+<p>| <strong>user.interrupt</strong> | 请求停止当前工作。平台会主动停止当前模型响应，并向运行中的命令发出停止信号；命令若在宽限期内（当前约 3 秒）没有结束，会被强制终止。可选 reason 字段当前不持久化。 |</p>
+<p>| <strong>user.custom\_tool\_result</strong> | 回传自定义工具的执行结果，见下文。 |</p>
+<p>| <strong>user.tool\_confirmation</strong> | 批准或拒绝一次 always\_ask 工具调用，见<a href="https://docs.bigmodel.cn/cn/managed-agents/permission-policies">工具权限</a>。 |</p>
+<h3>图片输入</h3>
+<p>图片输入需使用账号已开放的视觉模型，例如 <strong>glm-5.3-flash</strong> 或 <strong>glm-5.3-flashx</strong>；纯文本模型会在入队时返回 400。<code>image</code> 块必须带 <code>source</code>，不能使用 Chat Completions 的 <code>image_url</code> 块格式。</p>
+<p>| source.type | 必填字段 | 用途 |</p>
+<p>| - | - | - |</p>
+<p>| <code>base64</code> | <code>media_type</code>、<code>data</code> | 内联标准 Base64 图片；格式为 JPEG、PNG、GIF 或 WebP |</p>
+<p>| <code>file</code> | <code>file_id</code> | 引用通过 <a href="https://docs.bigmodel.cn/cn/managed-agents/files">Files API</a>上传且当前身份可访问的图片，适合复用 |</p>
+<p>| <code>url</code> | <code>url</code> | 读取公网 HTTPS 图片地址；受账号网络策略限制，须能从平台访问，建议优先上传文件 |</p>
+<p>例如，发送已上传的图片：</p>
+<p>```json theme={null}</p>
+<p>{</p>
+<p>&quot;events&quot;: [{</p>
+<p>&quot;type&quot;: &quot;user.message&quot;,</p>
+<p>&quot;content&quot;: [</p>
+<p>{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;请解释这张图。&quot;},</p>
+<p>{&quot;type&quot;: &quot;image&quot;, &quot;source&quot;: {&quot;type&quot;: &quot;file&quot;, &quot;file_id&quot;: &quot;file_example&quot;}}</p>
+<p>]</p>
+<p>}]</p>
+<p>}</p>
+<p>```</p>
+<p>API 每条事件最多 50 张图片，单张解码后最多 50 MiB；1–20 张时，每张宽和高各不超过 8000 px，21–50 张时各不超过 2000 px。图片 Base64 总量最多 112 MiB，带图请求体最多 128 MiB；需要同时满足这些限制。图片无效、不可访问或超限会使整批事件失败，不会部分写入。</p>
+<p><strong>控制台会话输入框仍限制每条消息最多 3 张、每张 5 MiB</strong>，与 API 上限不同。上传文件作为 <code>image</code> 来源是给模型读图；挂载为 File Resource 则是给沙箱代码读取，两种方式可按任务分别使用。</p>
+<p><code>user.custom_tool_result</code> 同样接受这三种图片来源。新协议下，内置工具和 MCP 工具结果也可包含图片，以有效期 24 小时的 URL 返回；需要长期保留时请及时下载。旧协议的工具结果不返回图片块。</p>
+<p>长会话的历史图片仍受单次模型请求预算限制；超出预算时平台保留较新的图片，较早图片会替换为占位文字。需要再次分析历史图片时，应重新提供。</p>
+<h3>平台 → 客户端</h3>
+<p>| 事件 | 说明 |</p>
+<p>| - | - |</p>
+<p>| <strong>agent.message</strong> | Agent 的文本回复，content 为内容块数组。本轮不一定有这条事件，结束以 <strong>session.status\_idle</strong> 为准。 |</p>
+<p>| <strong>agent.thinking</strong> | 新协议下可带 content 文本块，并可订阅 Thinking delta；旧协议仍是无内容进度信号。 |</p>
+<p>| <strong>agent.tool\_use</strong> / <strong>agent.tool\_result</strong> | 内置工具的调用（name、input、evaluated\_permission）与结果（含 is\_e</p>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
     </item>
@@ -46,7 +137,58 @@
 <li>以 Scaling Loop 突破智能上限：采用 Loop Transformer 架构，通过循环复用网络层实现更深度推理，智能水平比肩 2–3T 级模型。</li>
 <li>原生视觉编程，解锁“泛 Coding”创作：具备原生视觉编程能力，融合代码与视觉理解能力，支持视频创作、游戏开发、3D 建模与机械设计。</li>
 <li>自主完成复杂任务：多阶段拆解与自我验证能力全面增强，可自主调用工具、多轮迭代，高效交付长链路复杂任务。</li>
-</ul>]]></content:encoded>
+</ul>
+<h2>GLM-5.4</h2>
+<h2>概览</h2>
+<p><strong>GLM-5.4</strong> 是智谱首款采用 <strong>Loop Transformer 架构</strong>的旗舰模型，新增视觉理解能力，并将编程拓展到<strong>视频制作、游戏开发、3D 建模和机械设计</strong>。我们把这一方向称为“泛 Coding”。在支持工具调用的环境中，开发者可以给出分镜、参考图或设计要求，让模型编写代码、调用专业软件，并根据运行结果继续修改作品。</p>
+<ul>
+<li><strong>极致的 Scaling Loop 提升智能上限</strong></li>
+</ul>
+<p>Loop Transformer 可以让一组共享权重的层循环执行，模型因此可以在参数量不变的情况下进行更深度的推理，让 GLM-5.4 的智能水平达到 2-3T 级模型。</p>
+<ul>
+<li><strong>更强的泛 Coding 与长程任务能力</strong></li>
+</ul>
+<p>在覆盖 200 个真实编程场景的内部实战评测中，GLM-5.4 的整体编程体验在参评国产模型中位居前列，在视觉 Coding、视觉复刻和长程任务中表现突出。</p>
+<blockquote><p>[card] 输入模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>视频、图像、文本、文件</p></blockquote>
+<blockquote><p>[card] 输出模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>文本</p></blockquote>
+<blockquote><p>[card] 上下文窗口</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>1M</p></blockquote>
+<blockquote><p>[card] 最大输出</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>128K</p></blockquote>
+<h2>如何使用</h2>
+<h4><strong>模型 API</strong></h4>
+<p><strong>Model Code</strong>：<code>glm-5.4</code></p>
+<p><strong>接口文档</strong>：<a href="https://docs.bigmodel.cn/api-reference/%e6%a8%a1%e5%9e%8b-api/%e5%af%b9%e8%af%9d%e8%a1%a5%e5%85%a8">Chat Completion API</a> \</p>
+<p><strong>参数说明</strong>：文本参数与 GLM-5.3 保持一致，支持 1M 上下文。\</p>
+<p><strong>图片参数</strong>：在 <code>messages[].content[]</code> 中添加 <code>type: image_url</code> 内容块，通过 <code>image_url.url</code> 传入图片 URL（推荐）或 Base64 Data URL；多图可添加多个 <code>image_url</code> 。\</p>
+<p><strong>推荐设置</strong>： <code>temperature: 1</code>、<code>top_p: 0.95</code>、<code>reasoning_effort: max</code>；<code>thinking.type</code> 仅支持 <code>enabled</code>，建议设置 <code>thinking.clear_thinking: false</code>。流式调用建议同时开启 <code>stream: true</code> 和 <code>tool_stream: true</code>。</p>
+<h4><strong>GLM Coding Plan</strong></h4>
+<p>您可以在常用工具中使用 GLM-5.4。有周限额用户使用 GLM-5.4 时，该模型的可用额度提升至 GLM-5.3 的 1.5 倍。\</p>
+<p>立即订阅：<a href="https://www.bigmodel.cn/glm-coding">个人版订阅</a>、<a href="https://bigmodel.cn/glm-coding?plantype=team">团队版订阅</a>。</p>
+<h2>能力支持</h2>
+<ul>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/thinking-mode">思考模式</a>：提供多种思考模式，覆盖不同任务需求</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/streaming">流式输出</a>：支持实时流式响应，提升用户交互体验</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/function-calling">Function Calling</a>：强大的工具调用能力，支持多种外部工具集成</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/vision">视觉理解</a>：原生支持图像、视频与文件输入的多模态理解</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/cache">上下文缓存</a>：智能缓存机制，优化长对话性能</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/struct-output">结构化输出</a>：支持 JSON 等结构化格式输出，便于系统集成</li>
+</ul>
+<h2>详细介绍</h2>
+<p>过去三个月，我们同时激进地 Scaling Loop 和模型大小。大家首先看到 Loop 架构带来的惊喜。Loop Transformer 可以让一组共享权重的层循环执行，模型因此可以在参数量不变的情况下进行更深度的推理，等效获得更大尺寸的模型效果。</p>
+<ul>
+<li><strong>GLM-5.4 是我们第一代采用 Loop Transformer 架构的旗舰模型。</strong> 收获了效果，智能水平达到 2-3T 级模型。</li>
+<li><strong>GLM-5.4 是“泛 Coding”的开启。</strong> 代码正在成为完成更广泛任务的基础，解锁了不少新能力。</li>
+</ul>
+<p>我们也发现了一些问题，比如模型很容易进入“雷霆大思考”模式（但我们发现这种长时间思考可以持续提升效果——模型在思考中不断反思、自我修正，这正是我们在长程任务上一直想要的能力）。</p>
+<h4>泛 Coding</h4>
+<p>代码（Co</p>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
     </item>
@@ -62,6 +204,55 @@
 <li>原生融入视觉能力，使模型能够主动观察界面、渲染与交互反馈并持续迭代改进，实现代码、浏览器与图形界面的协同闭环。</li>
 <li>极致高效混合架构：采用线性注意力与稀疏注意力混合架构（总参 320B，激活 18B），计算量与 KV 缓存较 GLM-5.3 大幅降低。</li>
 <li>超越 Coding 的专业工作伙伴：拓展至 Office 文档与金融研究工作流，自主拆解复杂目标、调用工具、检查优化输出。</li>
+</ul>
+<h2>GLM-5.3-Flash/FlashX</h2>
+<h2>概览</h2>
+<p><strong>GLM-5.3-Flash/GLM-5.3-FlashX</strong> 是 GLM-5 系列首个原生多模态模型，以极致低成本架构实现超越 GLM-5.2 的更强智能：</p>
+<ul>
+<li><strong>极致高效的混合架构</strong></li>
+</ul>
+<p>总参数量 320B、激活参数量 18B，是首个采用稀疏注意力与线性注意力混合架构的开源前沿模型。相比 GLM-5.3，注意力计算量和 KV 缓存大小分别降低 3.01 倍和 4.44 倍。</p>
+<ul>
+<li><strong>原生多模态的视觉 Coding</strong></li>
+</ul>
+<p>视觉能力原生融入 Coding 循环，模型能主动观察界面、渲染结果与交互反馈并持续改进，在代码、浏览器与图形界面之间协同完成任务。</p>
+<ul>
+<li><strong>超越 Coding 的专业工作伙伴</strong></li>
+</ul>
+<p>拓展至 Office、金融研究和专业文档等场景，可自主拆解目标、调用工具并优化输出，交付 PPTX、PDF、DOCX、XLSX 等高质量成品。</p>
+<p>为满足快速增长的需求，我们持续加大 Infra 投入与推理优化。现推出 <strong>GLM-5.3-FlashX</strong>  ，推理速度达 <strong>200 tokens/s</strong>，提供更快、更流畅的模型体验。</p>
+<p><a href="https://z.ai/blog/glm-5.3-flash">技术报告</a>｜<a href="https://bigmodel.cn/trialcenter/modeltrial/visual">体验中心</a></p>
+<blockquote><p>[card] 输入模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>视频、图像、文本、文件</p></blockquote>
+<blockquote><p>[card] 输出模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>文本</p></blockquote>
+<blockquote><p>[card] 上下文窗口</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>1M</p></blockquote>
+<blockquote><p>[card] 最大输出</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>128K</p></blockquote>
+<h2>如何使用</h2>
+<h4><strong>模型 API</strong></h4>
+<p><strong>Model Code</strong>：<code>glm-5.3-flash</code>/<code>glm-5.3-flashx</code>/<code>glm-5.3-flashx-legal</code> \</p>
+<p><strong>接口文档</strong>：<a href="https://docs.bigmodel.cn/api-reference/%e6%a8%a1%e5%9e%8b-api/%e5%af%b9%e8%af%9d%e8%a1%a5%e5%85%a8">Chat Completion API</a> \</p>
+<p><strong>参数说明</strong>：文本参数与 GLM-5.3 保持一致，支持 1M 上下文。\</p>
+<p><strong>图片参数</strong>：在 <code>messages[].content[]</code> 中添加 <code>type: image_url</code> 内容块，通过 <code>image_url.url</code> 传入图片 URL（推荐）或 Base64 Data URL；多图可添加多个 <code>image_url</code> 。\</p>
+<p><strong>推荐设置</strong>： <code>temperature: 1</code>、<code>top_p: 0.95</code>、<code>reasoning_effort: max</code>；<code>thinking.type</code> 仅支持 <code>enabled</code>，建议设置 <code>thinking.clear_thinking: false</code>。流式调用建议同时开启 <code>stream: true</code> 和 <code>tool_stream: true</code>。</p>
+<h4><strong>GLM Coding Plan</strong></h4>
+<p>已全面放开，您可以在常用工具中使用 GLM-5.3-Flash（套餐当前暂未开放 GLM-5.3-FlashX），相较于 GLM-5.3，可用额度增加至 3 倍。11 月 24 日至 12 月 24 日限时活动期间，调用 GLM-5.3-Flash 按原抵扣系数的 50% 结算，可用额度为原来的 2 倍。\</p>
+<p>新版 GLM Coding Plan 采用基于积分的配额系统，额度公开透明。在包括周末全天在内的非高峰时段进行的模型调用仅消耗标准积分的 50%。\</p>
+<p>立即订阅：<a href="https://www.bigmodel.cn/glm-coding">个人版订阅</a>、<a href="https://bigmodel.cn/glm-coding?plantype=team">团队版订阅</a>。</p>
+<h2>能力支持</h2>
+<ul>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/thinking-mode">思考模式</a>：提供多种思考模式，覆盖不同任务需求，<code>thinking.type</code> 仅支持 <code>enabled</code>，不支持关闭思考</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/streaming">流式输出</a>：支持实时流式响应，提升用户交互体验</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/function-calling">Function Calling</a>：强大的工具调用能力，支持多种外部工具集成</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/cache">上下文缓存</a>：智能缓存机制，优化长对话性能</li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/struct-output">结构化输出</a>：支持 JSON 等结构化格式输出，便于系统集成</li>
+<li>视觉理解：原生多模态输入，支持图片</li>
 </ul>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
@@ -77,6 +268,60 @@
 <ul>
 <li>更强的编程能力：GLM-5.3 的编程能力大幅提升，在智谱内部 Z.ai Code Bench 上较 GLM-5.2 提升了 50%，在包括 Terminal Bench 3.0 等公开基准测试中达到开源模型 SOTA 水平</li>
 <li>涌现的网络安全能力：在白盒代码审查与漏洞发现持平 Mythos 5，已联合多个中国安全团队测试并累计发现 2436 个漏洞（1097 个中高危）</li>
+</ul>
+<h2>GLM-5.3</h2>
+<blockquote><p>[!TIP]</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM Coding Plan 已全量上线 GLM-5.3，编程体感较前代大幅提升50%。 <a href="https://bigmodel.cn/glm-coding">立即订阅</a></p></blockquote>
+<h2>概览</h2>
+<p>GLM-5.3 是智谱旗舰模型，复杂软件工程与 Agent 任务能力全面进阶。它使用与 GLM-5.2 相同的基础模型——所有提升均来自后训练。与 GLM-5.2 相比，它在复杂编程和长程任务方面表现更加出色：</p>
+<ul>
+<li><strong>更强的编程能力</strong></li>
+</ul>
+<p>GLM-5.3 的编程能力大幅提升，在智谱内部 Z.ai Code Bench 上较 GLM-5.2 提升了 50%，在包括 Terminal Bench 3.0、Agents&#39; Last Exam (CLI) 在内的公开基准测试中达到开源模型 SOTA 水平。</p>
+<ul>
+<li><strong>涌现的网络安全能力</strong></li>
+</ul>
+<p>随着后训练规模持续扩大，模型的网络安全能力以超出预期的速度提升。GLM-5.3 在漏洞发现基准 CyberGym 上取得当前最佳成绩；越深入漏洞利用链，其相较 GLM-5.2 的提升越显著，在漏洞利用类基准测试中的得分达到 GLM-5.2 的两倍以上。</p>
+<p><a href="https://z.ai/blog/glm-5.3">技术报告</a> ｜ <a href="https://bigmodel.cn/trialcenter/modeltrial/text?modelCode=glm-5.3">体验中心</a></p>
+<h2>功能变更</h2>
+<p>GLM-5.3 目前仅支持处理文本模态信息，支持 1M 上下文窗口，最大输出 Tokens 为 128K。\</p>
+<p>GLM-5.3 会始终启用思考功能，支持三个思考强度级别：<code>low</code>、<code>high</code> 和 <code>max</code>，并不再支持禁用思考功能。思考功能参数说明如下：</p>
+<p>| Parameter | Values | Default | Description |</p>
+<p>| :- | :- | :- | :- |</p>
+<p>| <code>thinking.type</code> | <code>enabled</code> | <code>enabled</code> | 仅支持开启思考，不支持禁用思考 |</p>
+<p>| <code>reasoning_effort</code> | <code>low</code>, <code>high</code>, <code>max</code> | <code>max</code> | <code>low</code>-轻量推理；<code>high</code>-增强推理；<code>max</code>-深度推理 |</p>
+<blockquote><p>[!NOTE]</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>迁移提示：如果您的应用当前使用 <code>thinking.type: &quot;disabled&quot;</code>，请在将模型 ID 更新为 <code>glm-5.3</code> 之前，将其更改为 <code>enabled</code>，并将 <code>reasoning_effort</code> 设置为 <code>low</code>。否则，请求将失败。</p></blockquote>
+<p>建议您在 Coding 等复杂任务上使用 <code>max</code>，示例如下：</p>
+<p>```json theme={null}</p>
+<p>{</p>
+<p>&quot;model&quot;: &quot;glm-5.3&quot;,</p>
+<p>&quot;thinking&quot;: { &quot;type&quot;: &quot;enabled&quot; },</p>
+<p>&quot;reasoning_effort&quot;: &quot;max&quot;</p>
+<p>}</p>
+<p>```</p>
+<p>关于更多深度思考能力详细介绍，请查阅文档：<a href="https://docs.bigmodel.cn/cn/guide/capabilities/thinking">深度思考</a></p>
+<h2>如何使用</h2>
+<h4><strong>模型 API</strong></h4>
+<p>支持的协议与接入端点如下：</p>
+<p>| 协议类型 | Base URL |</p>
+<p>| :- | :- |</p>
+<p>| OpenAI Chat Completion 协议 | <code>https://open.bigmodel.cn/api/paas/v4</code> |</p>
+<p>| OpenAI Response 协议 | <code>https://open.bigmodel.cn/api/v1</code> |</p>
+<p>| Anthropic Message 协议 | <code>https://open.bigmodel.cn/api/anthropic</code> |</p>
+<p><a href="https://docs.bigmodel.cn/api-reference/%E6%A8%A1%E5%9E%8B-api/%E5%AF%B9%E8%AF%9D%E8%A1%A5%E5%85%A8">↗ 接口文档</a>：了解如何调用 API</p>
+<blockquote><p>[!NOTE]</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>如果您有订阅过 GLM Coding Plan（含已过期），那么暂时您只能通过 OpenAI Chat Completion 协议调用模型 API，我们将在近期迭代优化。</p></blockquote>
+<h4><strong>GLM Coding Plan</strong></h4>
+<p>您可以在常用的编程智能体中使用 GLM-5.3。<a href="https://docs.bigmodel.cn/cn/coding-plan/latest-model">接入指南</a>\</p>
+<p>新版 GLM Coding Plan 采用基于积分的配额系统，额度公开透明。在包括周末全天在内的非高峰时段进行的模型调用仅消耗标准积分的 50%。\</p>
+<p>立即订阅：<a href="https://www.bigmodel.cn/glm-coding">个人版</a>、<a href="https://bigmodel.cn/glm-coding?plantype=team">团队版</a>。</p>
+<h2>能力支持</h2>
+<ul>
+<li>[思考模式](https://docs.bigmodel</li>
 </ul>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
@@ -93,7 +338,80 @@
 <li>支持 1M 无损上下文，长程任务能力显著提升，减少复杂任务中的上下文漂移与目标遗忘</li>
 <li>Coding 与长程任务评测达到开源 SOTA，在复杂系统工程、深度调试中表现更稳</li>
 <li>真实开发体感显著提升，项目级上下文承载、工程规范遵循与多端开发更可靠</li>
-</ul>]]></content:encoded>
+</ul>
+<h2>GLM-5.2</h2>
+<h2>概览</h2>
+<p><strong>GLM-5.2</strong> 是面向长任务时代的旗舰模型。支持真正可用的 1M 上下文，实测可承载项目级工程上下文，长程任务执行更稳定、工程规范遵循更可靠，开发场景成功率进一步提升。一次任务即可完成“从需求到多端可部署产物”的完整开发链路。</p>
+<blockquote><p>[card] 定位</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>旗舰基座模型</p></blockquote>
+<blockquote><p>[card] 输入模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>文本</p></blockquote>
+<blockquote><p>[card] 输出模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>文本</p></blockquote>
+<blockquote><p>[card] 上下文窗口</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>1M</p></blockquote>
+<blockquote><p>[card] 最大输出 Tokens</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>128K</p></blockquote>
+<h2>能力支持</h2>
+<blockquote><p>[card] <a href="https://docs.bigmodel.cn/cn/guide/capabilities/thinking-mode">思考模式</a></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>提供多种思考模式，覆盖不同任务需求</p></blockquote>
+<blockquote><p>[card] <a href="https://docs.bigmodel.cn/cn/guide/capabilities/streaming">流式输出</a></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>支持实时流式响应，提升用户交互体验</p></blockquote>
+<blockquote><p>[card] <a href="https://docs.bigmodel.cn/cn/guide/capabilities/function-calling">Function Calling</a></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>强大的工具调用能力，支持多种外部工具集成</p></blockquote>
+<blockquote><p>[card] <a href="https://docs.bigmodel.cn/cn/guide/capabilities/cache">上下文缓存</a></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>智能缓存机制，优化长对话性能</p></blockquote>
+<blockquote><p>[card] <a href="https://docs.bigmodel.cn/cn/guide/capabilities/struct-output">结构化输出</a></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>支持 JSON 等结构化格式输出，便于系统集成</p></blockquote>
+<blockquote><p>[card] MCP</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>可灵活调用外部 MCP 工具与数据源，扩展应用场景</p></blockquote>
+<h2>推荐场景</h2>
+<blockquote><p>[accordion] 项目级工程接管：让模型一次读懂一整个工程</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>最能体现 GLM-5.2 代际差异的起手式。它能持续保留模块边界、架构约束、接口契约、目录结构和历史决策，长任务后半程的上下文断层感明显降低。对复杂项目来说，关键体验是：模型不只读得多，还能把前面形成的工程判断带到后续执行里。</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>推荐体验方式</strong>：</p></blockquote>
+<blockquote><p>选择一个真实业务仓库，最好包含后端、前端或客户端、配置、测试、文档和工程规范。先让模型做技术盘点：</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>&gt; 请阅读当前项目，输出系统架构图谱、核心模块职责、关键接口契约、主要数据流、核心调用链、潜在技术债，以及后续改造时必须遵守的工程约束。</p></blockquote>
+<blockquote><p>[accordion] 长程重构执行：把真实改造任务交给它跑到底</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM-5.2 在跨文件、多步骤、长链路任务中更稳。它会先拆解目标、识别依赖和风险，再分阶段实现、验证和收口。适合测试模块解耦、接口迁移、目录治理、SDK 适配、跨语言重构等需要连续推进的任务。</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>推荐体验方式</strong>：</p></blockquote>
+<blockquote><p>选择一个中型改造任务，给清楚边界，开启 /goal 模式：</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>&gt; 请在不改变业务逻辑、接口签名和运行结果的前提下，完成当前模块的解耦重构。先给出执行计划、影响范围、风险边界和验证方式，完成后运行必要测试并输出验证结果。</p></blockquote>
+<blockquote><p>[accordion] 生产级规范压力测试：看它能否守住研发硬约束</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM-5.2 对工程规范的保持度更高，尤其是在长上下文和多轮执行中。它更能遵守代码风格、架构边界、依赖约束、构建流程、测试要求和提交边界，降低越界修改、无效依赖、跳过验证、擅自提交等风险。</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>推荐体验方式</strong>：</p></blockquote>
+<blockquote><p>把团队真实规范交给模型，例如 CLAUDE.md、Agent.md 中的 lint 规则、构建命令、测试要求、提交规范、禁止操作清单。然后给它一个真实修改任务：</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>&gt; 请严格遵守当前仓库工程规范。不允许引入新依赖，不允许修改接口契约，不允许主动提交。修改完成后运行构建、lint 和测试，并说明验证结果和未覆盖风险。</p></blockquote>
+<blockquote><p>[accordion] 移动端真机调试闭环：从代码实现到设备验证</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM-5.2 在移动端场景中，能覆盖客户端架构、流式消息、长连接状态、本地状态管理、键盘行为、滚动逻辑、系统通知、权限机制和后台恢复。更关键的是，它能结合 ADB、logcat、截图和运行日志定位真机问题，真正贴近移动端工程开发实践。</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>推荐体验方式</strong>：</p></blockquote>
+<blockquote><p>选择一个真实 Android 或小程序任务，让模型从实现走到验证：</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>&gt; 请用 Kotlin 实现一个原生 Android 客户端，对接现有服务端 API，支持多会话、流式消息、语音输入、通知和断线重连。完成后使用 ADB 安装到真机，并结合 logcat 和截图完成调试。</p></blockquote>
+<blockquote><p>[accordion] 微信小程序开发：从 Web 应用迁移到微信小程序</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM-5.2 能处理小程序开发中的页面分包（subpackages）、自定义组件、页面级组件、页面栈管理、wx.request 封装与接口层适配、鉴权与登录态维护（wx.login + 自定义登录态）、应用/页</p></blockquote>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
     </item>
@@ -110,7 +428,84 @@
 <li>支持席位、权限、用量与预算统一管理，帮助团队实现可追踪、可控制的 AI 编程协作</li>
 <li>提供集中账单、统一开票与企业级数据安全保障，默认不将代码、提示词和对话内容用于模型训练</li>
 <li>高级版支持首发接入最新旗舰模型及高峰期资源优先保障，带来更稳定高效的团队开发体验</li>
-</ul>]]></content:encoded>
+</ul>
+<h2>团队版权益</h2>
+<blockquote><p>了解 GLM Coding Plan 团队版的用量、权益和使用规则</p></blockquote>
+<p><a href="https://zhipuaishengchan.datasink.sensorsdata.cn/t/ek">GLM Coding Plan 团队版</a> 是面向企业与开发团队的自助订阅方案。在延续个人版高额智谱顶尖模型用量、兼容全球主流编码工具的基础上，团队版提供灵活的组织管理控制、企业级数据安全和集中账单与发票能力，帮助组织规模化、高效率、成本可控地使用大模型进行 AI 编程。</p>
+<blockquote><p>[card] 团队版套餐售前咨询</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>微信扫码咨询</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>!<a href="https://cdn.bigmodel.cn/markdown/1780575994593wechat_customer%281%29.png?attname=wechat_customer%281%29.png">Main dashboard interface</a></p></blockquote>
+<blockquote><p>[card] <a href="https://zhipu-ai.feishu.cn/wiki/TrlMwahsfihLrKkZsy0cpuTenCz?from=from_copylink">GLM Coding 开发者社区</a></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>官方知识库</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>* 入门指南</p></blockquote>
+<blockquote><p>* 实战教程</p></blockquote>
+<blockquote><p>* 应用案例</p></blockquote>
+<h2>团队套餐专属能力</h2>
+<ul>
+<li><strong>组织席位与权限统一管理</strong>：支持团队统一管理成员席位与分配角色权限，确保人员变动、权限调整和资源使用都可控可追踪。</li>
+<li><strong>团队用量与研发效能监测</strong>：可按成员与时间周期追踪使用量、消耗趋势，让 AI 投入产出清晰可见。</li>
+<li><strong>支持超额按量付费及预算控制</strong>：套餐额度用尽后，可开启按量计费继续使用服务，同时支持按成员设置消耗上限，保障关键项目不中断，并避免高频任务带来的预算风险。</li>
+</ul>
+<p>\</p>
+<p>（*<strong>限时优惠</strong>：超出额度部分按模型 <a href="https://bigmodel.cn/pricing">API 刊例价</a>的 9 折计费*）</p>
+<ul>
+<li><strong>集中式账单与发票管理</strong>：企业账单统一归集、集中开票与对账，完成企业认证即可开具企业专票，降低财务核算和分散报销成本。</li>
+<li><strong>支持 IP 白名单管控</strong>：管理员可设置仅允许指定 IP 访问，确保请求来自受信网络，提供额外安全保障，并尽可能使套餐用于工作任务。</li>
+<li><strong>数据默认不用于模型训练</strong>：提交的代码、提示词、对话内容等不会用于模型训练，保护企业核心研发资产。</li>
+<li><strong>首发接入最新旗舰模型及功能（限高级版）</strong>：优先接入最新模型，帮助团队持续提升 AI 编程体验和开发效率。</li>
+<li><strong>高峰期专属资源优先保障（限高级版）</strong>：在高并发时段享有更稳定的资源调度与响应保障，减少排队、限流和效率波动。</li>
+</ul>
+<h2>用量额度</h2>
+<h3>积分额度</h3>
+<p>套餐同时设有每 5 小时和每周额度上限，您可以在 <a href="https://www.bigmodel.cn/coding-plan/team/usage-stats">用量统计</a> 中查看您的额度消耗进展：</p>
+<p>| 套餐类型 | 5 小时积分 | 每周积分 |</p>
+<p>| :-: | :-: | :-: |</p>
+<p>| 团队标准版 | 15,000 | 66,000 |</p>
+<p>| 团队高级版 | 35,000 | 155,000 |</p>
+<p><strong>积分刷新规则</strong></p>
+<ul>
+<li><strong>5 小时积分</strong>：采用动态刷新机制，积分额度在请求消耗 5 小时后刷新重置。</li>
+<li><strong>周积分</strong>：自套餐下单时起，以 7 天为一个周期刷新。</li>
+</ul>
+<h3>积分抵扣计算方式</h3>
+<ul>
+<li>模型消耗积分数=（输入 Token × Input 抵扣系数 + 缓存命中 Token × Cached Input 抵扣系数 + 输出 Token × Output 抵扣系数） / 10000</li>
+<li>MCP 消耗积分数=调用次数 × Output 抵扣系数</li>
+</ul>
+<blockquote><p>[!TIP]</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>您可在 <a href="https://www.bigmodel.cn/finance-center/bill/expensebill/list">财务-费用明细</a> 查询具体消耗的不同价格类型的 Token 数/ 工具调用次数。</p></blockquote>
+<p>&lt;table&gt;</p>
+<p>&lt;thead&gt;</p>
+<p>&lt;tr&gt;</p>
+<p>&lt;th&gt;产品类型&lt;/th&gt;</p>
+<p>&lt;th&gt;产品名称&lt;/th&gt;</p>
+<p>&lt;th&gt;Input 抵扣系数&lt;/th&gt;</p>
+<p>&lt;th&gt;Cached Input 抵扣系数&lt;/th&gt;</p>
+<p>&lt;th&gt;Output 抵扣系数&lt;/th&gt;</p>
+<p>&lt;/tr&gt;</p>
+<p>&lt;/thead&gt;</p>
+<p>&lt;tbody&gt;</p>
+<p>&lt;tr&gt;</p>
+<p>&lt;td rowSpan=&quot;3&quot;&gt;模型&lt;/td&gt;</p>
+<p>&lt;td&gt;GLM-5.4&lt;/td&gt;</p>
+<p>&lt;td&gt;4.6&lt;/td&gt;</p>
+<p>&lt;td&gt;1.1&lt;/td&gt;</p>
+<p>&lt;td&gt;16&lt;/td&gt;</p>
+<p>&lt;/tr&gt;</p>
+<p>&lt;tr&gt;</p>
+<p>&lt;td&gt;GLM-5.3&lt;/td&gt;</p>
+<p>&lt;td&gt;6.9&lt;/td&gt;</p>
+<p>&lt;td&gt;1.7&lt;/td&gt;</p>
+<p>&lt;td&gt;24&lt;/td&gt;</p>
+<p>&lt;/tr&gt;</p>
+<p>&lt;tr&gt;</p>
+<p>&lt;td&gt;GLM-5.3-Flash\</p>
+<p>（含视觉理解 MCP）&lt;/td&gt;</p>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
     </item>
@@ -195,7 +590,66 @@
 <li>采用自研 CogViT 与 GLM-0.5B 的编码器-解码器设计，连接层实现高效跨模态对齐</li>
 <li>基于数十亿图文对的 CLIP 预训练，具备强大的视觉语义与关键 Token 提取能力</li>
 <li>模型小、速度快，在手写体、表格、印章、竖排等复杂场景中表现稳定</li>
-</ul>]]></content:encoded>
+</ul>
+<h2>GLM-OCR</h2>
+<h2>概览</h2>
+<p>GLM-OCR  是一款轻量级的专业 OCR 模型，参数仅为0.9B，但多项能力达到了SOTA水平，以 “小尺寸、高精度” 实现文档解析能力新标杆。其核心要点如下：</p>
+<ul>
+<li><strong>性能 SOTA</strong>：在模型发布时以 94.62 分登顶 OmniDocBench V1.5，并在表格、公式等多项主流文档理解基准中取得当前最佳表现；</li>
+<li><strong>针对真实业务场景优化</strong>：在代码文档、复杂表格、印章等复杂场景中表现稳定且精度领先，即使在版式复杂、字体多样或图文混排情况下，识别准确度依旧出色；</li>
+<li><strong>高效高性价比</strong>：仅 0.9B 参数规模，支持 VLLM 和 SGLang 部署，显著降低推理延迟与算力开销,成本约为传统 OCR 方案的 1/10。</li>
+</ul>
+<blockquote><p>[card] 输入模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>* PDF、图片（JPG、PNG）</p></blockquote>
+<blockquote><p>* 单图 ≤ 10 MB，PDF ≤ 50 MB</p></blockquote>
+<blockquote><p>* 最大支持 100 页</p></blockquote>
+<blockquote><p>[card] 输出模态</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>文本、图片链接、md 文档</p></blockquote>
+<blockquote><p>[card] 支持的语言</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>中文、英文、法语、西班牙语、俄罗斯语、德语、日语、韩语等……</p></blockquote>
+<blockquote><p>[!TIP]</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM-OCR 价格详情请前往<a href="https://open.bigmodel.cn/pricing">价格界面</a></p></blockquote>
+<h2>能力支持</h2>
+<blockquote><p>[card] <a href="https://docs.bigmodel.cn/cn/guide/capabilities/struct-output">结构化输出</a></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>返回符合预定义格式的 JSON 数据</p></blockquote>
+<blockquote><p>[card] 文档解析</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>高精度的文档信息识别能力</p></blockquote>
+<h2>推荐场景</h2>
+<blockquote><p>[accordion] 通用文本识别</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM-OCR 支持照片、截图、扫描件、文档输入，能够识别手写体、印章、代码等特殊文字，可广泛应用于教育、科研、办公等场景。</p></blockquote>
+<blockquote><p>[accordion] 复杂表格解析</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>针对合并单元格、多层表头等复杂结构，模型能精准理解并直接输出 HTML 代码。无需二次制表，识别结果即可用于网页展示或数据处理，大幅提升表格录入与转换效率。</p></blockquote>
+<blockquote><p>[accordion] 批量处理与RAG支持</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>GLM-OCR 支持大批量文档的识别与解析，其高精度的识别能力和规整的输出格式，可为检索增强生成（RAG）提供坚实基础。</p></blockquote>
+<h2>详细介绍</h2>
+<h3>1. 性能SOTA、精准干活儿</h3>
+<p>得益于自研 CogViT 视觉编码器与深度场景优化，GLM-OCR 实现了“小尺寸，高精度”。</p>
+<p>GLM-OCR 参数量仅 0.9B，但模型发布时在权威文档解析榜单 OmniDocBench V1.5 中以 94.6 分取得SOTA。在文本、公式、表格识别及信息抽取四大细分领域的表现优于多款OCR专项模型，性能接近 Gemini-3-Pro 。</p>
+<p>!<a href="https://cdn.bigmodel.cn/markdown/1770049137241img_v3_02uh_8e984807-871e-45eb-8ea2-706fb275cf3g.png?attname=img_v3_02uh_8e984807-871e-45eb-8ea2-706fb275cf3g.png">Description</a></p>
+<p>除了公开榜单，我们还针对真实业务中的六大核心场景进行了内部测评。结果显示，在模型发布时GLM-OCR 在代码文档、真实场景表格、手写体、多语言、印章识别、票据提取等维度均取得显著优势。</p>
+<p>!<a href="https://cdn.bigmodel.cn/markdown/1770049153590img_v3_02uh_b3aff49e-f980-4bf4-9dfb-20c7bbce04bg.png?attname=img_v3_02uh_b3aff49e-f980-4bf4-9dfb-20c7bbce04bg.png">Description</a></p>
+<h3>2. 更快、更便宜</h3>
+<p>速度方面，我们对比了在相同硬件环境与测试条件下（单副本，单并发），分别以图像文件和 PDF 文件为输入，不同 OCR 方法完成解析并导出 Markdown 文件的速度差异。结果显示，GLM-OCR 处理 PDF 文档的吞吐量达 1.86 页/秒，图片达 0.67 张/秒，速度显著优于同类模型。</p>
+<p>!<a href="https://cdn.bigmodel.cn/markdown/1770038561894img_v3_02uh_e883d08f-9ebf-4438-90e0-ab741438ff6g.png?attname=img_v3_02uh_e883d08f-9ebf-4438-90e0-ab741438ff6g.png">Description</a></p>
+<blockquote><p>[!NOTE]</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>提示：实际性能受文件质量、网络及并发数影响，建议以实际接入测试为准。</p></blockquote>
+<blockquote><p>[!TIP]</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>想要更快？</strong> 推荐以下用法：</p></blockquote>
+<p>&gt;</p>
+<blockquote><p>* 使用图片传入替代文件上传</p></blockquote>
+<blockquote><p>* 多页 PDF 拆页并行调用</p></blockquote>
+<p>价格方面，API输入输出同价，仅需 0.2 元/百万Tokens。1 元即可处理约 2000 张 A4 大小扫描图片或 200 份 10 页简单排版</p>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
     </item>
