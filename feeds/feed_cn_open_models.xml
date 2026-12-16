@@ -516,7 +516,7 @@
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>🌐 &lt;a href=&quot;https://sage-evolve.github.io/&quot;&gt;Project Page&lt;/a&gt; &amp;nbsp; | &amp;nbsp;</p>
 <p>💻 &lt;a href=&quot;https://github.com/InternLM/Sage-Evolve&quot;&gt;GitHub&lt;/a&gt; &amp;nbsp; | &amp;nbsp;</p>
-<p>📄 Technical Report &lt;i&gt;(Coming Soon)&lt;/i&gt; &amp;nbsp; | &amp;nbsp;</p>
+<p>📄 &lt;a href=&quot;https://arxiv.org/abs/2612.24800&quot;&gt;Technical Report&lt;/a&gt; &amp;nbsp; | &amp;nbsp;</p>
 <p>🤗 &lt;a href=&quot;https://huggingface.co/collections/internlm/sage-evolve&quot;&gt;HF Collection&lt;/a&gt; &amp;nbsp; | &amp;nbsp;</p>
 <p>📜 &lt;a href=&quot;#license&quot;&gt;MIT License&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
@@ -532,7 +532,7 @@
 <ul>
 <li><strong>Dual-Loop Co-Evolution of Model and Observation.</strong> Models are continually optimized to address diagnosed capability gaps. When improvement plateaus, the system transitions to the dynamic observation loop to expand coverage, raise task difficulty, and feed newly uncovered gaps back into the next round of model optimization alongside stable reference benchmarks.</li>
 <li><strong>Dynamic Capability Observation via Sage Atlas.</strong> Moving from fixed tests to evolving task banks, <strong>Sage Atlas</strong> organizes evaluation through a multidimensional capability observation matrix—continually advancing coverage, discrimination, authenticity, task difficulty, and diversity across versions to close blind spots and scale challenges with model capabilities, while keeping evaluation details opaque to the training side.</li>
-<li><strong>Traceable Experiments &amp; Reusable Skills.</strong> Across iterations, the exper</li>
+<li><strong>Traceable Experiments &amp; Reusable Skills.</strong> Ac</li>
 </ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>书生 InternLM</category>
@@ -593,6 +593,7 @@
 <p>&lt;p align=&quot;center&quot;&gt;An automated post-training loop where agents run &lt;code&gt;diagnosis → planning → data construction → training → evaluation&lt;/code&gt; to improve models, evaluation suites, and research skills across iterations.&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;https://sage-evolve.github.io/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project-Website-00866F?style=flat&amp;amp;labelColor=4B5563&quot; alt=&quot;Project Website&quot;&gt;&lt;/a&gt;&amp;nbsp;</p>
+<p>&lt;a href=&quot;https://arxiv.org/abs/2612.24800&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.24800-B31B1B?style=flat&amp;amp;labelColor=4B5563&quot; alt=&quot;arXiv Paper&quot;&gt;&lt;/a&gt;&amp;nbsp;</p>
 <p>&lt;a href=&quot;pyproject.toml&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Python-3.11%2B-6B7280?style=flat&amp;amp;logo=python&amp;amp;logoColor=FFD43B&amp;amp;labelColor=4B5563&quot; alt=&quot;Python 3.11+&quot;&gt;&lt;/a&gt;&amp;nbsp;</p>
 <p>&lt;a href=&quot;docs/training-frameworks.md&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Training%20Backends-5%20(XTuner%20%7C%20verl%20%7C%20slime%20%7C%20miles%20%7C%20AReaL)-00866F?style=flat&amp;amp;labelColor=4B5563&quot; alt=&quot;5 Training Backends&quot;&gt;&lt;/a&gt;&amp;nbsp;</p>
 <p>&lt;a href=&quot;src/harness/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Harnesses-4%20(Claude%20%7C%20Codex%20%7C%20OpenCode%20%7C%20DeepSeek)-00866F?style=flat&amp;amp;labelColor=4B5563&quot; alt=&quot;4 Agent Harnesses&quot;&gt;&lt;/a&gt;&amp;nbsp;</p>
@@ -601,6 +602,7 @@
 <p>&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;https://sage-evolve.github.io/&quot;&gt;Project Page&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://arxiv.org/abs/2612.24800&quot;&gt;Paper&lt;/a&gt; ·</p>
 <p>&lt;a href=&quot;#overview&quot;&gt;Overview&lt;/a&gt; ·</p>
 <p>&lt;a href=&quot;#features&quot;&gt;Features&lt;/a&gt; ·</p>
 <p>&lt;a href=&quot;#examples&quot;&gt;Examples&lt;/a&gt; ·</p>
@@ -619,8 +621,7 @@
 <p>Sage Evolve 1.0 turns post-training into an automated research loop driven by black-box dynamic observation. Given a target capability, research agents diagnose failure modes, propose a controlled experiment, ingest and validate training data, run training on open-source trainers, and evaluate the resulting checkpoint.</p>
 <ul>
 <li><strong>Dual-loop co-evolution</strong>: Fixed benchmarks give a stable baseline, while Sage Atlas maintains a dynamic capability matrix to surface new weak spots. Once gains flatten on the current set, the observation loop expands coverage and raises difficulty. Test sets stay isolated from training; agents only see black-box evaluation feedback.</li>
-<li><strong>Persistent memory and skills</strong>: Hypotheses, experiment trees, outcomes, and operational fixes are written to disk after each round and periodically distilled back into reusable skills.</li>
-<li><strong>35B-scale results</strong>: Tested on 35B post-training across 13 text benchmarks (long-context understanding, multi-document re</li>
+<li><strong>Persistent memory and skills</strong>: Hypotheses, experiment trees, outcomes, and operat</li>
 </ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>书生 InternLM</category>

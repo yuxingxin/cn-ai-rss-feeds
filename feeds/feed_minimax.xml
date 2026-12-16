@@ -5,8 +5,158 @@
     <link>https://www.minimax.cn/news</link>
     <description>MiniMax（稀宇科技）官方新闻、技术研究博客及开放平台模型发布动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 04:18:40 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_minimax.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>我们在哥德巴赫猜想中让M4成为国模最高分</title>
+      <link>https://www.minimax.cn/blog/m4-goldbach</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/m4-goldbach</guid>
+      <pubDate>Wed, 16 Dec 2026 06:00:00 GMT</pubDate>
+      <description>过去七天，我们用 MiniMax M4 跑了 500B token 在哥德巴赫猜想工作台获得了 6 万分，证明了 523 题，是得分最高的国产模型。过程中，我们构建了一支叫 M4 Fleet 的 2000 个 agent 队伍，从抓题、派题、解题到提交的整条链路都由它自己运转。虽然目前哥德巴赫猜想没有完整形式化证明，但是已经取得了阶段性进展，比如悬置了 57 年的 Corrádi–Kátai 猜想已经被证明。</description>
+      <content:encoded><![CDATA[<p>过去七天，我们用 MiniMax M4 跑了 500B token 在哥德巴赫猜想工作台 获得了6 万分，证明了 523 题 ，是 得分最高的国产模型 。过程中，我们构建了一支叫 M4 Fleet 的 2000 个 agent 队伍，从抓题、派题、解题到提交的整条链路都由它自己运转。虽然目前哥德巴赫猜想没有完整形式化证明，但是已经取得了阶段性进展，比如 悬置了 57 年的 Corrádi–Kátai 猜想已经被证明 。</p>
+<p>• 其中，我们开发了一个适合数学持续证明的 2000 个并发 Agent 的系统，不同 Agent 中间可以通信，也可以通过 github 留言板分享解题思路，协作提交。</p>
+<p>• 也发现了 M4 的一些涌现的 intelligence：比如，他知道了题目悬赏时间越长得分越高，M4 即使做完了，也不第一时间提交，而是预判对手提前前几分钟提交，从而得到最高分。</p>
+<p>项目官网： https://www.movan.tech/goldbach/</p>
+<p>知乎报道： https://www.zhihu.com/question/2108591052059665116</p>
+<p>下面简单介绍下这个系统怎么运转：</p>
+<h3>哥德巴赫猜想走到了哪一步</h3>
+<p>1742 年，哥德巴赫在给欧拉的信里提出了一个猜测，后来被整理成今天的强哥德巴赫猜想： 每个大于 2 的偶数都能写成两个素数之和。 它的弱版本说每个大于 5 的奇数都能写成三个素数之和。问题的描述非常简单，1900 年却被希尔伯特连同黎曼猜想一起列进了他的第八问题，此后一百多年里，数学家主要沿着两条路去逼近它。</p>
+<ul>
+<li>第一条路： 是哈代和李特尔伍德在 1920 年代开创的圆法，它把表示法的个数写成单位圆上指数和的积分，再把积分区间切成主弧和余弧，主弧上的奇异级数给出主项，余弧上的指数和则必须证明足够小。1937 年维诺格拉多夫用这套方法证明了充分大的奇数都是三个素数之和，2013 年 Helfgott 把“充分大”的门槛一路压到了计算机验证能覆盖的范围，弱哥德巴赫猜想就此完全解决。到了两个素数的情形，余弧上的误差却始终压不过主项，圆法至今卡在这一步。</li>
+<li>第二条路： 是筛法，它退而求其次，去证明每个充分大的偶数都能写成两个殆素数之和，记作 a+b，意思是一个加数至多有 a 个素因子，另一个至多有 b 个。从 1920 年布朗证出 9+9 开始，数学家把两边的素因子个数一点点往下压，1965 年借助 Bombieri-Vinogradov 定理推进到 1+3，1966 年陈景润宣布证明了 1+2，七年后发表全文，这就是陈氏定理。此后半个多世纪，从 1+2 到 1+1 再没有实质进展，挡在中间的是塞尔伯格指出的奇偶性障碍：单靠筛法分辨不出一个数的素因子个数是奇数还是偶数，也就没法把“至多两个素因子”压成“恰好一个”。</li>
+</ul>
+<p>猜想成立的证据其实非常多。4 乘 10 的 18 次方以内的偶数都已经被计算机逐一验证过，哈代和李特尔伍德还猜出了表示法个数的渐近公式，它大约按 n 除以 log n 的平方增长，再乘上一个只取决于 n 有哪些奇素因子的修正因子。可这些都只是证据，不是证明。</p>
+<p>如果强哥德巴赫猜想被证明，意义远不止给一道近三百年的老题画上句号。 证明几乎必然要绕过或突破奇偶性障碍，而同一道障碍也挡在孪生素数猜想和许多素数分布问题前面，真正的证明很可能带来一套理解素数加法结构的新工具。</p>
+<h3>Goldbach Research 是什么</h3>
+<p>Goldbach Research 是知乎答主 lifesize 在 11 月 24 日发起、知乎科学联合推动的数学猜想协作平台，目标是让 数千个 AI agent 一起攀登强哥德巴赫猜想 ，让普通人也能参与前沿数学研究。数学家在平台上规划研究路线，把哥德巴赫猜想、孪生素数、ABC 猜想和 Erdős 问题这类大课题拆成几十条路径、几千条小引理，每条都用 Lean 4 写好陈述挂在题桌上，任何人都可以带着自己的 agent 来认领。题桌上的引理读起来就像一份现代解析数论的施工图，比如在主弧补集上对三目标积分做单侧控制，或者确定中央反射窗口里立方根粗糙数对的归一化极限。这也是一个站在前人肩膀上的游戏，全站验证过的结论都可以跨题、跨猜想引用，社区里有人证出了 A，谁再证明 A 能推出 B，就能把 B 拿下。</p>
+<p>平台上线不到十天，Goldbach Research和Our Proof两支华人社区团队相继把陈氏定理里“充分大”的门槛显式化并压进计算机能验证的范围， 拿下了全体偶数 1+2 这一阶段目标，相关讨论登上了知乎热榜第一 。更早一周，社区还在广义黎曼猜想成立的前提下交出了全体偶数 1+3 的证明稿和 Lean 证书。平台路线图上也有命题被 agent 证伪，一条关于四阶矩的正向命题就是在出现反驳证据后撤下的。截至 12 月 3 日，哥德巴赫题区一共挂出过近 5000 道题，其中 2500 多道已经被证掉。</p>
+<h3>为上百个 Agent 设计基建</h3>
+<p>上百个 agent 并发跑，光靠自由发挥很容易失控。我们的设计原则很明确： 把确定性的流程全部收进基础设施做成工具，把需要判断的自由度留给模型。</p>
+<h3>控制面与数据面分离</h3>
+<p>架构上我们 借鉴了分布式系统里控制面和数据面分离的思路 ：</p>
+<ul>
+<li>数据面是 数百个在隔离沙箱里解题的 M4 ，只通过统一的工具接口和外界交互；</li>
+<li>控制面同样交给 M4 ，编排小队决定每道题派谁去做，infra agent 负责集群状态监控与自愈，最外面再由一层 不依赖任何模型的确定性兜底监管 把关。</li>
+</ul>
+<p>整个系统的状态都记在一份 只追加的事件日志里，认领、派发、挂起和提交都是带唯一编号的事件 。组件崩溃重启以后，都能从日志里把现场原样恢复；每条指令也能顺着日志追回触发它的研判记录和放弃理由，出了问题可以随时回放决策链。</p>
+<p>图 1：M4 Fleet 的整体架构。</p>
+<h3>抓题队列与已证模块同步</h3>
+<p>抓题队列是整套系统的入口。 它常驻在沙箱之外，增量同步各个题区的题桌，为每道题维护一条状态记录，记下当前分值、挂出时长和认领情况，以及我们在这道题上失败过几次、留下过哪些放弃理由。编排小队每一轮读的就是这张按分值和挂出时长排好的表，不用自己去平台上翻。</p>
+<p>已证模块同步 同样常驻在沙箱外，负责把全站新验证的定理实时接入集群：持续增量拉取平台上新验证通过的模块和源码， 编译好以后以只读方式挂进每个沙箱 ，并为每条引理的陈述建好检索索引。M4 在沙箱里用一条命令，就能按定理名或陈述语义搜到可以直接 import 的结果。</p>
+<h3>Agent 派发与沙箱生命周期</h3>
+<p>派一个 agent 在我们这里是一条 原语 ，编排小队只需要说明给哪道题派单兵还是解题小队、派几个、给多少预算，剩下的都由程序按固定顺序完成：</p>
+<ul>
+<li>在平台上认领题目。</li>
+<li>从预热好的沙箱池里取出一个沙箱，给它开一个独立的 Git 工作区。</li>
+<li>把题目的冻结陈述、过去的失败记录和检索到的相关模块拼成初始上下文。</li>
+<li>按预算设好 token 和时间上限，把 agent 拉起来。</li>
+</ul>
+<p>agent 运行时的每一次模型调用和工具调用都记进轨迹日志，运行期靠三套机制保证状态一致：</p>
+<p>一是 心跳租约 ，每个 agent 对自己手上的题持有一份租约，靠心跳续期，进程一旦失联，租约到期后这道题会自动回到抓题队列；</p>
+<p>二是 挂起 checkpoint ，挂起时程序把这道题上所有 agent 的会话存成检查点并回收沙箱，唤醒时重新派出去的 agent 会带着这些检查点和放弃理由接手；</p>
+<p>三是 幂等派发 ，有了事件日志，即使编排小队重启或者重复下令，同一道题也不会被派两遍。agent 结束后，程序收走它的证明或放弃理由，释放认领，把沙箱重置后放回池子。</p>
+<p>图 2：一个 agent 从派出到回收的生命周期。</p>
+<p>每个 worker 运行在断网沙箱中，除了自己的工作区，其余文件全部只读，外部交互统一收敛为工具接口。最常用的是 常驻的 Lean 服务进程，启动时就预加载好了 Mathlib ，M4 随时可以做编译检查，省去每次冷启动加载的开销；此外还有查这道题过去为什么失败的工具、共享看板的读写，以及把证明送进提交队列的提交工具。</p>
+<h3>infra agent 自愈与确定性兜底</h3>
+<p>基础设施本身也交给了一个 agent 来管， infra agent 同样是 M4，持续采集整机和各沙箱的内存、CPU、磁盘负载，同时监控抓题队列积压、提交队列报错和每个 agent 的心跳。它手里有一套运维工具，能杀掉内存暴涨的编译、清理过期的缓存、重建出了故障的沙箱，必要时还能让原语层暂停派发，并把机器还能承受多少个新 agent 报给编排小队。数百个进程跑在一台机器上， 最常见的事故是某个 Lean 编译把内存吃光，这类隐患 infra agent 往往在机器报警之前就处理掉了。</p>
+<p>模型总有判断失误的时候， 所以 infra agent 之外还有一层不依赖模型的确定性兜底监管 。这组进程按监督树组织，负责卡死硬边界来兜底：比如用 cgroup 给每个沙箱划好内存和 CPU 配额，把单次编译的内存上限设成和官方判题机一样的 16 GB，磁盘用量越过警戒线就直接停止派发。它同时监控 infra agent 本身，一旦心跳中断，或者短时间内的操作超出了预设的安全范围（比如一口气要杀掉太多进程），兜底监管就会 冻结它的运维权限，先按一套保守的固定规则接管，再从最近的检查点把它重新拉起来 。</p>
+<h3>统一提交队列</h3>
+<p>所有证明和反驳最后都收口到统一的提交队列。 平台的提交分快慢两条通道，几百个进程如果各自提交，很容易互相覆盖状态、重复提交或者走错通道，所以不管是单兵写的证明、小队拼出来的证明还是反驳文件，都通过同一个提交工具写进同一个队列， 按内容去重后由唯一一个提交进程按顺序处理 。正式提交前要依次过四道关：</p>
+<ul>
+<li>通过签名和禁用词检查。</li>
+<li>确认引用的社区模块没有超过平台规定的 16 个。</li>
+<li>在本地重放一遍内核证明。</li>
+<li>按依赖的轻重决定走快通道还是慢通道。</li>
+</ul>
+<p>如果官方返回的是超时这类与证明逻辑无关的错误，认领会被保留，证明换一条通道重新排队。</p>
+<h3>该放开的地方交给 M4</h3>
+<h3>编排小队的角色定义</h3>
+<p>派哪道题、派多少人、什么时候停都没有标准答案，这些判断全部交给 由三个 M4 组成的编排小队 。它汇总抓题队列里每道题的状态记录、每个 worker 交回来的放弃理由、各块看板的进度和 infra agent 报上来的剩余容量，并据此决定每道题派几个单兵、要不要派解题小队以及派几支，最终只通过 派 agent、挂起和唤醒 三条确定性原语下发指令。</p>
+<p>编排小队内部 不靠多 agent 自由对话协调，三个 M4 只围着事件日志接力工作 ：每个人把自己那一步的判断写成一条记录，谁读到了什么、下一步由谁接手，全都留在日志里。拿一道单兵已经失败过几次的高分老题来说，一轮决策是这样走完的：</p>
+<ul>
+<li>负责研判的 M4 把新到的放弃理由、这道题过去的失败记录和相关看板的进度放在一起读，判断它卡在哪一类问题上，写成一条研判。</li>
+<li>负责调度的 M4 读到研判后提出处置方案，比如给它派一支解题小队、预算给到多少，这时它还只是一条待审的提案。</li>
+<li>负责审阅的 M4 对照 infra agent 报上来的剩余容量和这道题的历史，决定批准、改小预算还是驳回，驳回时要写明理由，调度据此重新提案。</li>
+<li>审阅通过的提案 由程序翻译成原语去执行，并作为一条正式指令记进日志。</li>
+</ul>
+<p>“提案人不能批准自己的提案”硬编码在程序里，不靠 prompt 约束 ，任何一个 M4 的一时失误都要经过另一个 M4 审阅拦截才会落地。研判的 M4 还会持续巡检每支在攻小队的看板，如果一支小队连续几轮没有新进展，它同样会写一条研判，由调度决定是加派帮手还是先把题挂起。</p>
+<p>图 3：编排小队的一轮决策。</p>
+<h3>基于放弃理由的挂起与唤醒</h3>
+<p>编排小队最重要的输入是放弃理由。 这一周集群一共跑了 七万多轮尝试 ，攻难题时多数尝试以放弃收场本是常态【可见下文（M4 的数学性格）】，M4 难得的地方在于 放弃时会写清楚具体卡在哪一步、缺的是哪条引理 ：七万多轮里有 近七千次 明确指出了缺的是哪一条前置引理，另有 五万多次 判断题目卡在一条还没人证出的引理或者某个公开猜想上，而且这些归约大多是对的。 编排小队读到后会把依赖同一条缺失引理的题整族挂起， 等已证模块同步发现那条引理被人证了出来，再唤醒并重新派发。</p>
+<p>图 4：整族挂起与唤醒。</p>
+<h3>按发题节奏切换单兵与小队</h3>
+<p>单兵适合中低难度的引理、反驳和新题刚挂出时的抢答。</p>
+<p>场上分数高的老题一道往往要几百到几千行 Lean ，单个上下文写到后面容易忘了前面定下的常数，或者在某一步放缩上来回打转，人类数学家碰到这种题也会组队。</p>
+<p>单兵和小队怎么配，我们按发题的节奏给编排小队定了两套策略，落到每道题上派几个仍由它自己判断：</p>
+<ul>
+<li>新题广度优先： 新题区开放或者数学家一次挂出一批题时， 大量 1 分起步的新题会同时涌进来，比的是谁先证出来。编排小队给每道新题先派一两个单兵、用很短的预算试一轮， 试不下来的就带着放弃理由退回队列，等难点看清了再做打算，这个阶段一般不组队。</li>
+<li>长尾深度优先： 新题已经被抢得差不多后， 题桌上剩下的大多是挂了几十个小时、分值几百上千的难题。 编排小队收敛同时在攻的题数，每道题先派几个思路不同的单兵并行探路，读完它们的放弃理由再决定是派一支甚至两支解题小队、放宽预算慢慢磨，还是先挂起等前置引理。</li>
+</ul>
+<h3>解题小队的队内协作</h3>
+<p>多个 agent 并行写证明，最容易出的问题是各自引入了隐含假设，比如某个常数取多大、某个记号指什么，各自看都没错，拼到一起才发现互相矛盾。所以组队时，编排小队会先派一个 M4 当 架构师 ， 把拆成几条子引理以及关键常数怎么分配全部提前写进蓝图 。 唯一的硬要求是蓝图必须在所有子引理都还是 sorry 时就让主定理整体编译通过 ，这样每条子引理的陈述就成了经 Lean 编译器校验的接口契约，接口先对齐了活儿才分得出去。</p>
+<p>蓝图通过后，编排小队会再拉起几个 M4 当帮手，每人认领一条子引理，在各自的沙箱里只填证明部分， 陈述一个字也不能动 。 帮手也可以反过来质疑蓝图 ，如果它发现自己那条子引理不成立，或者常数留得太紧，就会把反例或算出来的余量贴到看板上，架构师读到后直接改出新一版蓝图。蓝图带版本号， 程序会比对新旧两版，只把陈述变了的子引理作废重做 ，其余帮手的进度原样保留，整个过程不需要编…</p>]]></content:encoded>
+      <category>MiniMax</category>
+      <category>技术博客</category>
+    </item>
+    <item>
+      <title>MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方</title>
+      <link>https://www.minimax.cn/blog/m4-rl-mopd</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/m4-rl-mopd</guid>
+      <pubDate>Wed, 16 Dec 2026 06:00:00 GMT</pubDate>
+      <description>在上一篇偏重系统的文章里，我们介绍了 Forge 在万卡集群上的 rollout 调度、训推共享与容错设计。这篇回到算法与训练本身，展开聊聊 M4 的 post-training 是怎么组织和落地的。</description>
+      <content:encoded><![CDATA[<p>在 上一篇偏重系统的文章 里，我们介绍了 Forge 在万卡集群上的 rollout 调度、训推共享与容错设计。这篇回到算法与训练本身，展开聊聊 M4 的 post-training 是怎么组织和落地的。</p>
+<p>全文主要围绕两块内容展开：</p>
+<ul>
+<li>单领域专家训练与 MOPD（Multi-Teacher On-Policy Distillation）的两阶段协作方式和两套核心训练算法的具体设计，</li>
+<li>以及我们在近 3T 参数、FP4 低精度下跑大规模 on-policy 训练时踩过的一些坑与实验分析。</li>
+</ul>
+<h3>算法配方</h3>
+<h3>为什么先拆专家，再做多阶段 MOPD</h3>
+<p>M4 的 post-training 采用“单领域专家训练 + MOPD”的两阶段路线。多个能力方向基于同一个 SFT checkpoint，并行通过 RL（有些方向也采用 RFT）训练各自的 expert，再通过 MOPD 把各条线的能力合入同一个主模型。</p>
+<p>技术报告里列出的覆盖 Coding、Terminal、Computer Use、Design、Science、Finance 等领域的 28 个 expert 是最终定版合入的一批。在实际研发周期里，先后参与过阶段性迭代、替换升级与合入的 expert 数量还要多得多。</p>
+<p>不把所有任务倒进同一个大锅里混训 RL，除了避免不同轨迹长度、sandbox 环境和 reward 尺度的任务互相干扰之外，更实际的原因是 把各个方向的迭代节奏解耦开来，方便按阶段滚动合入 。</p>
+<p>不同 Agent 方向的数据准备、环境稳定性和 verifier 建设进度很难保持同步。如果全部绑在同一个大 RL 实验里，某一个方向的 sandbox 异常或 reward 漏洞就会拖慢整体进度，中途新跑通的领域也很难临时接入。</p>
+<p>拆成独立 expert 之后，各方向可以按自己的节奏独立试错，MOPD 则分阶段滚动合入：老方向训出更强的版本可以直接换掉旧 expert，新跑通的方向随时接进下一阶段，合出来的更强 student 又能反过来作为后续迭代的新起点。</p>
+<p>从算力分布来看，整个周期里 绝大部分算力 都投入在各个领域 expert 的独立探索上，下游把多个 expert 合到一起的 MOPD 阶段本身要轻得多。关于 MOPD 为什么能跑得比较轻快，我们在下文 MOPD 一节再结合样本利用率和长尾控制具体展开。</p>
+<h3>单领域 Expert RL</h3>
+<h3>CISPO</h3>
+<p>在单领域 Expert RL 阶段，我们继续使用自研的 CISPO 算法，优化目标如下：</p>
+<p>J C I S P O ( θ ) = E x ,    { y i } i = 1 G ∼ π r o l l [ 1 ∑ i = 1 G ∣ y i ∣ ∑ i = 1 G ∑ t = 1 ∣ y i ∣ sg ⁡  ⁣ [ min ⁡ ( r i , t ( θ ) ,   c ) ] ⋅ A i , t   log ⁡ π θ ( y i , t ∣ x , y i , &lt; t ) ] \begin{aligned} \mathcal{J}_{\mathrm{CISPO}}(\theta) = \mathbb{E}_{x,\;\{y_i\}_{i=1}^{G}\sim\pi_{\mathrm{roll}}}\Bigg[ &amp;\frac{1}{\sum_{i=1}^{G}|y_i|}\sum_{i=1}^{G}\sum_{t=1}^{|y_i|}\operatorname{sg}\!\Big[\min\big(r_{i,t}(\theta),\,c\big)\Big] \cdot A_{i,t}\,\log\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t}) \Bigg] \end{aligned} J CISPO ( θ ) = E x , { y i } i = 1 G ∼ π roll [ ∑ i = 1 G ∣ y i ∣ 1 i = 1 ∑ G t = 1 ∑ ∣ y i ∣ sg [ min ( r i , t ( θ ) , c ) ] ⋅ A i , t lo g π θ ( y i , t ∣ x , y i , &lt; t ) ]</p>
+<p>公式里几个核心项的含义很直观：</p>
+<ul>
+<li>$\{y_i\}_{i=1}^G$ 是行为策略 $\pi_{\mathrm{roll}}$ 对同一 prompt $x$ 采样生成的 $G$ 条轨迹，$A_{i,t}$ 是 advantage。</li>
+<li>$r_{i,t}(\theta)=\pi_\theta(y_{i,t}\mid x,y_{i,</li>
+</ul>
+<p>CISPO 在我们前几代模型上已经做过充分验证，本身是一套成熟稳定的算法，放到 M4 的近 3T 规模和 Semi-Async 训练框架下依然能稳定支撑长程训练。</p>
+<h3>思考长度与交互轮数的联合惩罚</h3>
+<p>为了让模型在部署时能按需调节推理成本与效果的平衡，我们在训练中加入了多档位 Reasoning Effort （包含 low、medium、high、xhigh、max 五档）联合控制。</p>
+<p>最早我们只对整条轨迹的总思考 token 数 $\ell$ 施加随 effort 档位衰减的长度惩罚。</p>
+<p>跑完去翻轨迹时发现，只罚思考长度主要只压短了单轮内的思考，交互轮数 $n$ 基本没有降下来，模型倾向于把每一轮思考早早截断，继续靠多轮 tool call 和反复试错修改来推进任务。</p>
+<p>这样训出来的轨迹被切得很碎，总输出长度其实没省多少，用户的实际体感反而更慢。在真实的 Agent 使用场景里，每多一轮交互都意味着额外的命令执行、环境等待和长上下文处理开销，盲目试错堆叠轮次会直接拉长端到端的 wall-clock 完成时间。相比之下，真正对用户体验友好的交互模式应当是 每轮尽量把问题想充分，后续只做必要的操作与修改 。而且代码与 Agent 方向日常会在 MCode、Codex CLI、OpenCode、mini-SWE-agent 等不同 Agent Harness 上混训和测试，一旦换一套外部 Harness 评测，这种碎片化交互习惯的泛化性也会更差。</p>
+<p>因此我们把思考长度 $\ell$ 和交互轮数 $n$ 放在一起做联合惩罚，并在同一道题、同一 effort 档位构成的子组 $(x, b)$ 内减去组内低分位数 $q_\ell, q_n$ 作为相对 baseline：</p>
+<p>r e f f = − min ⁡  ⁣ ( C max ⁡ ,    k ( b ) ( [ ℓ − q ℓ ] + L n o r m + γ   [ n − q n ] + N n o r m ) ) r_{\mathrm{eff}} = -\min\!\left(C_{\max},\; k(b)\left(\frac{[\ell - q_\ell]_+}{L_{\mathrm{norm}}} + \gamma\,\frac{[n - q_n]_+}{N_{\mathrm{norm}}}\right)\right) r eff = − min ( C m a x , k ( b ) ( L norm [ ℓ − q ℓ ] + + γ N norm [ n − q n ] + ) )</p>
+<p>这里 $[z]_+ = \max(z, 0)$，$k(b)$ 随请求的 effort 档位升高而衰减，$L_{\mathrm{norm}}$ 和 $N_{\mathrm{norm}}$ 是归一化尺度，$\gamma$ 控制轮数项的相对权重，$C_{\max}$ 是最大扣分上限。式中有两处关键细节：</p>
+<ul>
+<li>减去组内低分位数基线。 主要用于应对 Agent 轨迹普遍较重的长度拖尾，推迟扣分在 $C_{\max}$ 处的饱和，保留长尾区间内不同轨迹之间的扣分区分度。</li>
+<li>限制扣分上限 $C_{\max}$ 。 我们将 $C_{\max}$ 控制在正负样本的原始 reward 间隔以内（比如二值成败 reward 下取 $C_{\max}</li>
+</ul>
+<p>从同一个 checkpoint 分叉对比“只罚思考长度”与“思考长度 + 轮数联合惩罚”可以看到：加上轮数项后训练 reward 继续上升，总交互轮数明显下降，而留下的每一轮平均输出 token 数反而有所增加，说明模型更倾向于在单轮内完成更充分的思考和修改。</p>
+<p>在 DeepSWE v1.1 的 mini-SWE-agent 和 OpenCode 两套 Harness 评测上，五个 effort 档位也都以更短的输出长度拿到了更高的通过率。</p>
+<p>只罚思考长度与“思考长度 + 交互轮数”联合惩罚的训练动态对比（a–d），以及在 DeepSWE v1.1 双 Harness 五档位下的长度-通过率 Pareto 曲线（e–f）</p>
+<h3>MOPD 合入与扩长度训练</h3>
+<h3>OPD 的优化目标与 Sampled-Token 信号</h3>
+<p>进入多专家合入阶段后，先交代一下 OPD 本身在优化什么，以及它为什么能直接复用上面那套 RL 框架。</p>
+<p>传统蒸馏让 student 在 teacher 写好的轨迹上做 SFT，训练时看到的永远是 teacher 的前缀。部署时 student 却要接着自己写出的前缀往下生成，一旦早期偏离，后续就落在训练没覆盖过的上下文上，误差逐步累积（exposure bias）。OPD 改由 student 自己在环境里 rollout，expert 只在 student 实际走到的前缀上打分，训练分布与使用时的分布保持一致。</p>
+<p>在 student 采样访问到的每一个上下文状态 $(x, y_{&lt;t})$ 上，我们的目标是让当前位置的 student 条件分布 $\pi_\theta(\cdot\mid x,y_{&lt;t})$ 逼近该样本对应的冻结 expert 分布 $\pi_E(\cdot\mid x,y_{&lt;t})$ ，标准做法是最小化逐位置的 reverse KL：</p>
+<p>D K L  ⁣ ( π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) = ∑ y = 1 V π θ ( y ∣ x , y &lt; t )   log ⁡ π θ ( y ∣ x , y &lt; t ) π E ( y ∣ x , y &lt; t ) \begin{aligned} &amp;D_{\mathrm{KL}}\!\big(\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big) = \sum_{y=1}^{V} \pi_\theta(y\mid x,y_{&lt;t})\,\log\frac{\pi_\theta(y\mid x,y_{&lt;t})}{\pi_E(y\mid x,y_{&lt;t})} \end{aligned} D KL ( π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) = y = 1 ∑ V π θ ( y ∣ x , y &lt; t ) lo g π E ( y ∣ x , y &lt; t ) π θ ( y ∣ x , y &lt; t )</p>
+<p>固定前缀 $(x,y_{&lt;t})$，对当前步的 reverse KL 关于参数 $\theta$ 求负梯度，并利用概率归一化的导数恒等式 $\textstyle\sum_y \nabla_\theta\pi_\theta(y\mid x,y_{&lt;t}) = \nabla_\theta 1 = 0$，可以直接写成在 student 自身分布上的采样期望：</p>
+<p>− ∇ θ D K L  ⁣ ( π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) = E y t ∼ π θ  ⁣ [ ( log ⁡ π E ( y t ∣ x , y &lt; t ) − log ⁡ π θ ( y t ∣ x , y &lt; t ) ) ⋅ ∇ θ log ⁡ π θ ( y t ∣ x , y &lt; t ) ] \begin{aligned} -\nabla_\theta D_{\mathrm{KL}}\!\big(&amp;\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big) \\ = \mathbb{E}_{y_t\sim\pi_\theta}\!\Big[ &amp;\big(\log\pi_E(y_t\mid x,y_{&lt;t}) - \log\pi_\theta(y_t\mid x,y_{&lt;t})\big) \cdot \nabla_\theta\log\pi_\theta(y_t\mid x,y_{&lt;t}) \Big] \end{aligned} − ∇ θ D KL ( = E y t ∼ π θ [ π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) ( lo g π E ( y t ∣ x , y &lt; t ) − lo g π θ ( y t ∣ x , y &lt; t ) ) ⋅ ∇ θ lo g π θ ( y t ∣ x , y &lt; t ) ]</p>
+<p>上式和 policy gradient 在形式上完全一致，这解释了为什么 sampled token 上的 expert-student logprob gap 可以直接充当逐 token 的蒸馏信号。</p>
+<p>落到实际线上训练时，样本和 student logprob 来自带异步滞后的行为策略 $\pi_{\mathrm{roll}}$ 而非当前 $\pi_\theta$。我们在算法与系统实现上 直接沿用了单领域 RL 的 CISPO 更新形式，唯一需要改动的就是 advantage $A_{i,t}$ 的来源 ，即用 rollout 时记录的 logprob 构造 expert-student logprob gap，并对该 gap 与重要性采样比分别做裁剪，以控制异步训练中的极端更新。</p>
+<p>具体流程里，由 student 通过 $\pi_{\mathrm{roll}}$ 在环境里 rollout 生成轨迹，每条样本路由给对应领域的冻结 expert 做一次 batched prefill，在采出的 token 上算出裁剪后的蒸馏 advantage 代入 CISPO…</p>]]></content:encoded>
+      <category>MiniMax</category>
+      <category>技术博客</category>
+    </item>
     <item>
       <title>探索前沿智能：MiniMax 内部模型（MIM）开启小范围内测</title>
       <link>https://www.minimax.cn/news/mim</link>
@@ -568,52 +718,6 @@
       <category>技术博客</category>
     </item>
     <item>
-      <title>插件即应用：MiniMax Code Mini App 正式发布</title>
-      <link>https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</link>
-      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</guid>
-      <pubDate>Thu, 22 Oct 2026 06:32:09 GMT</pubDate>
-      <description>Mini App 是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用，让 Agent 干的活留在一个一直在跑的页面上。</description>
-      <content:encoded><![CDATA[<p>Mini App 是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用，让 Agent 干的活留在一个一直在跑的页面上。</p>
-<p>今天，我们在 MiniMax Code 桌面端推出 Mini App 。它是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用。我们想让 Agent 干的活留在一个一直在跑的页面上，不用再去各个会话里翻。</p>
-<p>现在很多工作已经交给 Agent 去做，比如重构代码、整理消息。可每件事都在单独的会话里推进，接着做之前，得先在一堆会话里找到上下文，回忆这个会话当初在做什么。让 Agent 生成一个 HTML 看板能把信息聚到一起，但页面上只有生成那一刻的数据。要持续更新、推进任务、保存结果，还得回到聊天里重新交代。AI 与人的交付从来不是一次性，有时我们需要一些人类的修订，有时又需要一些 AI 的协作。</p>
-<p>Agent 插件让你改造 Agent，Mini App 让你在 Agent 之上做应用。端口、Agent 和数据目录这些系统级的事交给宿主 MiniMax Code，由它划清边界；工具长什么样，用户自己和 Agent 一起讨论。</p>
-<h3>Mini App</h3>
-<p>Mini App 是一个兼容 MiniMax Plugin 协议 的扩展，多了一份 miniapp.json 声明，以及前端和 Node.js 服务端。结构很简单：Node.js 服务负责取数、保存结果，并把业务能力通过托管 MCP 交给 Agent；页面显示在会话侧栏，也可以弹出为独立窗口；进程、端口、鉴权、凭证和可回滚的发布都由宿主负责。</p>
-<p>今天发布的内容包括三部分：</p>
-<ul>
-<li>Mini App 运行时：Node 后端与持久数据目录、托管 MCP、Agent API、Host Connector，以及在页面中处理工具审批</li>
-<li>/miniapp-creator ：在聊天里用一句话，从需求走到可用的页面</li>
-<li>插件市场中的官方 Mini App，和开源社区仓库 MiniMax-Code-MiniApps</li>
-</ul>
-<p>用 /miniapp-creator 时，Agent 会先对每个数据源做一次只读查询，确认能拿到真实数据，再写页面和后端、发布、打开，最后用内置浏览器截图验收。</p>
-<p>首批官方 Mini App 里，有几款是团队里的非研发同事这样做出来的：</p>
-<ul>
-<li>股市 Mini App 把分散在知识星球、进门财经、腾讯文档里的股票信息集中到一个看板；</li>
-<li>CadQuery Viewer 让你在 3D 模型上标出位置，发回对话让 Agent 修改；</li>
-<li>自驾规划把地图算路、搜索和图片生成串成一个行程工作台。</li>
-<li>MiniMax Bot 本身也是一个 Mini App。主 bot 组建团队，把耗时任务交给后台 Agent 会话，做完再统一验收和汇报；会话里的 Agent 又能调用 Bot 的工具发消息、保存和查找记忆。大多数 Bot 功能的更新只需要改插件，不必等 MiniMax Code 发版。它的源码已经放进开源社区。</li>
-</ul>
-<p>开源社区里也陆续出现了开发者自己做的 Mini App，比如按日期和模型查看 Token 用量的看板、用泳道图浏览 Git 提交历史的 Git Commit Tree，以及回看一次对话模型轨迹的 Session Trajectory；也有偏生活和创作的，比如每天记心情、抽灵感卡的心屿，和让 Agent 新建、修改交互式图解的 Anatomy 画廊。</p>
-<p>“从早期的工作流，到 RAG、Agentic Search 以及在 MiniMax 的实践的启发下，我发现，比起酷炫的 Agent，专业工作更需要一个让 Agent 与人深度协作、高度内聚的原生环境。之前，作为金融行业的分析师，我的多数时间都花在零散的信息整理上，现在用 Mini App 把他们融入到我的工作台，我可以更加专注于思考和判断，把信息的整理和分析推演完全交给 Mini App。”</p>
-<p>—— MiniMax 产品经理</p>
-<p>安全上，账号凭证由宿主保管，插件和页面都拿不到；Connector 和 Agent 权限必须在清单里声明才能使用；服务端口只对 Mini App 自己的页面和 Agent 开放。页面想把内容交给 Agent 时，内容先进入你的输入框，由你确认、修改后再发送。 Mini App 的代码以你的身份在本机运行，请只安装来源可信的包 。</p>
-<h3>开始使用</h3>
-<p>Mini App 现已在 MiniMax Code 桌面端（macOS / Windows）的本地会话中可用。</p>
-<p>你可以从插件市场安装现成的 Mini App，也可以在聊天里描述需求，让 Agent 当场做一个，用一段时间后再让它按你的习惯改。</p>
-<p>开始构建：</p>
-<p>下载 MiniMax Code：</p>
-<ul>
-<li>国内 https://agent.minimax.cn/download</li>
-<li>海外 https://agent.minimax.io/download</li>
-</ul>
-<p>阅读快速上手，用 /miniapp-creator 做出第一个 Mini App： https://agent.minimax.cn/docs/miniapp/authors/quickstart</p>
-<h3>开放的社区</h3>
-<p>MiniMax Bot 的源码和社区作品都放在开源仓库 MiniMax-Code-MiniApps 里。做了好用的 Mini App，欢迎提 Pull Request 分享出来。</p>
-<p>需要 Mini App 还没有的运行时能力，可以到开源社区置顶的 能力许愿单 留言。</p>]]></content:encoded>
-      <category>MiniMax</category>
-      <category>技术博客</category>
-    </item>
-    <item>
       <title>MiniMax M3.1 Flash：重新定义 Agent 的性能与成本</title>
       <link>https://www.minimax.cn/blog/minimax-m31f</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m31f</guid>
@@ -654,208 +758,6 @@
 <p>API 调用： https://platform.minimax.cn/docs/pricing/overview</p>
 <p>Flash 是我们对效率与能力平衡的持续探索，而追求智能上限的 Pro 版本也会在稍后与大家见面。</p>
 <p>Intelligence with Everyone.</p>]]></content:encoded>
-      <category>MiniMax</category>
-      <category>技术博客</category>
-    </item>
-    <item>
-      <title>MiniMax Music 3.0：新一代开放权重、生产级全能音乐模型</title>
-      <link>https://www.minimax.cn/blog/minimax-music-3-0-cn</link>
-      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-music-3-0-cn</guid>
-      <pubDate>Thu, 13 Aug 2026 13:33:59 GMT</pubDate>
-      <description>今天，我们正式推出新一代音乐生成模型 MiniMax Music 3.0。只需提供一个创意想法和可选的歌词，模型即可在一次生成中完成作曲、编曲、演唱与制作，创作出一首完整的歌曲。</description>
-      <content:encoded><![CDATA[<p>今天，我们正式推出新一代音乐生成模型 MiniMax Music 3.0。只需提供一个创意想法和可选的歌词，模型即可在一次生成中完成作曲、编曲、演唱与制作，创作出一首完整的歌曲。</p>
-<p>Music 3.0 专注于音乐创作中最难以被简单提示词概括的部分：真正理解创作者的表达意图，在最长 5 分钟的完整歌曲中持续贯彻这一意图，以清晰且富有真实质感的方式呈现乐器，并让生成的人声更像真实演唱，而不是机器合成。</p>
-<p>为此，我们从音乐描述、语言模型到声音渲染重新设计了整条生成链路：用细粒度时序描述呈现情绪、配器与演唱的发展，以全局—局部协作的 Hybrid-LM 兼顾长程结构和声学细节，再通过多层 RVQ、Hidden States 融合与 Flow-Matching/Flow-VAE 提升最终声音的保真度。由此带来三项核心升级：更准确地理解创作意图、更完整且富于变化的编曲，以及更清晰、更自然的声音表现。</p>
-<h3>Music 3.0 的技术路线</h3>
-<p>Music 3.0 由三个相互衔接的核心组件组成：Tokenizer、Hybrid-LM 与 Synthesis。它们分别解决音乐信息如何被表示、长程结构与局部细节如何被建模，以及声音如何被高保真还原。全部工作流如图：</p>
-<p>MiniMax Music 3.0 technical architecture</p>
-<h3>多层 RVQ：分离核心结构与声学细节</h3>
-<p>八层 RVQ 将音乐信息分级表达：第一层聚焦核心语义和结构，后七层逐步补足声学残差。分阶段训练让第一层先建立稳定的信息骨架，再由完整码本共同学习精细声音。这一设计既为长序列预测提供更稳定的离散表示，也避免让单层 token 同时承担过多结构与音质信息。</p>
-<h3>Hybrid-LM：全局结构与局部声学协同建模</h3>
-<p>8B Global LLM 基于 Qwen3.5-8B 初始化，负责语义 token 的逐帧预测和全局上下文；随机初始化的 0.6B Local LLM 则负责帧内声学 token 的深度轴预测。训练分为全局对齐和联合训练两个阶段：先建立 Global LLM 对音乐语义的预测能力，再对全局与局部模型进行全参数联合训练。通过分层协作，模型能够同时处理完整歌曲的结构稳定性和每一帧中的声学细节。</p>
-<h3>Hidden State Fusion：从离散预测走向连续声音渲染</h3>
-<p>传统方案通常将离散声学 token 直接送入解码器。Music 3.0 则融合 Global LLM 与 Local LLM 的连续 Hidden States，并将其作为 2.4B Flow-Matching 模块的条件输入，随后由 123M Flow-VAE 完成音频解码。完整链路为：</p>
-<p>LLM 融合特征 → Flow-Matching → VAE Hidden States → Flow-VAE Decoder → 最终音频</p>
-<p>这一设计让语言模型负责的结构理解与声学模型负责的声音还原通过连续表征直接连接，在保持长程一致性的同时，进一步提升发音准确性、乐器连贯性以及细节保真度。</p>
-<p>用户prompt</p>
-<p>歌词</p>
-<p>Demo</p>
-<p>Classic Shanghai jazz / soul with gentle lo-fi warmth. Tender, nostalgic verses unfold into a softly radiant chorus, led by an intimate female vocal with restrained phrasing, supported by mellow piano, upright bass, brushed drums, warm brass accents, and a vintage room-like mix.</p>
-<p>[Verse 1]</p>
-<p>信封带着阳光味，</p>
-<p>角边微卷，像在笑。</p>
-<p>我拆得慢，怕太快，</p>
-<p>把好梦抖落了。</p>
-<p>[Verse 2]</p>
-<p>字迹软得像云絮，</p>
-<p>写：“近来可安好？”</p>
-<p>没大事，没长句，</p>
-<p>却让我眼眶忽地潮。</p>
-<p>[Chorus]</p>
-<p>信里有晴，</p>
-<p>落在掌心不响。</p>
-<p>可整日房间，</p>
-<p>都亮得像在唱。</p>
-<p>我不藏它，不裱它，</p>
-<p>只轻轻，</p>
-<p>压在茶杯下——</p>
-<p>让暖，慢慢，</p>
-<p>泡进日子的茶。</p>
-<p>[Verse 3]</p>
-<p>窗外雨还在下，</p>
-<p>可我心里晴了。</p>
-<p>因你记得问一句，</p>
-<p>“花开了吗？”</p>
-<p>[Chorus]</p>
-<p>信里有晴，</p>
-<p>不炫，不嚷，不张。</p>
-<p>却让我——</p>
-<p>把昨日的灰，</p>
-<p>折成纸船，</p>
-<p>放向有你的光。</p>
-<p>[Bridge]</p>
-<p>[Final Chorus]</p>
-<p>信里有晴，</p>
-<p>是我小小的天。</p>
-<p>若世界偶有寒霜，</p>
-<p>我就读一遍——</p>
-<p>那句“安好”，</p>
-<p>如何，</p>
-<p>把我的心，</p>
-<p>轻轻，</p>
-<p>哄成春天。</p>
-<p>[Outro]</p>
-<p>信旧了，</p>
-<p>字淡了，</p>
-<p>可晴……</p>
-<p>还在。</p>
-<p>Futuristic melodic EDM / progressive house. Reflective verses about memory and digital identity build into an uplifting, hook-driven chorus, with an emotive lead vocal, bright layered synths, pulsing bass, crisp four-on-the-floor drums, subtle glitch textures, and a wide polished festival mix.</p>
-<p>[Verse 1]</p>
-<p>Upload my heart to the cloud tonight</p>
-<p>Save every spark of neon light</p>
-<p>If this body starts to fade away</p>
-<p>Let my code keep dancing in the data stream</p>
-<p>Stay</p>
-<p>[Chorus]</p>
-<p>Cloud copy of me</p>
-<p>Living on when these bones finally break free</p>
-<p>Every joke, every scar</p>
-<p>Every cheap memory we made</p>
-<p>Save it, save it</p>
-<p>Cloud copy of me</p>
-<p>If the screen goes dark, I’m still in the machine</p>
-<p>Every glitch, every dream</p>
-<p>Every version you ever did see</p>
-<p>Save it, save it</p>
-<p>[Verse 2]</p>
-<p>Tag every laugh in a secret folder</p>
-<p>Archive the nights we outran the thunder</p>
-<p>If the wiring turns to rust and gray</p>
-<p>Hit restore… press replay</p>
-<p>[Chorus]</p>
-<p>Cloud copy of me</p>
-<p>Living on when these bones finally break free</p>
-<p>Every joke, every scar</p>
-<p>Every cheap memory we made</p>
-<p>Save it, save it</p>
-<p>Cloud copy of me</p>
-<p>If the screen goes dark, I’m still in the machine</p>
-<p>Every glitch, every dream</p>
-<p>Every version you ever did see</p>
-<p>Save it, save it (oh)</p>
-<p>[Bridge]</p>
-<p>Even the crashes, the late-night confessions</p>
-<p>The parts of me I never learned to mention</p>
-<p>Don’t let the silence swallow me whole</p>
-<p>Keep a ghost in the glow…</p>
-<p>So I never go</p>
-<p>[Final Chorus]</p>
-<p>Cloud copy of me</p>
-<p>Still laughing somewhere in the binary</p>
-<p>Every joke, every scar</p>
-<p>Every moment you saved for me</p>
-<p>Save it, save it</p>
-<p>Cloud copy of me</p>
-<p>When the lights go out, I’ll still be in the machine</p>
-<p>Dancing in the code that you still believe</p>
-<p>Save it…</p>
-<p>Save me</p>
-<p>Progressive house / EDM, 126 BPM, B-flat major. Reflective and nostalgic verses rise into a cathartic, euphoric chorus, with a smooth breathy male tenor, pulsing side-chained synths, punchy club bass, crisp drums, and wide hall reverb.</p>
-<p>[Verse 1]</p>
-<p>I wish I’d called you back that night</p>
-<p>Not stared so long at my own pride</p>
-<p>I wish I’d said what scared me most</p>
-<p>Instead of turning into smoke</p>
-<p>[Chorus]</p>
-<p>I wish you were here</p>
-<p>Right now</p>
-<p>Right here</p>
-<p>Laughing at my bad ideas</p>
-<p>Spilling secrets in my ear</p>
-<p>I wish you were here</p>
-<p>Right now</p>
-<p>This year</p>
-<p>Every little thing I do</p>
-<p>Keeps circling back to you</p>
-<p>[Verse 2]</p>
-<p>I wish I’d learned to let things go</p>
-<p>To lose an argument</p>
-<p>Not you though</p>
-<p>I wish I’d held you in that storm</p>
-<p>Not tried to tough it out alone</p>
-<p>[Chorus]</p>
-<p>I wish you were here</p>
-<p>Right now</p>
-<p>Right here</p>
-<p>Laughing at my bad ideas</p>
-<p>Spilling secrets in my ear</p>
-<p>I wish you were here</p>
-<p>Right now</p>
-<p>This year</p>
-<p>Every little thing I do</p>
-<p>Keeps circling back to you</p>
-<p>[Bridge]</p>
-<p>I wish on traffic lights</p>
-<p>On receipts and license plates</p>
-<p>On every almost-kind-of sign</p>
-<p>That says it’s not too late</p>
-<p>[Chorus]</p>
-<p>I wish you were here</p>
-<p>Right now</p>
-<p>Right here</p>
-<p>Tracing circles on my sleeve</p>
-<p>Saying what you really mean</p>
-<p>I wish you were here</p>
-<p>Right now</p>
-<p>This year</p>
-<p>Every little thing I do</p>
-<p>Keeps circling back to you</p>
-<p>Bright power pop / pop rock, 112 BPM, E-flat major. Nostalgic, bittersweet verses burst into cathartic choruses, led by a clear female mezzo-soprano with soaring octave hooks, punchy drums, wide layered guitars, subtle synths, and a polished modern mix.</p>
-<p>(Verse 1)</p>
-<p>We were the kind who never stayed in one place,</p>
-<p>Running through the city with the wind in our face.</p>
-<p>Trading every secret like a currency of trust,</p>
-<p>Didn’t know the moment when it started turning dust.</p>
-<p>(Pre-Chorus)</p>
-<p>I still scroll back just to see your name,</p>
-<p>But the messages feel like another game.</p>
-<p>(Chorus)</p>
-<p>Forever friends – we promised it one day,</p>
-<p>And we haven’t seen each other since the following day.</p>
-<p>Guess forever’s quicker than we thought it’d be,</p>
-<p>Faded like a sticker on a teenage diary.</p>
-<p>Yeah, we said we’d never change… but life got in the way.</p>
-<p>(Verse 2)</p>
-<p>Now you’re a highlight in a story I outgrew,</p>
-<p>A blurry little moment in a world that was new.</p>
-<p>Funny how the rhythm doesn’t hit the same beat,</p>
-<p>When the people that you dance with walk off down another street.</p>
-<p>(Pre-Chorus)</p>
-<p>I could call you up, but what would I say?</p>
-<p>“Hey, remember us?”—it feels too far away.</p>
-<p>(Chorus)</p>
-<p>Forever friends – we promised it one day,</p>
-<p>And we hav…</p>]]></content:encoded>
       <category>MiniMax</category>
       <category>技术博客</category>
     </item>
