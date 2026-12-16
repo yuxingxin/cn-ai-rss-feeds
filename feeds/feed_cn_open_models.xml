@@ -5,8 +5,74 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 06:53:02 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:53:14 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[书生 InternLM] 开源模型发布：Sage-Decision-1.5-9B</title>
+      <link>https://huggingface.co/internlm/Sage-Decision-1.5-9B</link>
+      <guid isPermaLink="true">https://huggingface.co/internlm/Sage-Decision-1.5-9B</guid>
+      <pubDate>Tue, 15 Dec 2026 08:53:14 GMT</pubDate>
+      <description>书生 InternLM 在 Hugging Face 开源发布 Sage-Decision-1.5-9B（含 5 个同系列版本）。Sage-Decision-1.5-9B Sage-Decision-1.5-9B is a multimodal native structured decision model in the Sage-Decision-1.5 family 0.8B , 2B , 4B , 9B , 27B , fine-tuned from Qwen3.5-9B https://huggingface.co/Qwen/Qwen3.5-9B . It accepts a shared state , a schema of named questions , and optional images , and returns a calibrated probability distribution for every question in a single forward pass. How inference works…</description>
+      <content:encoded><![CDATA[<p><strong>书生 InternLM</strong> 在 Hugging Face 发布了开源模型 <code>internlm/Sage-Decision-1.5-9B</code>。</p>
+<p>同系列同步发布：<a href="https://huggingface.co/internlm/Sage-Decision-1.5-4B">Sage-Decision-1.5-4B</a>、<a href="https://huggingface.co/internlm/Sage-Decision-1.5-2B">Sage-Decision-1.5-2B</a>、<a href="https://huggingface.co/internlm/Sage-Decision-1.5-27B">Sage-Decision-1.5-27B</a>、<a href="https://huggingface.co/internlm/Sage-Decision-1.5-0.8B">Sage-Decision-1.5-0.8B</a></p>
+<h2>Sage-Decision-1.5-9B</h2>
+<p><strong>Sage-Decision-1.5-9B</strong> is a multimodal native structured decision model in the <strong>Sage-Decision-1.5</strong> family (<code>0.8B</code>, <code>2B</code>, <code>4B</code>, <code>9B</code>, <code>27B</code>), fine-tuned from <strong><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5-9B</a></strong>.</p>
+<p>It accepts a shared <code>state</code>, a schema of named <code>questions</code>, and optional <code>images</code>, and returns a calibrated probability distribution for every question in a single forward pass.</p>
+<h2>How inference works</h2>
+<p>1. Preserve the question and option order, and map each question&#39;s options to</p>
+<p>single-token answer symbols (<code>A</code>–<code>Z</code>, <code>a</code>–<code>z</code>, <code>0</code>–<code>9</code>, extended with</p>
+<p>existing single-token CJK symbols up to 1,203 options).</p>
+<p>2. Render the system prompt, <code>state</code>, decision schema, and a complete</p>
+<p>assistant JSON skeleton with one <code>&lt;decision&gt;</code> placeholder per field.</p>
+<p>Preserve the checkpoint&#39;s chat template and empty thinking block.</p>
+<p>3. Run one Hugging Face forward pass with bidirectional (non-causal)</p>
+<p>full-attention layers and causal Gated DeltaNet layers, and read logits at</p>
+<p>the position <strong>immediately before each <code>&lt;decision&gt;</code> placeholder</strong>.</p>
+<p>4. Take a softmax over only that field&#39;s allowed candidate-symbol logits, then</p>
+<p>apply the checkpoint&#39;s probability calibration.</p>
+<p>5. Map symbols back to the original option values and return typed JSON answers.</p>
+<p>This API performs structured candidate scoring in one forward pass. It does not</p>
+<p>call <code>generate()</code> or sample free-form text. A request can contain multiple</p>
+<p>fields; no gold answers are inserted into the prompt. The inference compiler</p>
+<p>uses only <code>state</code>, <code>questions</code>, and optional <code>images</code>.</p>
+<h2>Benchmark results</h2>
+<p>Evaluated on the <strong>Public Decision Index 0.3</strong> suite (37 public benchmarks across</p>
+<p>5 areas, 110,087 requests) and the <strong>Public Vision Decision Index 0.3</strong> suite</p>
+<p>(11 public multimodal benchmarks, 12,210 requests) under identical prompts and</p>
+<p>official scorers.</p>
+<p>| Model | Public Decision Index 0.3 ↑ | Public Vision Decision Index 0.3 ↑ | Knowledge | Language | Retrieval | Tools | Arts |</p>
+<p>|---|---:|---:|---:|---:|---:|---:|---:|</p>
+<p>| GPT-6 Luna (Decisions) | 47.34 | 59.89 | 31.34 | 51.06 | 49.37 | 68.05 | 37.13 |</p>
+<p>| Microsoft Decision 1.1 | 60.78 | 68.71 | 50.32 | 63.51 | 65.28 | 75.90 | 44.07 |</p>
+<p>| Gemini Decision 1 | 60.82 | 73.34 | 51.06 | 63.50 | 65.93 | 75.87 | 41.37 |</p>
+<p>| Jev 1.14 | 60.70 | 74.08 | 57.12 | 61.18 | 63.53 | 73.78 | 39.16 |</p>
+<p>| Intern-Decision-0.8B | 8.45 | 38.82 | 6.87 | 9.92 | 1.56 | 16.67 | 7.48 |</p>
+<p>| Intern-Decision-2B | 14.99 | 53.40 | 11.50 | 18.98 | 10.81 | 19.33 | 14.17 |</p>
+<p>| Intern-Decision-4B | 25.48 | 61.83 | 22.94 | 36.29 | 11.43 | 28.15 | 27.35 |</p>
+<p>| Sage-Decision-1.5-0.8B | 50.82 | 58.71 | 26.50 | 53.51 | 66.14 | 71.82 | 37.64 |</p>
+<p>| Sage-Decision-1.5-2B | 59.18 | 68.62 | 35.42 | 61.96 | 69.75 | 82.26 | 50.05 |</p>
+<p>| Sage-Decision-1.5-4B | 68.63 | 75.61 | 51.59 | 71.58 | 74.28 | 88.20 | 58.00 |</p>
+<p>| <strong>Sage-Decision-1.5-9B</strong> | <strong>70.60</strong> | <strong>76.24</strong> | <strong>55.79</strong> | <strong>73.39</strong> | <strong>75.26</strong> | <strong>88.29</strong> | <strong>60.04</strong> |</p>
+<p>| Sage-Decision-1.5-27B | 73.76 | 79.35 | 62.99 | 76.03 | 76.14 | 89.01 | 63.11 |</p>
+<h2>Quick start</h2>
+<p>Use <strong>Python 3.12+</strong> with PyTorch and Hugging Face Transformers. Install the</p>
+<p>dependencies from the model directory, then import <code>DecisionEngine</code> from</p>
+<p><code>inference.py</code></p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>书生 InternLM</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[腾讯混元] 开源模型发布：LIVoice-Simul-4B</title>
+      <link>https://huggingface.co/tencent/LIVoice-Simul-4B</link>
+      <guid isPermaLink="true">https://huggingface.co/tencent/LIVoice-Simul-4B</guid>
+      <pubDate>Mon, 14 Dec 2026 11:42:36 GMT</pubDate>
+      <description>腾讯混元 在 Hugging Face 开源发布 LIVoice-Simul-4B。</description>
+      <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/LIVoice-Simul-4B</code>。</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>腾讯混元</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[智源研究院 BAAI] 开源模型发布：VerdiWM</title>
       <link>https://huggingface.co/BAAI/VerdiWM</link>
@@ -301,41 +367,6 @@
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[腾讯混元] 开源模型发布：WeMM-Embedding-Omni-35B-A3B</title>
-      <link>https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B</link>
-      <guid isPermaLink="true">https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B</guid>
-      <pubDate>Mon, 07 Dec 2026 10:41:50 GMT</pubDate>
-      <description>腾讯混元 在 Hugging Face 开源发布 WeMM-Embedding-Omni-35B-A3B。WeMM-Embedding-Omni-35B-A3B ! Hugging Face model collection https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow https://huggingface.co/collections/tencent/wemm-embedding ! ModelScope https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF https://www.modelscope.cn/collections/WeChat-Vision/WeMM-Embedding ! Technical Report https://img.shields.io/badge/%F0%9F%93%84-Technical%20Report-red https://arxiv.…</description>
-      <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/WeMM-Embedding-Omni-35B-A3B</code>。</p>
-<h2>WeMM-Embedding-Omni-35B-A3B</h2>
-<p><a href="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-yellow">![Hugging Face model collection</a>](https://huggingface.co/collections/tencent/wemm-embedding) <a href="https://img.shields.io/badge/%F0%9F%A4%96-ModelScope-624AFF">![ModelScope</a>](https://www.modelscope.cn/collections/WeChat-Vision/WeMM-Embedding) <a href="https://img.shields.io/badge/%F0%9F%93%84-Technical%20Report-red">![Technical Report</a>](https://arxiv.org/abs/2612.15097) <a href="https://img.shields.io/badge/GitHub-WeMM--Embedding-black?logo=github">![WeMM-Embedding on GitHub</a>](https://github.com/Tencent/WeMM-Embedding) <a href="https://img.shields.io/badge/MMEB--v3-Evaluation-5865F2">![Benchmark results</a>](#evaluation)</p>
-<p><a href="https://github.com/Tencent/WeMM-Embedding">**WeMM-Embedding-Omni**</a> is a family of universal omnimodal embedding models developed by the WeChat Vision Team at Tencent. Each model maps text, images, visual documents, audio, and video into a shared vector space. It can encode a video together with its soundtrack and process inputs that interleave multiple modalities.</p>
-<p>This repository provides the <strong>BF16 checkpoint for WeMM-Embedding-Omni-35B-A3B</strong>. Quantized versions: <a href="https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-FP8">FP8</a> · <a href="https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-GGUF">GGUF</a>.</p>
-<p>| Language backbone | Full embedding | Supported Matryoshka dimensions |</p>
-<p>| --- | ---: | --- |</p>
-<p>| Mixture of experts with about 3B active parameters per token | 2048 | 64, 128, 256, 512, 1024, 2048 |</p>
-<p>The model derives each input embedding from the L2-normalized final-layer hidden state of a dedicated <code>&lt;embedding&gt;</code> token. By default, this token is placed at the end of the input sequence. Choose one dimension for both the query and the index, then rank candidates by cosine similarity.</p>
-<h2>Quick start</h2>
-<p>Install a CUDA-compatible PyTorch stack (including TorchVision and TorchAudio) and the dependencies for this checkpoint. The model uses Transformers 5.11.0 and the Sentence Transformers adapter uses 5.7.0.</p>
-<p>```bash</p>
-<p>python -m pip install -r https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B/resolve/main/requirements-inference.txt</p>
-<p>python -m pip install &quot;sentence-transformers==5.7.0&quot; accelerate</p>
-<p>```</p>
-<p>Install CUDA-compatible builds of <code>flash-linear-attention==0.5.2</code> and <code>causal-conv1d==1.7.0</code> for fused GDN. For multi-GPU loading, pass <code>model_kwargs={&quot;device_map&quot;: &quot;auto&quot;}</code> to Sentence Transformers. The Transformers example below also supports this placement.</p>
-<h3>Retrieve with Sentence Transformers</h3>
-<p>Each query is scored against four documents in list order. The fourth document is a standalone speech recording. The example uses a text passage and three media files from the <a href="https://huggingface.co/datasets/sentence-transformers/example-documents">Sentence Transformers example dataset</a>.</p>
-<p>```python</p>
-<p>from sentence_transformers import SentenceTransformer</p>
-<p>encoder = SentenceTransformer(&quot;tencent/WeMM-Embedding-Omni-35B-A3B&quot;, trust_remote_code=True, model_kwargs={&quot;device_map&quot;: &quot;auto&quot;})</p>
-<p>base_url = &quot;https://huggingface.co/datasets/sentence-transformers/example-documents/resolve/main&quot;</p>
-<p>queries = [</p>
-<p>&quot;Which graphic shows the Llama 4 models?&quot;,</p>
-<p>&quot;How do you cook mapo to</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>腾讯混元</category>
-      <category>Hugging Face</category>
     </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Ling-3.2-flash</title>
@@ -726,7 +757,7 @@
 <p>| --- | ---: | ---: | ---: |</p>
 <p>| Text | <strong>75.76</strong> | 140,178 | 0 |</p>
 <p>| Vision | <strong>84.5116</strong> | 12,210 | 0 |</p>
-<p>The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used 64–2,304 image tokens (65,536–2,359,296 pixels with a 32-pixel merge grid). The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching.</p>
+<p>The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The scores above come from the <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/2b885a33024c1ad0147400ad9bfa54f532a6aa07">original public run</a>. The current adapter follows <a href="https://github.com/apolinario/decision-index/pull/436">SingVL S1 4B #436</a> with 27B weights. The original Vision run used different image preprocessing. No new full-suite scores are reported.</p>
 <p>&lt;details&gt;</p>
 <p>&lt;summary&gt;Per-benchmark results&lt;/summary&gt;</p>
 <h3>Vision (11 benchmarks)</h3>
@@ -772,10 +803,7 @@
 <p>| SimpleBench † | accuracy | 60.00 | 52.00 |</p>
 <p>| BRIGHT | nDCG@10 | 50.40 | 43.89 |</p>
 <p>| Amazon ESCI | macro-F1 | 64.26 | 55.17 |</p>
-<p>| ACOS | per-review F1 | 67.28 | 66.23 |</p>
-<p>| FinEntity | macro-F1 | 93.71 | 90.75 |</p>
-<p>| iSarcasmEval | see separate subtask tracks | 71.49 | 63.32 |</p>
-<p>|</p>]]></content:encoded>
+<p>| ACOS | per</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -1410,43 +1438,6 @@
 <p>Training and evaluation share a single [P</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>腾讯混元</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>[智源研究院 BAAI] 开源项目：HumanCOIN-Doc</title>
-      <link>https://github.com/FlagOpen/HumanCOIN-Doc</link>
-      <guid isPermaLink="true">https://github.com/FlagOpen/HumanCOIN-Doc</guid>
-      <pubDate>Mon, 23 Nov 2026 10:18:14 GMT</pubDate>
-      <description>智源研究院 BAAI 新建开源仓库 FlagOpen/HumanCOIN-Doc。HumanCOIN-Doc Source for the HumanCOIN documentation site https://flagopen.github.io/HumanCOIN-Doc/ . It is built with VitePress https://vitepress.dev/ in a modern, GitBook-style layout. Local development bash pnpm install pnpm dev Open &lt;http://localhost:5200/HumanCOIN-Doc/ . Content layout text docs/ ├── .vitepress/ config and custom theme ├── public/assets/ shared images ├── index.md English home ├── .md English guides └── zh/…</description>
-      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/FlagOpen/HumanCOIN-Doc">FlagOpen/HumanCOIN-Doc</a>。</p>
-<h2>HumanCOIN-Doc</h2>
-<p>Source for the <a href="https://flagopen.github.io/HumanCOIN-Doc/">HumanCOIN documentation site</a>. It is built with <a href="https://vitepress.dev/">VitePress</a> in a modern, GitBook-style layout.</p>
-<h2>Local development</h2>
-<p>```bash</p>
-<p>pnpm install</p>
-<p>pnpm dev</p>
-<p>```</p>
-<p>Open &lt;http://localhost:5200/HumanCOIN-Doc/&gt;.</p>
-<h2>Content layout</h2>
-<p>```text</p>
-<p>docs/</p>
-<p>├── .vitepress/       # config and custom theme</p>
-<p>├── public/assets/    # shared images</p>
-<p>├── index.md          # English home</p>
-<p>├── *.md              # English guides</p>
-<p>└── zh/               # Chinese home and guides</p>
-<p>```</p>
-<p>English is the root locale; Chinese is served from <code>/zh/</code>.</p>
-<h2>Build</h2>
-<p>```bash</p>
-<p>pnpm build</p>
-<p>```</p>
-<p>Output: <code>docs/.vitepress/dist/</code>.</p>
-<h2>Deploy</h2>
-<p>The static build is published from the <code>gh-pages</code> branch. In repository settings, set <strong>Pages → Build and deployment → Source</strong> to <strong>Deploy from a branch</strong>, then <code>gh-pages</code> / <code>root</code>.</p>
-<p>To update the site, rebuild and push <code>docs/.vitepress/dist/</code> to <code>gh-pages</code>.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>智源研究院 BAAI</category>
       <category>GitHub</category>
     </item>
   </channel>
