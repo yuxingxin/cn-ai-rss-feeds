@@ -754,27 +754,29 @@
 <li><strong>Score</strong> rates the input against 2–10 levels ordered from low to high and returns the probability of each level and the expected zero-based level.</li>
 </ul>
 <h2>Public Decision Index 0.3</h2>
-<p>| Panel | Public Index | Completed requests | Inference errors |</p>
-<p>| --- | ---: | ---: | ---: |</p>
-<p>| Text | <strong>75.76</strong> | 140,178 | 0 |</p>
-<p>| Vision | <strong>84.5116</strong> | 12,210 | 0 |</p>
-<p>The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The scores above come from the <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/2b885a33024c1ad0147400ad9bfa54f532a6aa07">original public run</a>. The current adapter follows <a href="https://github.com/apolinario/decision-index/pull/436">SingVL S1 4B #436</a> with 27B weights. The original Vision run used different image preprocessing. No new full-suite scores are reported.</p>
+<p>| Panel | Public index | Successful requests | Official scorer output |</p>
+<p>| --- | ---: | ---: | --- |</p>
+<p>| <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188/runs/text">Text</a> | <strong>75.76</strong> | 140,178 / 140,178 | <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/ced7ce0232967486f5fb47061e25158c186dc188/runs/text/scores.json">scores.json</a> |</p>
+<p>| <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188/runs/vision">Vision</a> | <strong>84.3352</strong> | 12,210 / 12,210 | <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/ced7ce0232967486f5fb47061e25158c186dc188/runs/vision/vision-scores.json">vision-scores.json</a> |</p>
+<p>The public Text run used Scheme1 v2 on 16 PPU-ZW810E workers with PyTorch 2.9.0 and Transformers 5.2.0, one forward pass per question, temperature 1 and the original candidate order. The native predictor batches independent questions within each request by default.</p>
+<p>The public Vision run used the native predictor on eight PPU-ZW810E workers with PyTorch 2.10.0, Transformers 5.13.1 and flash-linear-attention 0.5.2. Each device handled one request at a time with a cap of 1,638,400 pixels per image.</p>
+<p>See the [reproduction guide](inference/DECISION_INDEX.md) for installation, inference settings, latency and commands.</p>
 <p>&lt;details&gt;</p>
 <p>&lt;summary&gt;Per-benchmark results&lt;/summary&gt;</p>
 <h3>Vision (11 benchmarks)</h3>
 <p>| Benchmark | Accuracy | Skill |</p>
 <p>| --- | ---: | ---: |</p>
-<p>| CV-Bench | 90.33 | 84.05 |</p>
+<p>| CV-Bench | 90.48 | 84.30 |</p>
 <p>| BLINK | 88.66 | 82.44 |</p>
-<p>| RealWorldQA | 87.78 | 80.02 |</p>
-<p>| CharXiv | 88.53 | 84.71 |</p>
+<p>| RealWorldQA | 87.27 | 79.19 |</p>
+<p>| CharXiv | 88.16 | 84.21 |</p>
 <p>| InfographicVQA | 99.59 | 99.45 |</p>
-<p>| Mind2Web | 96.20 | 94.93 |</p>
-<p>| Winoground | 95.75 | 91.50 |</p>
-<p>| KIE (CORD+FUNSD) | 96.43 | 94.12 |</p>
-<p>| Moderation (Hateful Memes) | 85.33 | 70.65 |</p>
-<p>| R-Bench-M | 63.16 | 55.78 |</p>
-<p>| MMMU-Pro vision | 62.37 | 56.84 |</p>
+<p>| Mind2Web | 95.79 | 94.38 |</p>
+<p>| Winoground | 95.50 | 91.00 |</p>
+<p>| KIE (CORD+FUNSD) | 96.55 | 94.32 |</p>
+<p>| Moderation (Hateful Memes) | 85.49 | 70.98 |</p>
+<p>| R-Bench-M | 63.61 | 56.32 |</p>
+<p>| MMMU-Pro vision | 61.04 | 55.32 |</p>
 <h3>Text (43 benchmarks)</h3>
 <p>| Benchmark | Original metric | Raw | Skill |</p>
 <p>| --- | --- | ---: | ---: |</p>
@@ -790,21 +792,7 @@
 <p>| ANLI | macro-F1 | 82.79 | 74.22 |</p>
 <p>| BPoMP | accuracy | 99.31 | 98.61 |</p>
 <p>| Humicroedit | accuracy | 69.56 | 39.12 |</p>
-<p>| POP909-CL | accuracy | 85.81 | 85.70 |</p>
-<p>| cfcolor | accuracy | 73.38 | 46.76 |</p>
-<p>| MMLU † | accuracy | 90.34 | 87.12 |</p>
-<p>| GPQA Diamond | accuracy | 67.35 | 56.46 |</p>
-<p>| ARC-Easy † | accuracy | 99.37 | 99.16 |</p>
-<p>| ARC-Challenge † | accuracy | 97.61 | 96.81 |</p>
-<p>| WinoGrande | accuracy | 97.16 | 94.32 |</p>
-<p>| HellaSwag | accuracy | 98.59 | 98.12 |</p>
-<p>| ChessBench | accuracy | 30.52 | 24.33 |</p>
-<p>| MuSR | accuracy | 93.35 | 89.43 |</p>
-<p>| SATA-Bench | case exact accuracy | 53.58 | 52.96 |</p>
-<p>| SimpleBench † | accuracy | 60.00 | 52.00 |</p>
-<p>| BRIGHT | nDCG@10 | 50.40 | 43.89 |</p>
-<p>| Amazon ESCI | macro-F1 | 64.26 | 55.17 |</p>
-<p>| ACOS | per</p>]]></content:encoded>
+<p>| POP909-CL | ac</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
