@@ -5,8 +5,46 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 08:53:14 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 07:46:00 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[智源研究院 BAAI] 开源模型发布：Tac-vla</title>
+      <link>https://huggingface.co/BAAI/Tac-vla</link>
+      <guid isPermaLink="true">https://huggingface.co/BAAI/Tac-vla</guid>
+      <pubDate>Thu, 17 Dec 2026 07:46:00 GMT</pubDate>
+      <description>智源研究院 BAAI 在 Hugging Face 开源发布 Tac-vla。Tac-VLA Tac-VLA 是一个融合视觉、触觉和语言信息的机器人动作预测模型。 快速开始 使用 Python 3.11 或 3.12，在项目根目录运行以下命令。 bash python -m pip install -r requirements.txt python -m tac_vla.demo python -m unittest discover -s tests -v 门控融合 每次规划时， 点云编码器 ./tac_vla/fusion.py 只对指尖的三维触觉点云编码一次。生成动作时，门控根据当前动作特征和触觉特征，逐通道调节触觉信号的强度。无效或过期的观测不会改变原有预测。 python import torch from tac_vla import TacVLAConfig, TactileFusion, Touch cfg = TacVLAConfig.load fusion = TactileFusion width=32,…</description>
+      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/Tac-vla</code>。</p>
+<h2>Tac-VLA</h2>
+<p>Tac-VLA 是一个融合视觉、触觉和语言信息的机器人动作预测模型。</p>
+<h2>快速开始</h2>
+<p>使用 Python 3.11 或 3.12，在项目根目录运行以下命令。</p>
+<p>```bash</p>
+<p>python -m pip install -r requirements.txt</p>
+<p>python -m tac_vla.demo</p>
+<p>python -m unittest discover -s tests -v</p>
+<p>```</p>
+<h2>门控融合</h2>
+<p>每次规划时，[点云编码器](./tac_vla/fusion.py)只对指尖的三维触觉点云编码一次。生成动作时，门控根据当前动作特征和触觉特征，逐通道调节触觉信号的强度。无效或过期的观测不会改变原有预测。</p>
+<p>```python</p>
+<p>import torch</p>
+<p>from tac_vla import TacVLAConfig, TactileFusion, Touch</p>
+<p>cfg = TacVLAConfig.load()</p>
+<p>fusion = TactileFusion(width=32, max_age_ms=cfg.max_age_ms)</p>
+<p>h = torch.randn(1, 8, 32)</p>
+<p>frame = Touch(</p>
+<p>xyz=torch.randn(1, 128, 3),</p>
+<p>mask=torch.ones(1, 128, dtype=torch.bool),</p>
+<p>valid=torch.tensor([True]),</p>
+<p>age_ms=torch.tensor([8.0]),</p>
+<p>)</p>
+<p>encoded = fusion.encode(frame)</p>
+<p>fused, gate = fusion(h, encoded, mode=cfg.fusion_mode, return_gate=True)</p>
+<p>torch.testing.assert_close(fused, h + gate * encoded.z[:, None, :])</p>
+<p>```</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>智源研究院 BAAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[书生 InternLM] 开源模型发布：Sage-Decision-1.5-9B</title>
       <link>https://huggingface.co/internlm/Sage-Decision-1.5-9B</link>
@@ -72,6 +110,62 @@
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：FineRich</title>
+      <link>https://github.com/inclusionAI/FineRich</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/FineRich</guid>
+      <pubDate>Fri, 11 Dec 2026 08:50:23 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/FineRich。FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis Beibei Zhang¹², Zongyi Li¹\ , Jun Lan¹\ , Zhiheng Li³, Huijia Zhu¹, Weiqiang Wang¹ ¹ Ant Group · ² Nanjing University · ³ Institute of Automation, Chinese Academy of Sciences \ Corresponding authors. &lt;p &lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/finerich&quot; &lt;img src=&quot;https://img.shields.…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/FineRich">inclusionAI/FineRich</a>。</p>
+<h2>FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis</h2>
+<p>**Beibei Zhang¹², Zongyi Li¹\*, Jun Lan¹\*, Zhiheng Li³, Huijia Zhu¹, Weiqiang Wang¹**</p>
+<p>¹ Ant Group · ² Nanjing University · ³ Institute of Automation, Chinese Academy of Sciences</p>
+<p>\*Corresponding authors.</p>
+<p>&lt;p&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/finerich&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-Dataset-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face Dataset&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/finerich_4B&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-FineRich--4B-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face FineRich-4B&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/finerich_8B&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-FineRich--8B-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face FineRich-8B&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/finerich_27B&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-FineRich--27B-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face FineRich-27B&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/overview.png&quot; alt=&quot;FRBench overview&quot; width=&quot;100%&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>In this project, we introduce FRBench, a holistic benchmark that systematically covers all 90 combinations of six image types, three granularity levels, and five task domains, enabling a thorough evaluation for fine-grained text-rich image understanding (TIU).</p>
+<p>We also propose FineRich, a novel model for fine-grained TIU trained via prefix-guided region-to-image OPSD and multi-task GRPO.</p>
+<p>Experiments show that FineRich achieves leading performance on FRBench while improving performance on other fine-grained TIU and general OCR benchmarks.</p>
+<h2>📢 News</h2>
+<ul>
+<li>Evaluation benchmark and code: <a href="https://huggingface.co/datasets/inclusionAI/finerich">FRBench</a> · <a href="https://github.com/inclusionAI/FineRich">Evaluation Code</a></li>
+</ul>
+<h2>📊 Results</h2>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/results.png&quot; alt=&quot;Model evaluation results on FRBench&quot; width=&quot;100%&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<h2>🚀 Quick start</h2>
+<p>Create a Conda environment with <strong>Python 3.11</strong> and install the dependencies:</p>
+<p>```bash</p>
+<p>conda create -n frbench python=3.11 -y</p>
+<p>conda activate frbench</p>
+<p>pip install -r requirements.txt</p>
+<p>```</p>
+<p>For tables predicted to be in LaTeX format, the <a href="https://math.nist.gov/~BMiller/LaTeXML/">latexml</a> tool will be used to convert LaTeX to HTML before evaluation. The evaluation code will automatically perform format conversion, and users need to preinstall <a href="https://math.nist.gov/~BMiller/LaTeXML/">latexml</a>.</p>
+<p>Save predictions as a JSON dictionary mapping each ground-truth sample ID to its <strong>original model response</strong>:</p>
+<p>```json</p>
+<p>{</p>
+<p>&quot;sample_id&quot;: &quot;your_response&quot;</p>
+<p>}</p>
+<p>```</p>
+<p>Use the IDs from the same ground-truth release as your predictions. Each task row has its own ID. Grounding responses use <code>&lt;box&gt;x0, y0, x1, y1&lt;/box&gt;</code> with coordinates normalized to 0–1000; repeat the tag for multiple regions.</p>
+<p>Run:</p>
+<p>```bash</p>
+<p>python eval.py \</p>
+<p>--prediction /path/to/predictions.json \</p>
+<p>--gt /path/to/data/test.parquet \</p>
+<p>--save_dir /path/to/save/evaluation_me</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
     </item>
     <item>
       <title>[智源研究院 BAAI] 开源模型发布：VerdiWM</title>
@@ -560,12 +654,12 @@
       <link>https://huggingface.co/BAAI/VTLA_model</link>
       <guid isPermaLink="true">https://huggingface.co/BAAI/VTLA_model</guid>
       <pubDate>Wed, 02 Dec 2026 08:42:22 GMT</pubDate>
-      <description>智源研究院 BAAI 在 Hugging Face 开源发布 VTLA_model。板卡任务验证模型 / Board-Insertion Validation Models 机构 / Institution：北京邮电大学Deeptouch Lab 本仓库为 北京邮电大学Deeptouch Lab 团队与智源（BAAI）联合开展研究的板卡任务验证模型成果。两个模型都是双臂机器人 板卡装配 任务的 VLA 策略（左臂压住主板，右夹爪夹起小 USB 板插入主板窄接口，两臂回到初始位），基于 Xiaomi-Robotics-1（XR-1，5B）全参数微调。 This repository contains the board-insertion validation models from the joint research of Deeptouch Lab at Beijing University of Posts and Telecommunications and BAAI. Both are bimanual VLA policies…</description>
+      <description>智源研究院 BAAI 在 Hugging Face 开源发布 VTLA_model。板卡任务验证模型 / Board-Insertion Validation Models 机构 / Institution：北京邮电大学Deeptouch Lab 本仓库为 北京邮电大学Deeptouch Lab 团队与智源（BAAI）联合开展研究的板卡任务验证模型成果。两个模型都是双臂机器人 板卡装配 任务（左臂压住主板，右夹爪夹起小 USB 板插入主板窄接口，两臂回到初始位），基于 Xiaomi-Robotics-1（XR-1，5B）全参数微调。 This repository contains the board-insertion validation models from the joint research of Deeptouch Lab at Beijing University of Posts and Telecommunications and BAAI. Both are bimanual manipulation policies…</description>
       <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/VTLA_model</code>。</p>
 <h2>板卡任务验证模型 / Board-Insertion Validation Models</h2>
 <p><strong>机构 / Institution：北京邮电大学Deeptouch Lab</strong></p>
-<p>本仓库为 北京邮电大学Deeptouch Lab 团队与智源（BAAI）联合开展研究的板卡任务验证模型成果。两个模型都是双臂机器人<strong>板卡装配</strong>任务的 VLA 策略（左臂压住主板，右夹爪夹起小 USB 板插入主板窄接口，两臂回到初始位），基于 Xiaomi-Robotics-1（XR-1，5B）全参数微调。</p>
-<p>This repository contains the board-insertion validation models from the joint research of Deeptouch Lab at Beijing University of Posts and Telecommunications and BAAI. Both are bimanual VLA policies fine-tuned from Xiaomi-Robotics-1 (XR-1, 5B).</p>
+<p>本仓库为 北京邮电大学Deeptouch Lab 团队与智源（BAAI）联合开展研究的板卡任务验证模型成果。两个模型都是双臂机器人<strong>板卡装配</strong>任务（左臂压住主板，右夹爪夹起小 USB 板插入主板窄接口，两臂回到初始位），基于 Xiaomi-Robotics-1（XR-1，5B）全参数微调。</p>
+<p>This repository contains the board-insertion validation models from the joint research of Deeptouch Lab at Beijing University of Posts and Telecommunications and BAAI. Both are bimanual manipulation policies fine-tuned from Xiaomi-Robotics-1 (XR-1, 5B).</p>
 <p>| 目录 | 说明 |</p>
 <p>|---|---|</p>
 <p>| [<code>xr1-board-insert-v1/</code>](xr1-board-insert-v1) | 第一阶段模型（step15000）。训练时头部相机的 3D 打印支架是坏件、视角略偏，换上正常支架后真机表现明显变差，保留发布用于复现第一阶段训练和对照评测。 |</p>
@@ -1254,44 +1348,6 @@
       <category>GitHub</category>
     </item>
     <item>
-      <title>[智源研究院 BAAI] 开源模型发布：Innata-0-WAM-RoboDojo</title>
-      <link>https://huggingface.co/BAAI/Innata-0-WAM-RoboDojo</link>
-      <guid isPermaLink="true">https://huggingface.co/BAAI/Innata-0-WAM-RoboDojo</guid>
-      <pubDate>Thu, 26 Nov 2026 11:38:01 GMT</pubDate>
-      <description>智源研究院 BAAI 在 Hugging Face 开源发布 Innata-0-WAM-RoboDojo。Innata-0-WAM-RoboDojo Innata-0-WAM-RoboDojo is a three-tower world action model for robotic manipulation in RoboDojo-Sim. It uses a five-observation history to predict robot actions and has approximately 16.18B parameters in seven safetensors shards. This checkpoint contains exponential moving average EMA weights. Project page https://baai-eai.github.io/innata-0/ · Technical report https://arxiv.org/abs/2611.30254 ·…</description>
-      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/Innata-0-WAM-RoboDojo</code>。</p>
-<h2>Innata-0-WAM-RoboDojo</h2>
-<p>Innata-0-WAM-RoboDojo is a three-tower world action model for robotic manipulation in RoboDojo-Sim. It uses a five-observation history to predict robot actions and has approximately 16.18B parameters in seven safetensors shards. This checkpoint contains exponential moving average (EMA) weights.</p>
-<p><a href="https://baai-eai.github.io/innata-0/">Project page</a> · <a href="https://arxiv.org/abs/2611.30254">Technical report</a> · <a href="https://github.com/baai-eai/innata-framework-inference">Inference code</a></p>
-<h2>Inputs and outputs</h2>
-<p>The model takes five time-ordered observations from three cameras, five corresponding 14-dimensional joint states, a task instruction and a current plan. It predicts 16 actions, each with 14 joint and gripper values, at 25 Hz.</p>
-<h2>Quick start</h2>
-<p>On Linux with Python 3.13, uv and a compatible NVIDIA CUDA 13 GPU, download the checkpoint and run the bundled synthetic smoke test. Install the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a> to use the download command. The Wan2.2 VAE is downloaded separately and has its own terms.</p>
-<p>```bash</p>
-<p>git clone https://github.com/baai-eai/innata-framework-inference.git</p>
-<p>cd innata-framework-inference</p>
-<p>uv sync --no-dev --group cu130</p>
-<p>hf download BAAI/Innata-0-WAM-RoboDojo --local-dir &quot;./checkpoints/Innata-0-WAM-RoboDojo&quot;</p>
-<p>hf download Wan-AI/Wan2.2-TI2V-5B Wan2.2_VAE.pth --local-dir &quot;./checkpoints/wan22&quot;</p>
-<p>CUDA_VISIBLE_DEVICES=0 uv run --no-sync python examples/release-smoke/run.py robodojo \</p>
-<p>--checkpoint &quot;./checkpoints/Innata-0-WAM-RoboDojo&quot; \</p>
-<p>--vae &quot;./checkpoints/wan22/Wan2.2_VAE.pth&quot;</p>
-<p>```</p>
-<p>The script prints the output directory and checks the response format. See the <a href="https://github.com/baai-eai/innata-framework-inference/blob/main/docs/release-smoke.md">smoke test guide</a> for the request format and your own inputs.</p>
-<h2>Evaluation</h2>
-<p>A representative inference request using this release produced native and normalized actions that matched the original implementation elementwise on the same machine. Full closed-loop RoboDojo evaluation of this release path has not been completed. See the evaluation guide for the simulator and evaluation setup.</p>
-<p><a href="https://github.com/baai-eai/innata-framework-inference/blob/main/docs/release-evaluation.md">Evaluation guide</a> · <a href="https://github.com/baai-eai/innata-framework-inference/blob/main/docs/acwm-worldarena.md">WorldArena guide</a></p>
-<h2>Intended use and limitations</h2>
-<p>This research checkpoint supports the input and output contract described above. Results depend on preprocessing, sampling settings, hardware and task distribution. Robot policies are evaluated against their matching simulator and action conventions.</p>
-<h2>License and attribution</h2>
-<p>The Innata-0 checkpoint weights are released under the <a href="https://huggingface.co/BAAI/Innata-0-WAM-RoboDojo/blob/main/LICENSE">Apache License 2.0</a>. The inference code repository has its own licensing and attribution terms. Dataset, evaluator, tokenizer and VAE terms may apply separately.</p>
-<h2>Citation</h2>
-<p>Innata Team, *Innata-0: A Native Embodied World System with Model-Agent Co-Design*, 2026. <a href="https://arxiv.org/abs/2611.30254">arXiv:2611.30254</a>.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>智源研究院 BAAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：Skill-Venus</title>
       <link>https://github.com/inclusionAI/Skill-Venus</link>
       <guid isPermaLink="true">https://github.com/inclusionAI/Skill-Venus</guid>
@@ -1389,45 +1445,6 @@
       <category>国内开源模型</category>
       <category>面壁智能 OpenBMB</category>
       <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[腾讯混元] 开源项目：RiRoPE</title>
-      <link>https://github.com/Tencent-Hunyuan/RiRoPE</link>
-      <guid isPermaLink="true">https://github.com/Tencent-Hunyuan/RiRoPE</guid>
-      <pubDate>Tue, 24 Nov 2026 08:34:09 GMT</pubDate>
-      <description>腾讯混元 新建开源仓库 Tencent-Hunyuan/RiRoPE。RiRoPE: Native Position Reindexing for Sparse Attention &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/abs/2611.37952&quot; &lt;img src=&quot;https://img.shields.io/badge/arXiv-2611.37952-b31b1b?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;arXiv&quot; &lt;/a &lt;a href=&quot;https://github.com/Tencent-Hunyuan/RiRoPE&quot; &lt;img src=&quot;https://img.shields.io/badge/GitHub-Repo-black?style=for-the-badge&amp;logo=github&quot; alt=&quot;GitHub&quot; &lt;/a &lt;/p RiRoPE ReIndexing RoPE co-designs…</description>
-      <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/Tencent-Hunyuan/RiRoPE">Tencent-Hunyuan/RiRoPE</a>。</p>
-<h2>RiRoPE: Native Position Reindexing for Sparse Attention</h2>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/abs/2611.37952&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/arXiv-2611.37952-b31b1b?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;arXiv&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://github.com/Tencent-Hunyuan/RiRoPE&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-Repo-black?style=for-the-badge&amp;logo=github&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p><strong>RiRoPE</strong> (ReIndexing RoPE) co-designs positional encoding with sparse attention by making position reindexing <strong>native</strong> to both training and inference. For each query, selected keys are assigned consecutive positions in their original order, skipping gaps left by unselected tokens. This bounds relative positional distances by the attention budget rather than the full sequence length, improving both in-range long-context performance and out-of-range length extrapolation.</p>
-<p>![Overview of RiRoPE and long-context RULER performance](assets/teaser.png)</p>
-<p>*<strong>(a) Training-time position reindexing.</strong> Selected keys for a query (colored tokens, including the query itself) receive consecutive indices in their original order while skipping unselected tokens. Unlike inference-only context-eviction schemes, RiRoPE trains natively with these query-dependent indices, bounding relative distances to $[0, B-1]$ regardless of sequence length.*</p>
-<p>*<strong>(b) Long-context performance.</strong> Under matched OLMo-3-7B continued pretraining (64K training length), sparse attention with RiRoPE outperforms sparse RoPE+YaRN at 64K (80.24 vs. 74.10 on RULER; 47.37 vs. 42.97 on HELMET) and retains ~90% of its 64K RULER score at 512K (72.17 vs. 15.21) without further training or positional retuning.*</p>
-<p>This repository provides the OLMo-3 training recipes, standalone Hugging Face inference, fused SM90 sparse-attention kernels (<code>focus/</code>), and frozen OLMES evaluation harness (<code>third_party/olmes/</code>) used in the <a href="https://arxiv.org/abs/2611.37952">paper</a>. For module-level design and data flow details, see [docs/architecture.md](docs/architecture.md).</p>
-<h2>TODO</h2>
-<ul>
-<li>[ ] add MLA kernels and corresponding experiments</li>
-<li>[ ] setup small-scale experiments for speedrun or pilot experiments</li>
-<li>[ ] upload checkpoint to HF and link it here</li>
-</ul>
-<h2>Main Results</h2>
-<p>Stage-3 OLMo-3-7B models (64K continued pretraining on 50B tokens), evaluated in-range (4K–64K) and beyond the training length (128K–512K) without further training or positional retuning:</p>
-<p>| Attention | Position | RULER 64K | RULER 128K | RULER 256K | RULER 512K | HELMET 64K | HELMET 128K | HELMET 256K* |</p>
-<p>|---|---|---:|---:|---:|---:|---:|---:|---:|</p>
-<p>| Full Attn. | RoPE + YaRN | 71.95 | 13.06 | 5.58 | 2.81 | 43.32 | 23.45 | 17.30 |</p>
-<p>| Sparse Attn. | RoPE + YaRN | 74.10 | 42.23 | 23.30 | 15.21 | 42.97 | 30.41 | 28.07 |</p>
-<p>| Sparse Attn. | HoPE | 71.37 | 68.04 | 59.78 | 56.93 | 43.88 | 42.38 | 39.50 |</p>
-<p>| Sparse Attn. | NoPE | 78.86 | 75.18 | 72.44 | 70.63 | <strong>49.20</strong> | 46.45 | 45.99 |</p>
-<p>| Sparse Attn. | <strong>RiRoPE</strong> | <strong>80.24</strong> | <strong>77.53</strong> | <strong>75.19</strong> | <strong>72.17</strong> | 47.37 | <strong>46.61</strong> | <strong>51.13</strong> |</p>
-<p>*HELMET 256K uses the five-category long-context extension (recall, ICL, citation, LongQA, summarization).*</p>
-<h2>Setup</h2>
-<p>Training and evaluation share a single [P</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>腾讯混元</category>
-      <category>GitHub</category>
     </item>
   </channel>
 </rss>

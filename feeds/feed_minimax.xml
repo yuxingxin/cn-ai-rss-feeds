@@ -124,21 +124,21 @@
 <p>J C I S P O ( θ ) = E x ,    { y i } i = 1 G ∼ π r o l l [ 1 ∑ i = 1 G ∣ y i ∣ ∑ i = 1 G ∑ t = 1 ∣ y i ∣ sg ⁡  ⁣ [ min ⁡ ( r i , t ( θ ) ,   c ) ] ⋅ A i , t   log ⁡ π θ ( y i , t ∣ x , y i , &lt; t ) ] \begin{aligned} \mathcal{J}_{\mathrm{CISPO}}(\theta) = \mathbb{E}_{x,\;\{y_i\}_{i=1}^{G}\sim\pi_{\mathrm{roll}}}\Bigg[ &amp;\frac{1}{\sum_{i=1}^{G}|y_i|}\sum_{i=1}^{G}\sum_{t=1}^{|y_i|}\operatorname{sg}\!\Big[\min\big(r_{i,t}(\theta),\,c\big)\Big] \cdot A_{i,t}\,\log\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t}) \Bigg] \end{aligned} J CISPO ( θ ) = E x , { y i } i = 1 G ∼ π roll [ ∑ i = 1 G ∣ y i ∣ 1 i = 1 ∑ G t = 1 ∑ ∣ y i ∣ sg [ min ( r i , t ( θ ) , c ) ] ⋅ A i , t lo g π θ ( y i , t ∣ x , y i , &lt; t ) ]</p>
 <p>公式里几个核心项的含义很直观：</p>
 <ul>
-<li>$\{y_i\}_{i=1}^G$ 是行为策略 $\pi_{\mathrm{roll}}$ 对同一 prompt $x$ 采样生成的 $G$ 条轨迹，$A_{i,t}$ 是 advantage。</li>
-<li>$r_{i,t}(\theta)=\pi_\theta(y_{i,t}\mid x,y_{i,</li>
+<li>{ y i } i = 1 G \{y_i\}_{i=1}^G { y i } i = 1 G 是行为策略 π r o l l \pi_{\mathrm{roll}} π roll 对同一 prompt x x x 采样生成的 G G G 条轨迹， A i , t A_{i,t} A i , t 是 advantage。</li>
+<li>r i , t ( θ ) = π θ ( y i , t ∣ x , y i ,</li>
 </ul>
 <p>CISPO 在我们前几代模型上已经做过充分验证，本身是一套成熟稳定的算法，放到 M4 的近 3T 规模和 Semi-Async 训练框架下依然能稳定支撑长程训练。</p>
 <h3>思考长度与交互轮数的联合惩罚</h3>
 <p>为了让模型在部署时能按需调节推理成本与效果的平衡，我们在训练中加入了多档位 Reasoning Effort （包含 low、medium、high、xhigh、max 五档）联合控制。</p>
-<p>最早我们只对整条轨迹的总思考 token 数 $\ell$ 施加随 effort 档位衰减的长度惩罚。</p>
-<p>跑完去翻轨迹时发现，只罚思考长度主要只压短了单轮内的思考，交互轮数 $n$ 基本没有降下来，模型倾向于把每一轮思考早早截断，继续靠多轮 tool call 和反复试错修改来推进任务。</p>
+<p>最早我们只对整条轨迹的总思考 token 数 ℓ \ell ℓ 施加随 effort 档位衰减的长度惩罚。</p>
+<p>跑完去翻轨迹时发现，只罚思考长度主要只压短了单轮内的思考，交互轮数 n n n 基本没有降下来，模型倾向于把每一轮思考早早截断，继续靠多轮 tool call 和反复试错修改来推进任务。</p>
 <p>这样训出来的轨迹被切得很碎，总输出长度其实没省多少，用户的实际体感反而更慢。在真实的 Agent 使用场景里，每多一轮交互都意味着额外的命令执行、环境等待和长上下文处理开销，盲目试错堆叠轮次会直接拉长端到端的 wall-clock 完成时间。相比之下，真正对用户体验友好的交互模式应当是 每轮尽量把问题想充分，后续只做必要的操作与修改 。而且代码与 Agent 方向日常会在 MCode、Codex CLI、OpenCode、mini-SWE-agent 等不同 Agent Harness 上混训和测试，一旦换一套外部 Harness 评测，这种碎片化交互习惯的泛化性也会更差。</p>
-<p>因此我们把思考长度 $\ell$ 和交互轮数 $n$ 放在一起做联合惩罚，并在同一道题、同一 effort 档位构成的子组 $(x, b)$ 内减去组内低分位数 $q_\ell, q_n$ 作为相对 baseline：</p>
+<p>因此我们把思考长度 ℓ \ell ℓ 和交互轮数 n n n 放在一起做联合惩罚，并在同一道题、同一 effort 档位构成的子组 ( x , b ) (x, b) ( x , b ) 内减去组内低分位数 q ℓ , q n q_\ell, q_n q ℓ , q n 作为相对 baseline：</p>
 <p>r e f f = − min ⁡  ⁣ ( C max ⁡ ,    k ( b ) ( [ ℓ − q ℓ ] + L n o r m + γ   [ n − q n ] + N n o r m ) ) r_{\mathrm{eff}} = -\min\!\left(C_{\max},\; k(b)\left(\frac{[\ell - q_\ell]_+}{L_{\mathrm{norm}}} + \gamma\,\frac{[n - q_n]_+}{N_{\mathrm{norm}}}\right)\right) r eff = − min ( C m a x , k ( b ) ( L norm [ ℓ − q ℓ ] + + γ N norm [ n − q n ] + ) )</p>
-<p>这里 $[z]_+ = \max(z, 0)$，$k(b)$ 随请求的 effort 档位升高而衰减，$L_{\mathrm{norm}}$ 和 $N_{\mathrm{norm}}$ 是归一化尺度，$\gamma$ 控制轮数项的相对权重，$C_{\max}$ 是最大扣分上限。式中有两处关键细节：</p>
+<p>这里 [ z ] + = max ⁡ ( z , 0 ) [z]_+ = \max(z, 0) [ z ] + = max ( z , 0 ) ， k ( b ) k(b) k ( b ) 随请求的 effort 档位升高而衰减， L n o r m L_{\mathrm{norm}} L norm 和 N n o r m N_{\mathrm{norm}} N norm 是归一化尺度， γ \gamma γ 控制轮数项的相对权重， C max ⁡ C_{\max} C m a x 是最大扣分上限。式中有两处关键细节：</p>
 <ul>
-<li>减去组内低分位数基线。 主要用于应对 Agent 轨迹普遍较重的长度拖尾，推迟扣分在 $C_{\max}$ 处的饱和，保留长尾区间内不同轨迹之间的扣分区分度。</li>
-<li>限制扣分上限 $C_{\max}$ 。 我们将 $C_{\max}$ 控制在正负样本的原始 reward 间隔以内（比如二值成败 reward 下取 $C_{\max}</li>
+<li>减去组内低分位数基线。 主要用于应对 Agent 轨迹普遍较重的长度拖尾，推迟扣分在 C max ⁡ C_{\max} C m a x 处的饱和，保留长尾区间内不同轨迹之间的扣分区分度。</li>
+<li>限制扣分上限 C max ⁡ C_{\max} C m a x 。 我们将 C max ⁡ C_{\max} C m a x 控制在正负样本的原始 reward 间隔以内（比如二值成败 reward 下取 C max ⁡</li>
 </ul>
 <p>从同一个 checkpoint 分叉对比“只罚思考长度”与“思考长度 + 轮数联合惩罚”可以看到：加上轮数项后训练 reward 继续上升，总交互轮数明显下降，而留下的每一轮平均输出 token 数反而有所增加，说明模型更倾向于在单轮内完成更充分的思考和修改。</p>
 <p>在 DeepSWE v1.1 的 mini-SWE-agent 和 OpenCode 两套 Harness 评测上，五个 effort 档位也都以更短的输出长度拿到了更高的通过率。</p>
@@ -147,13 +147,11 @@
 <h3>OPD 的优化目标与 Sampled-Token 信号</h3>
 <p>进入多专家合入阶段后，先交代一下 OPD 本身在优化什么，以及它为什么能直接复用上面那套 RL 框架。</p>
 <p>传统蒸馏让 student 在 teacher 写好的轨迹上做 SFT，训练时看到的永远是 teacher 的前缀。部署时 student 却要接着自己写出的前缀往下生成，一旦早期偏离，后续就落在训练没覆盖过的上下文上，误差逐步累积（exposure bias）。OPD 改由 student 自己在环境里 rollout，expert 只在 student 实际走到的前缀上打分，训练分布与使用时的分布保持一致。</p>
-<p>在 student 采样访问到的每一个上下文状态 $(x, y_{&lt;t})$ 上，我们的目标是让当前位置的 student 条件分布 $\pi_\theta(\cdot\mid x,y_{&lt;t})$ 逼近该样本对应的冻结 expert 分布 $\pi_E(\cdot\mid x,y_{&lt;t})$ ，标准做法是最小化逐位置的 reverse KL：</p>
+<p>在 student 采样访问到的每一个上下文状态 ( x , y &lt; t ) (x, y_{&lt;t}) ( x , y &lt; t ) 上，我们的目标是让当前位置的 student 条件分布 π θ ( ⋅ ∣ x , y &lt; t ) \pi_\theta(\cdot\mid x,y_{&lt;t}) π θ ( ⋅ ∣ x , y &lt; t ) 逼近该样本对应的冻结 expert 分布 π E ( ⋅ ∣ x , y &lt; t ) \pi_E(\cdot\mid x,y_{&lt;t}) π E ( ⋅ ∣ x , y &lt; t ) ，标准做法是最小化逐位置的 reverse KL：</p>
 <p>D K L  ⁣ ( π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) = ∑ y = 1 V π θ ( y ∣ x , y &lt; t )   log ⁡ π θ ( y ∣ x , y &lt; t ) π E ( y ∣ x , y &lt; t ) \begin{aligned} &amp;D_{\mathrm{KL}}\!\big(\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big) = \sum_{y=1}^{V} \pi_\theta(y\mid x,y_{&lt;t})\,\log\frac{\pi_\theta(y\mid x,y_{&lt;t})}{\pi_E(y\mid x,y_{&lt;t})} \end{aligned} D KL ( π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) = y = 1 ∑ V π θ ( y ∣ x , y &lt; t ) lo g π E ( y ∣ x , y &lt; t ) π θ ( y ∣ x , y &lt; t )</p>
-<p>固定前缀 $(x,y_{&lt;t})$，对当前步的 reverse KL 关于参数 $\theta$ 求负梯度，并利用概率归一化的导数恒等式 $\textstyle\sum_y \nabla_\theta\pi_\theta(y\mid x,y_{&lt;t}) = \nabla_\theta 1 = 0$，可以直接写成在 student 自身分布上的采样期望：</p>
+<p>固定前缀 ( x , y &lt; t ) (x,y_{&lt;t}) ( x , y &lt; t ) ，对当前步的 reverse KL 关于参数 θ \theta θ 求负梯度，并利用概率归一化的导数恒等式 ∑ y ∇ θ π θ ( y ∣ x , y &lt; t ) = ∇ θ 1 = 0 \textstyle\sum_y \nabla_\theta\pi_\theta(y\mid x,y_{&lt;t}) = \nabla_\theta 1 = 0 ∑ y ∇ θ π θ ( y ∣ x , y &lt; t ) = ∇ θ 1 = 0 ，可以直接写成在 student 自身分布上的采样期望：</p>
 <p>− ∇ θ D K L  ⁣ ( π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) = E y t ∼ π θ  ⁣ [ ( log ⁡ π E ( y t ∣ x , y &lt; t ) − log ⁡ π θ ( y t ∣ x , y &lt; t ) ) ⋅ ∇ θ log ⁡ π θ ( y t ∣ x , y &lt; t ) ] \begin{aligned} -\nabla_\theta D_{\mathrm{KL}}\!\big(&amp;\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big) \\ = \mathbb{E}_{y_t\sim\pi_\theta}\!\Big[ &amp;\big(\log\pi_E(y_t\mid x,y_{&lt;t}) - \log\pi_\theta(y_t\mid x,y_{&lt;t})\big) \cdot \nabla_\theta\log\pi_\theta(y_t\mid x,y_{&lt;t}) \Big] \end{aligned} − ∇ θ D KL ( = E y t ∼ π θ [ π θ ( ⋅ ∣ x , y &lt; t ) ∥ π E ( ⋅ ∣ x , y &lt; t ) ) ( lo g π E ( y t ∣ x , y &lt; t ) − lo g π θ ( y t ∣ x , y &lt; t ) ) ⋅ ∇ θ lo g π θ ( y t ∣ x , y &lt; t ) ]</p>
-<p>上式和 policy gradient 在形式上完全一致，这解释了为什么 sampled token 上的 expert-student logprob gap 可以直接充当逐 token 的蒸馏信号。</p>
-<p>落到实际线上训练时，样本和 student logprob 来自带异步滞后的行为策略 $\pi_{\mathrm{roll}}$ 而非当前 $\pi_\theta$。我们在算法与系统实现上 直接沿用了单领域 RL 的 CISPO 更新形式，唯一需要改动的就是 advantage $A_{i,t}$ 的来源 ，即用 rollout 时记录的 logprob 构造 expert-student logprob gap，并对该 gap 与重要性采样比分别做裁剪，以控制异步训练中的极端更新。</p>
-<p>具体流程里，由 student 通过 $\pi_{\mathrm{roll}}$ 在环境里 rollout 生成轨迹，每条样本路由给对应领域的冻结 expert 做一次 batched prefill，在采出的 token 上算出裁剪后的蒸馏 advantage 代入 CISPO…</p>]]></content:encoded>
+<p>上式和 policy…</p>]]></content:encoded>
       <category>MiniMax</category>
       <category>技术博客</category>
     </item>
@@ -177,6 +175,8 @@
 <li>国内企业申请： https://platform.minimax.cn/activity/MIM_Companies_Institutions</li>
 <li>国内个人申请： https://platform.minimax.cn/activity/MIM_Individual</li>
 </ul>
+<p>公告</p>
+<p>感谢您对 MiniMax 内部模型（MIM）的关注与支持！本轮内测申请截止至2026年12月17日已结束，已提交的申请将通过邮件分批反馈审核结果。后续开放计划请关注 MiniMax 官方动态。如有进一步的业务合作需求，也欢迎与 MiniMax 销售团队沟通交流。联系邮箱 api@minimax.io</p>
 <p>Intelligence with Everyone.</p>]]></content:encoded>
       <category>MiniMax</category>
       <category>官方新闻</category>
