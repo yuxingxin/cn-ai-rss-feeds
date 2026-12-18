@@ -5,8 +5,23 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 11:44:28 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:33:38 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[智源研究院 BAAI] 开源模型发布：Innata-0-Hand</title>
+      <link>https://huggingface.co/BAAI/Innata-0-Hand</link>
+      <guid isPermaLink="true">https://huggingface.co/BAAI/Innata-0-Hand</guid>
+      <pubDate>Fri, 18 Dec 2026 10:33:38 GMT</pubDate>
+      <description>智源研究院 BAAI 在 Hugging Face 开源发布 Innata-0-Hand。Innata-0-Hand Innata-0-Hand estimates camera-space joints, articulation, hand shape, placement and camera intrinsics from video. The Innata team trained the reconstruction weights. The design follows the clean-latent encoding and bidirectional spatiotemporal decoder of ACE-Ego-Hand, using Wan2.2-Fun-5B-Control as the visual initialization described in the paper. This repository contains the merged model, video encoder and fixed…</description>
+      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/Innata-0-Hand</code>。</p>
+<h2>Innata-0-Hand</h2>
+<p>Innata-0-Hand estimates camera-space joints, articulation, hand shape, placement and camera intrinsics from video.</p>
+<p>The Innata team trained the reconstruction weights. The design follows the clean-latent encoding and bidirectional spatiotemporal decoder of ACE-Ego-Hand, using Wan2.2-Fun-5B-Control as the visual initialization described in the paper. This repository contains the merged model, video encoder and fixed conditioning tensor. <a href="https://arxiv.org/html/2611.30254v1#S10.SS1">Innata-0 §10.1</a> · <a href="https://arxiv.org/abs/2608.20308">ACE-Ego-Hand</a> · <a href="https://huggingface.co/alibaba-pai/Wan2.2-Fun-5B-Control">Wan2.2-Fun-5B-Control</a></p>
+<p>Pass this directory to <code>--weights-dir</code>. Download the two MANO models separately under their license. <a href="https://mano.is.tue.mpg.de/license.html">MANO license</a></p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>智源研究院 BAAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[腾讯混元] 开源模型发布：Qwen4-35B-A3B-DSpine2-b8</title>
       <link>https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</link>
@@ -26,53 +41,22 @@
 <li><strong>Causal Tail Corrector</strong> rescores candidates generated in parallel, one position at a time, using the anchor and earlier proposals.</li>
 </ul>
 <h2>Results</h2>
-<p>DSpine2 averaged <strong>4.02 tokens per verification step</strong> overall and <strong>5.12</strong> for 64K–128K contexts (<code>temperature=0.6</code>, <code>top_p=0.95</code>, <code>top_k=20</code>).</p>
+<p>We evaluated all six methods on <strong>3,000 prompts</strong> across <strong>eight task categories</strong>, with context lengths spanning <strong>0–128K tokens</strong>.</p>
+<ul>
+<li><strong>Benchmark suite</strong> — We drew prompts from public test and validation splits of HumanEval, MBPP, LiveCodeBench, LongSWE-Bench, CodeSpan, LongSpec, BFCL-v3, GSM8K, MATH-500, AIME 2024, MMLU-Pro, IFEval, Spider, MT-Bench, and WildBench-v2. We will release the complete evaluation suite and reproduction scripts shortly.</li>
+<li><strong>Evaluation protocol and baselines</strong> — All methods used <code>Qwen/Qwen4-35B-A3B</code> as the target model with identical sampling parameters (<code>temperature=0.6</code>, <code>top_p=0.95</code>, <code>top_k=20</code>) and a maximum context length of <code>128K</code>. For each baseline draft model, we used its official public Hugging Face checkpoint, recommended SGLang configuration, and default speculative block size (<code>Block</code>).</li>
+<li><strong>Metric</strong> — <strong>Mean Accepted Length</strong> measures the average number of tokens accepted per speculative verification step, including the target model’s bonus token.</li>
+</ul>
+<p>DSpine2 averaged <strong>4.02 tokens per verification step</strong> overall and <strong>5.12</strong> for 64K–128K contexts.</p>
 <h3>By task</h3>
 <p>| Method | Block | Code Gen | Code Editing | Tool Calling | Math | Knowledge QA | Long-Doc QA | JSON &amp; SQL | Chat &amp; Writing | Overall |</p>
 <p>| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |</p>
-<p>| <strong>DSpine2</strong> | 8 | <strong>4.11</strong> | <strong>4.82</strong> | <strong>4.73</strong> | <strong>4.19</strong> | <strong>3.56</strong> | <strong>3.96</strong> | <strong>4.02</strong> | <strong>3.37</strong> | <strong>4.02</strong> |</p>
-<h3>By context length</h3>
-<p>| Method | Block | 0–4K | 4K–16K | 16K–32K | 32K–64K | 64K–128K | Overall |</p>
-<p>| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |</p>
-<p>| <strong>DSpine2</strong> | 8 | <strong>3.76</strong> | <strong>3.88</strong> | <strong>4.15</strong> | <strong>4.47</strong> | <strong>5.12</strong> | <strong>4.02</strong> |</p>
-<h2>Quick start</h2>
-<p>Use Python 3.11+ and a CUDA GPU that supports FP8. The <a href="https://github.com/Tencent/DSpine/pull/28">DSpine plugin</a> installs SGLang 1.0.0.</p>
-<p>```bash</p>
-<p>python -m pip install &quot;sglang-dspine @ git+https://github.com/Tencent/DSpine.git@eeca6fc78f8fa7ef184bda90a2d478ed6db0733c&quot;</p>
-<p>```</p>
-<p>```bash</p>
-<p>sglang serve \</p>
-<p>--model-path Qwen/Qwen4-35B-A3B-FP8 \</p>
-<p>--speculative-algorithm DSPINE2 \</p>
-<p>--speculative-draft-model-path tencent/Qwen4-35B-A3B-DSpine2-b8 \</p>
-<p>--speculative-num-draft-tokens 8 \</p>
-<p>--tp-size 1 \</p>
-<p>--mamba-radix-cache-strategy extra_buffer \</p>
-<p>--mem-fraction-static 0.85 \</p>
-<p>--context-length 131072 \</p>
-<p>--max-running-requests 32 \</p>
-<p>--cuda-graph-max-bs-decode 32 \</p>
-<p>--port 30000 \</p>
-<p>--trust-remote-code</p>
-<p>```</p>
-<p>For multi-GPU inference, set <code>--tp-size</code> to <code>2</code>, <code>4</code>, <code>8</code>, or <code>16</code>.</p>
-<p>&lt;details&gt;</p>
-<p>&lt;summary&gt;Test request&lt;/summary&gt;</p>
-<p>```bash</p>
-<p>curl -sS http://127.0.0.1:30000/generate \</p>
-<p>-H &#39;Content-Type: application/json&#39; \</p>
-<p>-d &#39;{</p>
-<p>&quot;text&quot;: &quot;Write a Python function that merges two sorted lists.&quot;,</p>
-<p>&quot;sampling_params&quot;: {</p>
-<p>&quot;temperature&quot;: 0.6,</p>
-<p>&quot;top_p&quot;: 0.95,</p>
-<p>&quot;top_k&quot;: 20,</p>
-<p>&quot;max_new_tokens&quot;: 128</p>
-<p>}</p>
-<p>}&#39;</p>
-<p>```</p>
-<p><a href="https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/speculative/spec_decoding_metrics.py#L36-L54">SGLang’s `meta_info.spec_accept_length`</a> includes the target’s bonus token.</p>
-<p>&lt;/</p>]]></content:encoded>
+<p>| Native MTP | 4 | 2.53 | 2.66 | 2.69 | 2.51 | 2.37 | 2.52 | 2.52 | 2.33 | 2.50 |</p>
+<p>| <a href="https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2">DFlash2 (RadixArk)</a> | 8 | 3.49 | 3.41 | 3.18 | 3.32 | 2.86 | 2.81 | 3.10 | 2.63 | 3.07 |</p>
+<p>| <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 (incoai)</a> | 8 | 3.58 | 3.53 | 3.26 | 3.34 | 2.87 | 2.89 | 3.21 | 2.67 | 3.14 |</p>
+<p>| <a href="https://huggingface.co/dymoo/Qwen4-35B-A3B-DFlash2">DFlash2 (dymoo)</a> | 16 | 3.70 | 3.67 | 3.46 | 3.46 | 2.93 | 2.93 | 3.31 | 2.67 | 3.22 |</p>
+<p>| <a href="https://huggingface.co/Piggy12/Qwen4-35B-A3B-dmtp">DMTP (Piggy12)</a> | 8 | 3.61 | 4.30 | 4.31 | 3.58 | 3.14 | 3.55 | 3.62 | 2.99 | 3.55 |</p>
+<p>| <strong>DSpine2</strong> | 8 | <strong>4.11</strong> | <strong>4.82</strong> | <strong>4.73</strong> | <strong>4.19</strong> | <strong>3.56</strong> | <strong>3.96</strong> | <strong>4.02</strong> |</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
@@ -114,6 +98,45 @@
       <category>国内开源模型</category>
       <category>智源研究院 BAAI</category>
       <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[美团 LongCat] 开源项目：EmbodiGrade</title>
+      <link>https://github.com/meituan-longcat/EmbodiGrade</link>
+      <guid isPermaLink="true">https://github.com/meituan-longcat/EmbodiGrade</guid>
+      <pubDate>Thu, 17 Dec 2026 06:57:04 GMT</pubDate>
+      <description>美团 LongCat 新建开源仓库 meituan-longcat/EmbodiGrade。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/images/embodigrade.png&quot; width=&quot;100%&quot; alt=&quot;EmbodiGrade. Before embodied AI gets to work, give it a GRADE! Benchmarking Embodied Generalization from Lab Skills to Real-World Works. GRADE stands for Generalization Readiness Assessment for Deployable Embodied Intelligence.&quot; &lt;/p &lt;p align=&quot;center&quot; &lt;a href=&quot;https://meituan-longcat.github.io/EmbodiGrade&quot; &lt;img src=&quot;assets/images/embodigrade-mark.svg&quot;…</description>
+      <content:encoded><![CDATA[<p><strong>美团 LongCat</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/meituan-longcat/EmbodiGrade">meituan-longcat/EmbodiGrade</a>。</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/images/embodigrade.png&quot; width=&quot;100%&quot; alt=&quot;EmbodiGrade. Before embodied AI gets to work, give it a GRADE! Benchmarking Embodied Generalization from Lab Skills to Real-World Works. GRADE stands for Generalization Readiness Assessment for Deployable Embodied Intelligence.&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://meituan-longcat.github.io/EmbodiGrade&quot;&gt;&lt;img src=&quot;assets/images/embodigrade-mark.svg&quot; width=&quot;18&quot; height=&quot;18&quot; alt=&quot;&quot;&gt;&amp;nbsp;&lt;strong&gt;Website&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://raw.githubusercontent.com/meituan-longcat/EmbodiGrade/master/assets/EmbodiGrade.pdf&quot;&gt;&lt;strong&gt;📄&amp;nbsp;Paper&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://github.com/meituan-longcat/EmbodiGrade/tree/master&quot;&gt;&lt;strong&gt;🧠&amp;nbsp;Zero-Shot&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://github.com/meituan-longcat/EmbodiGrade/tree/few-shot&quot;&gt;&lt;strong&gt;🎯&amp;nbsp;Few-Shot&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://huggingface.co/datasets/meituan-longcat/EmbodiGrade&quot;&gt;&lt;strong&gt;🤗&amp;nbsp;Hugging&amp;nbsp;Face&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#benchmark-results&quot;&gt;&lt;strong&gt;🏆&amp;nbsp;Results&lt;/strong&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;&lt;a href=&quot;#quick-start&quot;&gt;🚀&amp;nbsp;Quick&amp;nbsp;Start&lt;/a&gt; · &lt;a href=&quot;#download&quot;&gt;📦&amp;nbsp;Download&lt;/a&gt; · &lt;a href=&quot;#evaluation&quot;&gt;📊&amp;nbsp;Evaluation&lt;/a&gt; · &lt;a href=&quot;#roadmap&quot;&gt;🗺️&amp;nbsp;Roadmap&lt;/a&gt; · &lt;a href=&quot;#citation&quot;&gt;📝&amp;nbsp;Citation&lt;/a&gt;&lt;/p&gt;</p>
+<p><strong>If a robot can pick up a cup, can it serve tea and cake for two?</strong> EmbodiGrade tests whether robots can graduate from lab skills to real work. Here, that means pouring the tea, setting out the cake and serving both guests without spilling.</p>
+<p>[![EmbodiGrade tasks, generalization dimensions and results for both evaluation tracks](assets/images/teaser.png)](assets/images/teaser.png)</p>
+<h2>Benchmark</h2>
+<p>| Track | What the Model Gets | Task Coverage |</p>
+<p>| --- | --- | --- |</p>
+<p>| <a href="https://github.com/meituan-longcat/EmbodiGrade/tree/master">Zero-Shot</a> | An instruction, sometimes with a reference image. No demonstrations or fine-tuning. | <strong>110 of 160 tasks</strong> are available (60 lab skills and 50 tabletop tasks). The remaining 50 [mobile manipulation tasks](#roadmap) are in progress. |</p>
+<p>| <a href="https://github.com/meituan-longcat/EmbodiGrade/tree/few-shot">Few-Shot</a> | Ten demonstrations per training task in simulation. | <strong>578 tasks</strong> in simulation (95 with demonstrations, 408 with new objects and 75 with new actions). |</p>
+<p>| In-Context Learning | A human or robot demonstration at test time, with weights fixed. | Coming Soon |</p>
+<h3>Zero-Shot</h3>
+<p>Each task includes an instruction, a self-contained USDZ scene, a scoring rubric and any reference images. The agent can inspect camera views, query kinematics and plan while simulation is paused. Each accepted <code>move</code> advances the simulation and uses one move from the budget.</p>
+<p>| Task Group | Tasks | Move Budget | Suite |</p>
+<p>| --- | ---: | ---: | --- |</p>
+<p>| Basic Skills | 60 | 100 | <a href="https://huggingface.co/datasets/meituan-longcat/EmbodiGrade/tree/main/bench/suites/basic_skills_60">Basic skills 60</a> |</p>
+<p>| Real TableTop Manipulation | 50 | 300 | <a href="https://huggingface.co/datasets/meituan-longcat/EmbodiGrade/tree/main/bench/suites/real_tabletop_manipulation_50">Real tabletop manipulation 50</a> |</p>
+<p>| Mobile Manipulation | 50 | — | Coming soon |</p>
+<p>The lab tasks t</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>美团 LongCat</category>
+      <category>GitHub</category>
     </item>
     <item>
       <title>[书生 InternLM] 开源模型发布：Sage-Decision-1.5-9B</title>
@@ -1234,45 +1257,6 @@
       <category>GitHub</category>
     </item>
     <item>
-      <title>[智源研究院 BAAI] 开源模型发布：Innata-0-WAM-RoboCasa365-OriginalCmd</title>
-      <link>https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd</link>
-      <guid isPermaLink="true">https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd</guid>
-      <pubDate>Mon, 30 Nov 2026 04:06:27 GMT</pubDate>
-      <description>智源研究院 BAAI 在 Hugging Face 开源发布 Innata-0-WAM-RoboCasa365-OriginalCmd。Innata-0-WAM-RoboCasa365-OriginalCmd 63.04% overall success on RoboCasa365 v1.0.1 1,576 of 2,500 episodes . This is BAAI&apos;s standalone Innata-0 world action model evaluated with each episode&apos;s original task instruction. The policy acts directly from the instruction and observations; it does not use a planner or recovery agent. Inference code: baai-eai/innata-framework-inference https://github.…</description>
-      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd</code>。</p>
-<h2>Innata-0-WAM-RoboCasa365-OriginalCmd</h2>
-<p><strong>63.04% overall success on RoboCasa365 v1.0.1 (1,576 of 2,500 episodes).</strong> This is BAAI&#39;s standalone Innata-0 world action model evaluated with each episode&#39;s original task instruction. The policy acts directly from the instruction and observations; it does not use a planner or recovery agent.</p>
-<p><a href="https://github.com/baai-eai/innata-framework-inference">Inference code: baai-eai/innata-framework-inference</a> · <a href="https://baai-eai.github.io/innata-0/">Project</a> · <a href="https://arxiv.org/abs/2611.30254">Paper</a> · <a href="https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365">Related RoboCasa365 checkpoint</a></p>
-<h2>Training configuration</h2>
-<p>| Setting | Value |</p>
-<p>|---|---|</p>
-<p>| RoboCasa fine-tuning data | Human300 demonstrations only, with task-weighted sampling |</p>
-<p>| Language conditioning | Original task command only; no rewritten commands, task plans or subtask annotations |</p>
-<p>| Checkpoint iteration | 33,000 (<code>iter_000033000</code>) |</p>
-<p>| Weight averaging | Exponential moving average (EMA) enabled, with fixed decay β = 0.995 |</p>
-<p>| Weights evaluated and released | EMA weights at iteration 33,000, not the online weights |</p>
-<p>The data and instruction settings above apply to RoboCasa fine-tuning, not to foundation-model pretraining.</p>
-<h2>Evaluation protocol</h2>
-<p>During evaluation, the instruction stays the same throughout the episode. At each decision the policy receives the latest three camera views (left external, wrist and right external; JPEG quality 95) and the current 16-dimensional robot state. The request omits the <code>task_plan</code>, <code>current_task</code> and <code>history_task</code> keys. The policy predicts and executes 16 native 12-dimensional control actions at 20 Hz before observing again.</p>
-<h2>Results</h2>
-<p>We evaluated the step-33,000 exponential moving average (EMA) weights on 50 tasks with 50 episodes per task. All three splits used CFG 2, shift 5 and 30 denoising steps. The results below are from our own closed-loop simulation evaluation.</p>
-<p>| Split | Successes | Episodes | Success rate |</p>
-<p>|---|---:|---:|---:|</p>
-<p>| Atomic-Seen | 810 | 900 | 90.000% |</p>
-<p>| Composite-Seen | 513 | 800 | 64.125% |</p>
-<p>| Composite-Unseen | 253 | 800 | 31.625% |</p>
-<p>| Overall | 1,576 | 2,500 | 63.040% |</p>
-<h2>Using the weights</h2>
-<p>```bash</p>
-<p>hf download BAAI/Innata-0-WAM-RoboCasa365-OriginalCmd --local-dir ./innata-robocasa-originalcmd</p>
-<p>```</p>
-<p>Point the <a href="https://github.com/baai-eai/innata-framework-inference/blob/d49cc178d4b2067aed3a954d646c89601f10c998/cosmos_framework/scripts/serve_release_wam.py">Innata RoboCasa release server</a> at the downloaded directory using <code>--checkpoint-path</code>. The seven safetensors shards contain only the EMA network, stored under the loader&#39;s <code>model.net</code> namespace. There is no online-weight variant to select. The tokenizer and configuration are included; the compatible Wan VAE, RoboCasa simulator and scene assets are separate dependencies.</p>
-<p>When using the framework&#39;s evaluation client, supply the <strong>original</strong> instructions and select <code>--protocol uniform-shift5</code>. The mixed-shift example in the framework documentation is a different protocol. These scores measure simulated task completion, not real-robot performance.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>智源研究院 BAAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
       <title>[美团 LongCat] 开源模型发布：VGR-Searcher-9B</title>
       <link>https://huggingface.co/meituan-longcat/VGR-Searcher-9B</link>
       <guid isPermaLink="true">https://huggingface.co/meituan-longcat/VGR-Searcher-9B</guid>
@@ -1415,62 +1399,6 @@
 <p>The code is licensed under [Apache-2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and terms applicable to reused components.</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源项目：Skill-Venus</title>
-      <link>https://github.com/inclusionAI/Skill-Venus</link>
-      <guid isPermaLink="true">https://github.com/inclusionAI/Skill-Venus</guid>
-      <pubDate>Wed, 25 Nov 2026 13:29:21 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/Skill-Venus。&lt;div align=&quot;center&quot; &lt;h1 Skill-Venus: Towards Agent-Oriented Skill Search&lt;/h1 &lt;p &lt;a href=&quot;https://github.com/inclusionAI/Skill-Venus&quot; &lt;img src=&quot;https://img.shields.io/badge/GitHub-Code-181717?logo=github&amp;logoColor=white&quot; alt=&quot;GitHub code&quot; &lt;/a &lt;a href=&quot;https://huggingface.co/papers/2611.38132&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20HF-Paper-FFD21E&quot; alt=&quot;Skill-Venus paper on Hugging Face&quot; &lt;/a &lt;a…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Skill-Venus">inclusionAI/Skill-Venus</a>。</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;h1&gt;Skill-Venus: Towards Agent-Oriented Skill Search&lt;/h1&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;a href=&quot;https://github.com/inclusionAI/Skill-Venus&quot;&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/GitHub-Code-181717?logo=github&amp;logoColor=white&quot; alt=&quot;GitHub code&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/papers/2611.38132&quot;&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20HF-Paper-FFD21E&quot; alt=&quot;Skill-Venus paper on Hugging Face&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b&quot;&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E&quot; alt=&quot;Skill-Venus-Embedding-0.6B on Hugging Face&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/skill-venus-data&quot;&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20HF-Data-FFD21E&quot; alt=&quot;Skill-Venus Data on Hugging Face&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/skill-venus&quot;&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20HF-Collection-FFD21E&quot; alt=&quot;Hugging Face Collection&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://modelscope.cn/collections/inclusionAI/Skill-Venus&quot;&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/ModelScope-Collection-624AFF&quot; alt=&quot;ModelScope Collection&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/pdf/2611.38132&quot;&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/arXiv-2611.38132-b31b1b?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;arXiv: 2611.38132&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;a href=&quot;README-zh.md&quot;&gt;简体中文&lt;/a&gt; &amp;nbsp;|&amp;nbsp;</p>
-<p>&lt;a href=&quot;#overview&quot;&gt;Overview&lt;/a&gt; &amp;nbsp;|&amp;nbsp;</p>
-<p>&lt;a href=&quot;#meta-skill&quot;&gt;Meta Skill&lt;/a&gt; &amp;nbsp;|&amp;nbsp;</p>
-<p>&lt;a href=&quot;#main-results&quot;&gt;Main Results&lt;/a&gt; &amp;nbsp;|&amp;nbsp;</p>
-<p>&lt;a href=&quot;#data-pipeline&quot;&gt;Data Pipeline&lt;/a&gt; &amp;nbsp;|&amp;nbsp;</p>
-<p>&lt;a href=&quot;#quick-start&quot;&gt;Quick Start&lt;/a&gt; &amp;nbsp;|&amp;nbsp;</p>
-<p>&lt;a href=&quot;#citation&quot;&gt;Citation&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>---</p>
-<p>Skills give agents reusable instructions, scripts, and examples. Skill search should meet the agent&#39;s needs as the task unfolds. The initial request rarely spells out every capability an agent will need. A tool response, an unexpected file format, or a failed step can reveal what the agent needs to learn next.</p>
-<p>Some skill retrieval work trains and evaluates models on complete user requests. <strong>Skill-Venus brings skill search into task execution</strong>, focusing on the queries agents issue as they work and whether the skills they find help them make progress. The <strong>Meta Skill</strong> helps agents describe their current need, inspect search results, and fetch skills. To train an <strong>agent-oriented skill retriever</strong> for these queries, we extract actual searches from agent traces and label skills by their relevance, whether agents used them, and whether that use helped advance the task.</p>
-<p>Compared with Qwen3-Embedding-0.6B, Skill-Venus improves Recall@5 on SkillBench-Venus-S by <strong>9.94 percentage points</strong>. Across three agents, it raises end-to-end task scores by <strong>6.3%</strong> and reduces skill search calls by <strong>26.4%</strong> on average.</p>
-<p>![Skill-Venus motivation and results on SkillBench-Venus-S and SkillBench-Venus-E](assets/skill-venus-overview.png)</p>
-<h2>Overview</h2>
-<p>| Release | Contents |</p>
-<p>| --- | --- |</p>
-<p>| <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">Skill-Venus-Embedding-0.6B</a> | Model weights and evaluation results |</p>
-<p>| [S</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
     </item>
   </channel>
