@@ -5,8 +5,78 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 07:46:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:44:28 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[腾讯混元] 开源模型发布：Qwen4-35B-A3B-DSpine2-b8</title>
+      <link>https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</link>
+      <guid isPermaLink="true">https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</guid>
+      <pubDate>Thu, 17 Dec 2026 11:44:28 GMT</pubDate>
+      <description>腾讯混元 在 Hugging Face 开源发布 Qwen4-35B-A3B-DSpine2-b8。&lt;h1 align=&quot;center&quot; DSpine2&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://github.com/Tencent/DSpine&quot; &lt;img src=&quot;https://img.shields.io/badge/Code-Tencent%2FDSpine-181717?logo=github&quot; alt=&quot;GitHub&quot; &lt;/a &lt;a href=&quot;https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt&quot; &lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot; &lt;/a &lt;/p DSpine2 is a 0.6B draft model trained on…</description>
+      <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/Qwen4-35B-A3B-DSpine2-b8</code>。</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;DSpine2&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://github.com/Tencent/DSpine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Code-Tencent%2FDSpine-181717?logo=github&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p><strong>DSpine2</strong> is a <strong>0.6B</strong> draft model trained on <strong>128K-token sequences</strong> for speculative decoding with <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>. Each <strong>8-token block</strong> pairs one anchor token with seven draft proposals.</p>
+<ul>
+<li><strong>Complementary Linear-Sparse Memory (CLSM)</strong> shares the target’s sparse attention (QSA) KV cache and uses a learned gate to add information from its Gated DeltaNet states.</li>
+<li><strong>Spherical Dynamic Codebook Bridge (SDCB)</strong> passes expected token embeddings between layers using a fixed shortlist and dynamically selected vocabulary clusters.</li>
+<li><strong>Causal Tail Corrector</strong> rescores candidates generated in parallel, one position at a time, using the anchor and earlier proposals.</li>
+</ul>
+<h2>Results</h2>
+<p>DSpine2 averaged <strong>4.02 tokens per verification step</strong> overall and <strong>5.12</strong> for 64K–128K contexts (<code>temperature=0.6</code>, <code>top_p=0.95</code>, <code>top_k=20</code>).</p>
+<h3>By task</h3>
+<p>| Method | Block | Code Gen | Code Editing | Tool Calling | Math | Knowledge QA | Long-Doc QA | JSON &amp; SQL | Chat &amp; Writing | Overall |</p>
+<p>| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |</p>
+<p>| <strong>DSpine2</strong> | 8 | <strong>4.11</strong> | <strong>4.82</strong> | <strong>4.73</strong> | <strong>4.19</strong> | <strong>3.56</strong> | <strong>3.96</strong> | <strong>4.02</strong> | <strong>3.37</strong> | <strong>4.02</strong> |</p>
+<h3>By context length</h3>
+<p>| Method | Block | 0–4K | 4K–16K | 16K–32K | 32K–64K | 64K–128K | Overall |</p>
+<p>| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |</p>
+<p>| <strong>DSpine2</strong> | 8 | <strong>3.76</strong> | <strong>3.88</strong> | <strong>4.15</strong> | <strong>4.47</strong> | <strong>5.12</strong> | <strong>4.02</strong> |</p>
+<h2>Quick start</h2>
+<p>Use Python 3.11+ and a CUDA GPU that supports FP8. The <a href="https://github.com/Tencent/DSpine/pull/28">DSpine plugin</a> installs SGLang 1.0.0.</p>
+<p>```bash</p>
+<p>python -m pip install &quot;sglang-dspine @ git+https://github.com/Tencent/DSpine.git@eeca6fc78f8fa7ef184bda90a2d478ed6db0733c&quot;</p>
+<p>```</p>
+<p>```bash</p>
+<p>sglang serve \</p>
+<p>--model-path Qwen/Qwen4-35B-A3B-FP8 \</p>
+<p>--speculative-algorithm DSPINE2 \</p>
+<p>--speculative-draft-model-path tencent/Qwen4-35B-A3B-DSpine2-b8 \</p>
+<p>--speculative-num-draft-tokens 8 \</p>
+<p>--tp-size 1 \</p>
+<p>--mamba-radix-cache-strategy extra_buffer \</p>
+<p>--mem-fraction-static 0.85 \</p>
+<p>--context-length 131072 \</p>
+<p>--max-running-requests 32 \</p>
+<p>--cuda-graph-max-bs-decode 32 \</p>
+<p>--port 30000 \</p>
+<p>--trust-remote-code</p>
+<p>```</p>
+<p>For multi-GPU inference, set <code>--tp-size</code> to <code>2</code>, <code>4</code>, <code>8</code>, or <code>16</code>.</p>
+<p>&lt;details&gt;</p>
+<p>&lt;summary&gt;Test request&lt;/summary&gt;</p>
+<p>```bash</p>
+<p>curl -sS http://127.0.0.1:30000/generate \</p>
+<p>-H &#39;Content-Type: application/json&#39; \</p>
+<p>-d &#39;{</p>
+<p>&quot;text&quot;: &quot;Write a Python function that merges two sorted lists.&quot;,</p>
+<p>&quot;sampling_params&quot;: {</p>
+<p>&quot;temperature&quot;: 0.6,</p>
+<p>&quot;top_p&quot;: 0.95,</p>
+<p>&quot;top_k&quot;: 20,</p>
+<p>&quot;max_new_tokens&quot;: 128</p>
+<p>}</p>
+<p>}&#39;</p>
+<p>```</p>
+<p><a href="https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/speculative/spec_decoding_metrics.py#L36-L54">SGLang’s `meta_info.spec_accept_length`</a> includes the target’s bonus token.</p>
+<p>&lt;/</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>腾讯混元</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[智源研究院 BAAI] 开源模型发布：Tac-vla</title>
       <link>https://huggingface.co/BAAI/Tac-vla</link>
@@ -1402,49 +1472,6 @@
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[面壁智能 OpenBMB] 开源模型发布：MiniCPM5-15B-A2.5B-LiteRT</title>
-      <link>https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT</link>
-      <guid isPermaLink="true">https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT</guid>
-      <pubDate>Wed, 25 Nov 2026 13:02:55 GMT</pubDate>
-      <description>面壁智能 OpenBMB 在 Hugging Face 开源发布 MiniCPM5-15B-A2.5B-LiteRT。&lt;div align=&quot;center&quot; &lt;img src=&quot;https://raw.githubusercontent.com/OpenBMB/MiniCPM/main/assets/minicpm_logo.png&quot; width=&quot;500em&quot; / &lt;/div &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/pdf/2506.07900&quot; target=&quot;_blank&quot; MiniCPM Tech Report&lt;/a | &lt;a href=&quot;https://modelbest.feishu.cn/wiki/UtWxwcERfiRIpIkBOjuc3h9tn1D&quot; target=&quot;_blank&quot; MiniCPM Wiki Chinese &lt;/a | &lt;a href=&quot;https://github.com/OpenBMB/MiniCPM&quot; target=&quot;_blank&quot; GitHub…</description>
-      <content:encoded><![CDATA[<p><strong>面壁智能 OpenBMB</strong> 在 Hugging Face 发布了开源模型 <code>openbmb/MiniCPM5-15B-A2.5B-LiteRT</code>。</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;https://raw.githubusercontent.com/OpenBMB/MiniCPM/main/assets/minicpm_logo.png&quot; width=&quot;500em&quot; /&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/pdf/2506.07900&quot; target=&quot;_blank&quot;&gt;MiniCPM Tech Report&lt;/a&gt; |</p>
-<p>&lt;a href=&quot;https://modelbest.feishu.cn/wiki/UtWxwcERfiRIpIkBOjuc3h9tn1D&quot; target=&quot;_blank&quot;&gt;MiniCPM Wiki(Chinese)&lt;/a&gt; |</p>
-<p>&lt;a href=&quot;https://github.com/OpenBMB/MiniCPM&quot; target=&quot;_blank&quot;&gt;GitHub Repo&lt;/a&gt; |</p>
-<p>&lt;a href=&quot;https://openbmb.cn/ultradata/&quot; target=&quot;_blank&quot;&gt;UltraData&lt;/a&gt; |</p>
-<p>&lt;a href=&quot;https://huggingface.co/spaces/openbmb/MiniCPM5-15B-A2.5B-Demo&quot; target=&quot;_blank&quot;&gt;Online Demo&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>English |</p>
-<p>&lt;a href=&quot;https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT/blob/main/README-cn.md&quot; target=&quot;_blank&quot;&gt;中文&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<h2>✨ Highlights</h2>
-<p>MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model in the MiniCPM5 series, designed for on-device agents.</p>
-<ul>
-<li>📱 <strong>An efficient foundation model for on-device agents</strong>: Built for on-device agents, MiniCPM5-15B-A2.5B delivers efficient inference locally on phones and PCs. It is compatible with agent harnesses such as Codex, Claude Code, DeepSeek Harness, and WorkBuddy, and offers general-purpose work-agent and coding-agent capabilities. It provides reliable agent services while keeping users&#39; private data entirely on-device.</li>
-<li>⚡ <strong>On-device inference speed</strong>: On an iPhone 18 Pro Max with no memory constraints, MiniCPM5-15B-A2.5B reaches a decoding speed of 52 tokens/s. Building on LES 1.0, MiniCPM5-15B-A2.5B further introduces native prefetch-routing training, improving expert-prefetch prediction accuracy by an average of about 11%. With about 3 GB of memory usage, it reaches 30 tokens/s on an iPhone 18 Pro Max.</li>
-<li>🏆 <strong>The top-performing LLM under 20B</strong>: MiniCPM5-15B-A2.5B demonstrates exceptional capability density, outperforming Qwen3.6-35B-A3B in overall capability with less than half the total parameter count of Qwen3.6-35B-A3B. On the AA-Index benchmark, it scores 11 and ranks first among models under 20B.</li>
-<li>🧠 <strong>IMO/CMO gold-medal-level reasoning</strong>: MiniCPM5-15B-A2.5B officially participated in the 2026 Chinese Mathematical Olympiad (CMO 2026) finals, earning an official gold-medal certification with a score of 123 out of 126. This model also achieved a score of 32 in a self-evaluation on the 2026 International Mathematical Olympiad (IMO 2026), surpassing the gold-medal cutoff of 29. MiniCPM5-15B-A2.5B is the first on-device model to reach IMO gold-medal level.</li>
-</ul>
-<p>&lt;div style=&quot;margin-top:18px&quot;&gt;&lt;svg viewBox=&quot;0 0 950 570&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;</p>
-<p>&lt;text x=&quot;16&quot; y=&quot;28&quot; font-size=&quot;16&quot; font-weight=&quot;600&quot; fill=&quot;currentColor&quot;&gt;Capability Radar by Dimension&lt;/text&gt;</p>
-<p>&lt;g class=&quot;radar-legend&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot; stroke-width=&quot;1.7&quot;&gt;</p>
-<p>&lt;line x1=&quot;154&quot; x2=&quot;182&quot; y1=&quot;62&quot; y2=&quot;62&quot; stroke=&quot;#1D6FD0&quot; stroke-width=&quot;2.4&quot;/&gt;</p>
-<p>&lt;text x=&quot;190&quot; y=&quot;67&quot; font-weight=&quot;700&quot;&gt;MiniCPM5-15B-A2.5B&lt;/text&gt;</p>
-<p>&lt;line x1=&quot;365&quot; x2=&quot;393&quot; y1=&quot;62&quot; y2=&quot;62&quot; stroke=&quot;#d35727&quot; stroke-dasharray=&quot;8 4&quot;/&gt;</p>
-<p>&lt;text x=&quot;401&quot; y=&quot;67&quot;&gt;Qwen3.6-35B-A3B&lt;/text&gt;</p>
-<p>&lt;line x1=&quot;576&quot; x2=&quot;604&quot; y1=&quot;62&quot; y2=&quot;62&quot; stroke=&quot;#7750ab&quot; stroke-dasharray=&quot;3 3&quot;/&gt;</p>
-<p>&lt;text x=&quot;612&quot; y=&quot;67&quot;&gt;Qwen3.5-35B-A3B&lt;/text&gt;</p>
-<p>&lt;line x1=&quot;154&quot; x2=&quot;182&quot; y1=&quot;86&quot; y2=&quot;8</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>面壁智能 OpenBMB</category>
-      <category>Hugging Face</category>
     </item>
   </channel>
 </rss>
