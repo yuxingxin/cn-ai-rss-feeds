@@ -66,35 +66,8 @@
       <link>https://huggingface.co/BAAI/Tac-vla</link>
       <guid isPermaLink="true">https://huggingface.co/BAAI/Tac-vla</guid>
       <pubDate>Thu, 17 Dec 2026 07:46:00 GMT</pubDate>
-      <description>智源研究院 BAAI 在 Hugging Face 开源发布 Tac-vla。Tac-VLA Tac-VLA 是一个融合视觉、触觉和语言信息的机器人动作预测模型。 快速开始 使用 Python 3.11 或 3.12，在项目根目录运行以下命令。 bash python -m pip install -r requirements.txt python -m tac_vla.demo python -m unittest discover -s tests -v 门控融合 每次规划时， 点云编码器 ./tac_vla/fusion.py 只对指尖的三维触觉点云编码一次。生成动作时，门控根据当前动作特征和触觉特征，逐通道调节触觉信号的强度。无效或过期的观测不会改变原有预测。 python import torch from tac_vla import TacVLAConfig, TactileFusion, Touch cfg = TacVLAConfig.load fusion = TactileFusion width=32,…</description>
-      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/Tac-vla</code>。</p>
-<h2>Tac-VLA</h2>
-<p>Tac-VLA 是一个融合视觉、触觉和语言信息的机器人动作预测模型。</p>
-<h2>快速开始</h2>
-<p>使用 Python 3.11 或 3.12，在项目根目录运行以下命令。</p>
-<p>```bash</p>
-<p>python -m pip install -r requirements.txt</p>
-<p>python -m tac_vla.demo</p>
-<p>python -m unittest discover -s tests -v</p>
-<p>```</p>
-<h2>门控融合</h2>
-<p>每次规划时，[点云编码器](./tac_vla/fusion.py)只对指尖的三维触觉点云编码一次。生成动作时，门控根据当前动作特征和触觉特征，逐通道调节触觉信号的强度。无效或过期的观测不会改变原有预测。</p>
-<p>```python</p>
-<p>import torch</p>
-<p>from tac_vla import TacVLAConfig, TactileFusion, Touch</p>
-<p>cfg = TacVLAConfig.load()</p>
-<p>fusion = TactileFusion(width=32, max_age_ms=cfg.max_age_ms)</p>
-<p>h = torch.randn(1, 8, 32)</p>
-<p>frame = Touch(</p>
-<p>xyz=torch.randn(1, 128, 3),</p>
-<p>mask=torch.ones(1, 128, dtype=torch.bool),</p>
-<p>valid=torch.tensor([True]),</p>
-<p>age_ms=torch.tensor([8.0]),</p>
-<p>)</p>
-<p>encoded = fusion.encode(frame)</p>
-<p>fused, gate = fusion(h, encoded, mode=cfg.fusion_mode, return_gate=True)</p>
-<p>torch.testing.assert_close(fused, h + gate * encoded.z[:, None, :])</p>
-<p>```</p>]]></content:encoded>
+      <description>智源研究院 BAAI 在 Hugging Face 开源发布 Tac-vla。</description>
+      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/Tac-vla</code>。</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>智源研究院 BAAI</category>
       <category>Hugging Face</category>
