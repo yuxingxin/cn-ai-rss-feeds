@@ -104,23 +104,22 @@
       <link>https://github.com/meituan-longcat/EmbodiGrade</link>
       <guid isPermaLink="true">https://github.com/meituan-longcat/EmbodiGrade</guid>
       <pubDate>Thu, 17 Dec 2026 06:57:04 GMT</pubDate>
-      <description>美团 LongCat 新建开源仓库 meituan-longcat/EmbodiGrade。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/images/embodigrade.png&quot; width=&quot;100%&quot; alt=&quot;EmbodiGrade. Before embodied AI gets to work, give it a GRADE! Benchmarking Embodied Generalization from Lab Skills to Real-World Works. GRADE stands for Generalization Readiness Assessment for Deployable Embodied Intelligence.&quot; &lt;/p &lt;p align=&quot;center&quot; &lt;a href=&quot;https://meituan-longcat.github.io/EmbodiGrade&quot; &lt;img src=&quot;assets/images/embodigrade-mark.svg&quot;…</description>
+      <description>美团 LongCat 新建开源仓库 meituan-longcat/EmbodiGrade。&lt;p align=&quot;center&quot; &lt;img src=&quot;https://pub-f668514292e448cd991d8b223aa87d26.r2.dev/assets/embodigrade.webp?v=261c6bce&quot; width=&quot;100%&quot; alt=&quot;EmbodiGrade. Before embodied AI gets to work, give it a GRADE! Benchmarking Embodied Generalization from Lab Skills to Real-World Works. GRADE stands for Generalization Readiness Assessment for Deployable Embodied Intelligence.&quot; &lt;/p &lt;p align=&quot;center&quot; &lt;a href=&quot;https://meituan-longcat.github.…</description>
       <content:encoded><![CDATA[<p><strong>美团 LongCat</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/meituan-longcat/EmbodiGrade">meituan-longcat/EmbodiGrade</a>。</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;assets/images/embodigrade.png&quot; width=&quot;100%&quot; alt=&quot;EmbodiGrade. Before embodied AI gets to work, give it a GRADE! Benchmarking Embodied Generalization from Lab Skills to Real-World Works. GRADE stands for Generalization Readiness Assessment for Deployable Embodied Intelligence.&quot;&gt;</p>
+<p>&lt;img src=&quot;https://pub-f668514292e448cd991d8b223aa87d26.r2.dev/assets/embodigrade.webp?v=261c6bce&quot; width=&quot;100%&quot; alt=&quot;EmbodiGrade. Before embodied AI gets to work, give it a GRADE! Benchmarking Embodied Generalization from Lab Skills to Real-World Works. GRADE stands for Generalization Readiness Assessment for Deployable Embodied Intelligence.&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://meituan-longcat.github.io/EmbodiGrade&quot;&gt;&lt;img src=&quot;assets/images/embodigrade-mark.svg&quot; width=&quot;18&quot; height=&quot;18&quot; alt=&quot;&quot;&gt;&amp;nbsp;&lt;strong&gt;Website&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://meituan-longcat.github.io/EmbodiGrade/&quot;&gt;&lt;img src=&quot;assets/images/embodigrade-mark.svg&quot; width=&quot;18&quot; height=&quot;18&quot; alt=&quot;&quot;&gt;&amp;nbsp;&lt;strong&gt;Website&lt;/strong&gt;&lt;/a&gt; ·</p>
 <p>&lt;a href=&quot;https://raw.githubusercontent.com/meituan-longcat/EmbodiGrade/master/assets/EmbodiGrade.pdf&quot;&gt;&lt;strong&gt;📄&amp;nbsp;Paper&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;https://github.com/meituan-longcat/EmbodiGrade/tree/master&quot;&gt;&lt;strong&gt;🧠&amp;nbsp;Zero-Shot&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;https://github.com/meituan-longcat/EmbodiGrade/tree/few-shot&quot;&gt;&lt;strong&gt;🎯&amp;nbsp;Few-Shot&lt;/strong&gt;&lt;/a&gt; ·</p>
 <p>&lt;a href=&quot;https://huggingface.co/datasets/meituan-longcat/EmbodiGrade&quot;&gt;&lt;strong&gt;🤗&amp;nbsp;Hugging&amp;nbsp;Face&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#benchmark-results&quot;&gt;&lt;strong&gt;🏆&amp;nbsp;Results&lt;/strong&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#benchmark-results&quot;&gt;&lt;strong&gt;🏆&amp;nbsp;Leaderboard&lt;/strong&gt;&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;&lt;a href=&quot;#quick-start&quot;&gt;🚀&amp;nbsp;Quick&amp;nbsp;Start&lt;/a&gt; · &lt;a href=&quot;#download&quot;&gt;📦&amp;nbsp;Download&lt;/a&gt; · &lt;a href=&quot;#evaluation&quot;&gt;📊&amp;nbsp;Evaluation&lt;/a&gt; · &lt;a href=&quot;#roadmap&quot;&gt;🗺️&amp;nbsp;Roadmap&lt;/a&gt; · &lt;a href=&quot;#citation&quot;&gt;📝&amp;nbsp;Citation&lt;/a&gt;&lt;/p&gt;</p>
 <p><strong>If a robot can pick up a cup, can it serve tea and cake for two?</strong> EmbodiGrade tests whether robots can graduate from lab skills to real work. Here, that means pouring the tea, setting out the cake and serving both guests without spilling.</p>
-<p>[![EmbodiGrade tasks, generalization dimensions and results for both evaluation tracks](assets/images/teaser.png)](assets/images/teaser.png)</p>
-<h2>Benchmark</h2>
+<p>!<a href="https://pub-f668514292e448cd991d8b223aa87d26.r2.dev/assets/teaser.webp?v=be946f6b">EmbodiGrade tasks, generalization dimensions and results for both evaluation tracks</a></p>
+<p>&lt;p align=&quot;center&quot;&gt;&lt;a href=&quot;#quick-start&quot;&gt;🚀&amp;nbsp;Quick&amp;nbsp;Start&lt;/a&gt; · &lt;a href=&quot;#download&quot;&gt;📦&amp;nbsp;Download&lt;/a&gt; · &lt;a href=&quot;#evaluation&quot;&gt;📊&amp;nbsp;Evaluation&lt;/a&gt; · &lt;a href=&quot;#roadmap&quot;&gt;🗺️&amp;nbsp;Roadmap&lt;/a&gt; · &lt;a href=&quot;#citation&quot;&gt;📝&amp;nbsp;Citation&lt;/a&gt;&lt;/p&gt;</p>
+<p>&lt;a id=&quot;benchmark&quot;&gt;&lt;/a&gt;</p>
+<h2>🤖 Benchmark</h2>
 <p>| Track | What the Model Gets | Task Coverage |</p>
 <p>| --- | --- | --- |</p>
 <p>| <a href="https://github.com/meituan-longcat/EmbodiGrade/tree/master">Zero-Shot</a> | An instruction, sometimes with a reference image. No demonstrations or fine-tuning. | <strong>110 of 160 tasks</strong> are available (60 lab skills and 50 tabletop tasks). The remaining 50 [mobile manipulation tasks](#roadmap) are in progress. |</p>
@@ -133,7 +132,7 @@
 <p>| Basic Skills | 60 | 100 | <a href="https://huggingface.co/datasets/meituan-longcat/EmbodiGrade/tree/main/bench/suites/basic_skills_60">Basic skills 60</a> |</p>
 <p>| Real TableTop Manipulation | 50 | 300 | <a href="https://huggingface.co/datasets/meituan-longcat/EmbodiGrade/tree/main/bench/suites/real_tabletop_manipulation_50">Real tabletop manipulation 50</a> |</p>
 <p>| Mobile Manipulation | 50 | — | Coming soon |</p>
-<p>The lab tasks t</p>]]></content:encoded>
+<p>The lab tasks test individual skills such as passing a plate between grippers. Tabletop tasks combine them into jobs such</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
       <category>GitHub</category>
