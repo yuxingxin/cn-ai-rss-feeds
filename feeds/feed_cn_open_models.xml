@@ -111,6 +111,114 @@
       <category>GitHub</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：GroovaScore</title>
+      <link>https://huggingface.co/inclusionAI/GroovaScore</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/GroovaScore</guid>
+      <pubDate>Thu, 17 Dec 2026 02:19:21 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 GroovaScore。🎧 GroovaScore 📄 Paper https://arxiv.org/abs/2612.11348 · 💻 Code &amp; test prompts https://github.com/inclusionAI/GroovaScore · 📦 Model files https://huggingface.co/inclusionAI/GroovaScore/tree/main · ⚖️ License https://huggingface.co/inclusionAI/GroovaScore/blob/main/LICENSE.txt GroovaScore predicts how listeners would rate the aesthetic quality of a music recording. This repository provides four PyTorch checkpoints covering…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/GroovaScore</code>。</p>
+<h2>🎧 GroovaScore</h2>
+<p><a href="https://arxiv.org/abs/2612.11348">📄 Paper</a> · <a href="https://github.com/inclusionAI/GroovaScore">💻 Code &amp; test prompts</a> · <a href="https://huggingface.co/inclusionAI/GroovaScore/tree/main">📦 Model files</a> · <a href="https://huggingface.co/inclusionAI/GroovaScore/blob/main/LICENSE.txt">⚖️ License</a></p>
+<p><strong>GroovaScore</strong> predicts how listeners would rate the aesthetic quality of a music recording. This repository provides four PyTorch checkpoints covering human-created and AI-generated music, with separate models for vocal and instrumental tracks.</p>
+<h2>📊 Scoring dimensions</h2>
+<p>Each model predicts a continuous score from <strong>1 to 5</strong> for each dimension. Higher scores indicate higher perceived quality.</p>
+<p>| Input | Scoring dimensions |</p>
+<p>| --- | --- |</p>
+<p>| 🎤 <strong>Vocal music</strong> | Melody, Arrangement, Singing, Mixing, Overall |</p>
+<p>| 🎹 <strong>Instrumental music</strong> | Melody, Arrangement, Mixing, Overall |</p>
+<blockquote><p>📝 <strong>Lyrics</strong> are evaluated separately in the six-dimensional GroovaScore benchmark. The audio checkpoints do not score lyrics. See <a href="https://arxiv.org/pdf/2612.11348v2#page=19">Appendix C</a> for the text-based evaluation prompt.</p></blockquote>
+<h2>🧭 Choose a checkpoint</h2>
+<p>Set the music source (<code>-s</code>) and form (<code>-f</code>) to select the matching checkpoint. The evaluator does not detect whether a track was AI-generated.</p>
+<p>| Music type | Arguments | Checkpoint |</p>
+<p>| --- | --- | --- |</p>
+<p>| Human-created vocal | <code>-s human -f vocal</code> | <a href="https://huggingface.co/inclusionAI/GroovaScore/blob/main/human_vocal.safetensors">`human_vocal.safetensors`</a> |</p>
+<p>| Human-created instrumental | <code>-s human -f instrument</code> | <a href="https://huggingface.co/inclusionAI/GroovaScore/blob/main/human_instrument.safetensors">`human_instrument.safetensors`</a> |</p>
+<p>| AI-generated vocal | <code>-s ai -f vocal</code> | <a href="https://huggingface.co/inclusionAI/GroovaScore/blob/main/ai_vocal.safetensors">`ai_vocal.safetensors`</a> |</p>
+<p>| AI-generated instrumental | <code>-s ai -f instrument</code> | <a href="https://huggingface.co/inclusionAI/GroovaScore/blob/main/ai_instrument.safetensors">`ai_instrument.safetensors`</a> |</p>
+<h2>🚀 Quick start</h2>
+<h3>Install the toolkit and download the weights</h3>
+<p>```bash</p>
+<p>git clone https://github.com/inclusionAI/GroovaScore.git</p>
+<p>cd GroovaScore</p>
+<p>python -m pip install -r requirements.txt huggingface_hub safetensors einops tqdm</p>
+<h2>Download all four checkpoints</h2>
+<p>hf download inclusionAI/GroovaScore --include &quot;*.safetensors&quot; --local-dir ./ckpt</p>
+<p>```</p>
+<p>To download <strong>one checkpoint</strong>, replace <code>--include &quot;*.safetensors&quot;</code> with its filename, such as <code>human_vocal.safetensors</code>. The evaluator looks in <code>./ckpt</code> by default. Use <code>--ckpt_dir</code> to specify another directory.</p>
+<blockquote><p>💡 <strong>First run</strong> · The evaluator loads <a href="https://huggingface.co/OpenMuQ/MuQ-large-msd-iter">OpenMuQ/MuQ-large-msd-iter</a> separately for audio feature extraction. You’ll need internet access unless MuQ is already cached.</p></blockquote>
+<h3>Evaluate one or more tracks</h3>
+<p>```bash</p>
+<h2>Single track — human-created vocal music</h2>
+<p>python eval.py -i /path/to/song.wav -o ./results/human_vocal -s human -f vocal</p>
+<h2>Batch — AI-generated instrumental music</h2>
+<p>python eval.py -i /path/to/tracks -o ./results/ai_instrument -s ai -f instrument</p>
+<p>```</p>
+<ul>
+<li><strong>Input</strong> — Pass an audio file, a directory, or a text file with one audio path per line. Supported formats are <code>.wav</code>, `</li>
+</ul>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：GroovaScore</title>
+      <link>https://github.com/inclusionAI/GroovaScore</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/GroovaScore</guid>
+      <pubDate>Thu, 17 Dec 2026 02:10:51 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/GroovaScore。GroovaScore: A Benchmark for Music Aesthetic Evaluation of Human-Created and AI-Generated Vocal and Instrumental Music &lt;div align=&quot;left&quot; &lt;a href=&quot;https://github.com/inclusionAI/GroovaScore&quot; &lt;img src=&quot;https://img.shields.io/badge/GitHub-Code-181717?logo=github&amp;logoColor=white&quot; alt=&quot;GitHub code&quot; &lt;/a &lt;a href=&quot;https://huggingface.co/inclusionAI/GroovaScore&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E&quot;…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/GroovaScore">inclusionAI/GroovaScore</a>。</p>
+<h2>GroovaScore: A Benchmark for Music Aesthetic Evaluation of Human-Created and AI-Generated Vocal and Instrumental Music</h2>
+<p>&lt;div align=&quot;left&quot;&gt;</p>
+<p>&lt;a href=&quot;https://github.com/inclusionAI/GroovaScore&quot;&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/GitHub-Code-181717?logo=github&amp;logoColor=white&quot; alt=&quot;GitHub code&quot;&gt;</p>
+<p>&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/GroovaScore&quot;&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E&quot; alt=&quot;GroovaScore on Hugging Face&quot;&gt;</p>
+<p>&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/pdf/2612.11348&quot;&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.11348-b31b1b?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;arXiv: 2612.11348&quot;&gt;</p>
+<p>&lt;/a&gt;</p>
+<p>&lt;/div&gt;</p>
+<h2>📊 Overview</h2>
+<p><strong>GroovaScore</strong> is a large-scale benchmark and evaluation toolkit for music aesthetic assessment, covering both human-created and AI-generated vocal and instrumental music.</p>
+<p>We introduce a six-dimensional evaluation framework comprising <strong>Lyrics, Melody, Arrangement, Singing, Mixing, and Overall</strong>. Unlike prior acoustic-centric approaches, GroovaScore explicitly incorporates lyric quality as an independent aesthetic dimension for vocal music.</p>
+<p>The released audio-based evaluator supports five dimensions for vocal music and four for instrumental music.</p>
+<blockquote><p><strong>💡 Note</strong></p></blockquote>
+<p>&gt;</p>
+<blockquote><p>Lyric quality is evaluated separately. In our experiments, we employed <strong>Qwen3.8-Max</strong> in thinking mode to assess lyric quality using the lyrics alone. The complete prompt template is provided in <a href="https://arxiv.org/pdf/2612.11348v2#page=19">Appendix C of our paper</a>.</p></blockquote>
+<h3>🎧 Music Aesthetic Evaluation Framework</h3>
+<ul>
+<li>📝 <strong>Lyrics</strong> — Evaluates lyrical quality in terms of narrative coherence, poetic rhyme, emotional expressiveness, and singability.</li>
+</ul>
+<ul>
+<li>🎶 <strong>Melody</strong> — Evaluates the melodic line in terms of pitch contour, rhythmic flow, structural progression, and memorability.</li>
+</ul>
+<ul>
+<li>🎼 <strong>Arrangement</strong> — Evaluates instrumental orchestration, texture layering, section transitions, and how well the accompaniment supports the main melody or lead vocal.</li>
+</ul>
+<ul>
+<li>🎤 <strong>Singing</strong> — Evaluates vocal delivery across pitch and rhythm accuracy, breath control, articulation clarity, vocal naturalness, and timbral expressiveness.</li>
+</ul>
+<ul>
+<li>🎛️ <strong>Mixing</strong> — Evaluates post-production audio quality, focusing on vocal-instrumental balance, dynamic control, spectral clarity, and overall sonic cleanliness.</li>
+</ul>
+<ul>
+<li>⭐ <strong>Overall</strong> — Evaluates the holistic listening experience beyond individual aspects, judging cross-element harmony, stylistic consistency, and overall emotional impact.</li>
+</ul>
+<h3>📏 Music Aesthetic Rating Scale</h3>
+<p>Each applicable dimension is independently rated from <strong>1.0 to 5.0</strong> in <strong>0.5-point increments</strong>. Ratings reflect the perceived musical quality of each dimension within the stylistic context of the track.</p>
+<p>| Score | Rating | General Description |</p>
+<p>| :---: | :---: | --- |</p>
+<p>| <strong>5.0</strong> | Exceptional | Outstanding quality across all key criteria, with virtually no noticeable flaws. |</p>
+<p>| <strong>4.0</strong> | Very Good | Consistently high quality with only minor imperfections. |</p>
+<p>| <strong>3.0</strong> | Fair | Acceptable quality with noticeable limitations or inconsistencies. |</p>
+<p>| <strong>2.0</strong> | Poor | Significant weaknesses across several key criteria. |</p>
+<p>| <strong>1.0</strong> | V</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
+    </item>
+    <item>
       <title>[书生 InternLM] 开源模型发布：Sage-Decision-1.5-9B</title>
       <link>https://huggingface.co/internlm/Sage-Decision-1.5-9B</link>
       <guid isPermaLink="true">https://huggingface.co/internlm/Sage-Decision-1.5-9B</guid>
@@ -1131,67 +1239,6 @@
       <category>GitHub</category>
     </item>
     <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：ZwZ2-27B-Qwen3.8</title>
-      <link>https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8</guid>
-      <pubDate>Mon, 30 Nov 2026 08:35:18 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 ZwZ2-27B-Qwen3.8。ZwZ2-27B-Qwen3.8 &lt;p align=&quot;center&quot; 📃 &lt;a href=&quot;https://arxiv.org/abs/2610.37037&quot; Paper&lt;/a | 🏠 &lt;a href=&quot;https://github.com/inclusionAI/Zooming-without-Zooming-v2&quot; Project&lt;/a | 🤗 &lt;a href=&quot;https://huggingface.co/collections/inclusionAI/zooming-without-zooming-v2&quot; Collection&lt;/a &lt;/p ✨ Model Summary ZwZ2-27B-Qwen3.8 is the Qwen3.8-27B -based model in Zooming-without-Zooming-v2 ZwZ2 . It learns to connect visual evidence…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/ZwZ2-27B-Qwen3.8</code>。</p>
-<h2>ZwZ2-27B-Qwen3.8</h2>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>📃 &lt;a href=&quot;https://arxiv.org/abs/2610.37037&quot;&gt;Paper&lt;/a&gt; | 🏠 &lt;a href=&quot;https://github.com/inclusionAI/Zooming-without-Zooming-v2&quot;&gt;Project&lt;/a&gt; | 🤗 &lt;a href=&quot;https://huggingface.co/collections/inclusionAI/zooming-without-zooming-v2&quot;&gt;Collection&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<h2>✨ Model Summary</h2>
-<p><strong>ZwZ2-27B-Qwen3.8</strong> is the <strong>Qwen3.8-27B</strong>-based model in <strong>Zooming-without-Zooming-v2 (ZwZ2)</strong>. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.</p>
-<p>It uses the same ZwZ2 training data and training method as the original model</p>
-<p>family. The original <strong>ZwZ2-27B</strong> starts from <strong>Qwen3.6-27B</strong>; this variant starts</p>
-<p>from <strong>Qwen3.8-27B</strong>.</p>
-<h2>⚙️ Method and Data</h2>
-<p><strong>EvidenceConnect</strong> builds verified multi-region questions from SA-1B images:</p>
-<p>1. Group 3–7 related regions and generate questions using privileged zoomed views.</p>
-<p>2. Check answers through cross-model agreement and drop-one region tests.</p>
-<p>3. Convert verified questions to four-option tasks and train with <strong>GRPO</strong>, without an additional supervised fine-tuning stage.</p>
-<p>The ZwZ2 training recipe uses approximately <strong>20K training examples</strong>. The policy sees full images with colored region outlines; privileged crop layouts are used only for data construction. See <a href="https://huggingface.co/datasets/inclusionAI/ZwZ2-RL-VQA">ZwZ2-RL-VQA</a> for the data schema and synthesis process.</p>
-<h2>📊 Performance</h2>
-<p>![Eight representative benchmark results](assets/zwz2_performance_highlights.png)</p>
-<p>![Results on the 25-benchmark suite](assets/zwz2_qwen38_27b_results.png)</p>
-<p>Accuracy (%) on 25 benchmarks. Domain averages and Overall are unweighted means within each domain and across all 25 benchmarks, respectively. Reference-model scores follow <a href="https://arxiv.org/html/2610.37037v1">Table 1 of the ZwZ2 paper</a>. MMLongBench* uses the visual-core subset (25 non-Counting tasks). AgentVista uses all 209 tasks, with API failures counted as incorrect: <strong>11.96%</strong> for Qwen3.8-27B and <strong>21.05%</strong> for ZwZ2-27B-Qwen3.8.</p>
-<h2>🚀 Quickstart</h2>
-<h3>Installation</h3>
-<p>Install a PyTorch build compatible with your hardware, then:</p>
-<p>```bash</p>
-<p>pip install &quot;transformers==5.13.1&quot; accelerate pillow huggingface_hub</p>
-<p>```</p>
-<h3>Inference</h3>
-<p>```python</p>
-<p>from pathlib import Path</p>
-<p>import torch</p>
-<p>from huggingface_hub import hf_hub_download</p>
-<p>from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration</p>
-<p>model_id = &quot;inclusionAI/ZwZ2-27B-Qwen3.8&quot;</p>
-<p>model = Qwen3_5ForConditionalGeneration.from_pretrained(</p>
-<p>model_id, dtype=torch.bfloat16, device_map=&quot;auto&quot;</p>
-<p>).eval()</p>
-<p>processor = AutoProcessor.from_pretrained(model_id)</p>
-<p>processor.chat_template = Path(</p>
-<p>hf_hub_download(model_id, &quot;chat_template.jinja&quot;)</p>
-<p>).read_text(encoding=&quot;utf-8&quot;)</p>
-<p>messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [</p>
-<p>{&quot;type&quot;: &quot;image&quot;, &quot;url&quot;: &quot;/path/to/image.jpg&quot;},</p>
-<p>{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Describe this image.&quot;},</p>
-<p>]}]</p>
-<p>inputs = processor.apply_chat_template(</p>
-<p>messages, tokenize=True, add_generation_prompt=True,</p>
-<p>return_dict=True, return_tensors=&quot;pt&quot;, enable_thinking=False,</p>
-<p>).to(model.device)</p>
-<p>with torch.inference_mode():</p>
-<p>generated_ids = model.generate(</p>
-<p>**inputs</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：DocGallery</title>
       <link>https://github.com/inclusionAI/DocGallery</link>
       <guid isPermaLink="true">https://github.com/inclusionAI/DocGallery</guid>
@@ -1343,35 +1390,6 @@
       <category>国内开源模型</category>
       <category>书生 InternLM</category>
       <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[美团 LongCat] 开源项目：VGR-Searcher</title>
-      <link>https://github.com/meituan-longcat/VGR-Searcher</link>
-      <guid isPermaLink="true">https://github.com/meituan-longcat/VGR-Searcher</guid>
-      <pubDate>Fri, 27 Nov 2026 04:36:54 GMT</pubDate>
-      <description>美团 LongCat 新建开源仓库 meituan-longcat/VGR-Searcher。VGR-Searcher: Enhancing Visually Grounded Reasoning for Multimodal Search Agents ! arXiv https://img.shields.io/badge/arXiv-2611.35691-b31b1b https://arxiv.org/abs/2611.35691 ! RL checkpoint https://img.shields.io/badge/Hugging_Face-VGR--Searcher--9B-ffd21e https://huggingface.co/meituan-longcat/VGR-Searcher-9B ! SFT checkpoint https://img.shields.io/badge/Hugging_Face-VGR--Searcher--9B--SFT-ffd21e https://huggingface.…</description>
-      <content:encoded><![CDATA[<p><strong>美团 LongCat</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/meituan-longcat/VGR-Searcher">meituan-longcat/VGR-Searcher</a>。</p>
-<h2>VGR-Searcher: Enhancing Visually Grounded Reasoning for Multimodal Search Agents</h2>
-<p><a href="https://img.shields.io/badge/arXiv-2611.35691-b31b1b">![arXiv</a>](https://arxiv.org/abs/2611.35691)</p>
-<p><a href="https://img.shields.io/badge/Hugging_Face-VGR--Searcher--9B-ffd21e">![RL checkpoint</a>](https://huggingface.co/meituan-longcat/VGR-Searcher-9B)</p>
-<p><a href="https://img.shields.io/badge/Hugging_Face-VGR--Searcher--9B--SFT-ffd21e">![SFT checkpoint</a>](https://huggingface.co/meituan-longcat/VGR-Searcher-9B-SFT)</p>
-<p><a href="https://img.shields.io/badge/Hugging_Face-VGR--Searcher--Data-ffd21e">![Dataset</a>](https://huggingface.co/datasets/meituan-longcat/VGR-Searcher-Data)</p>
-<p>VGR-Searcher is a 9B multimodal agent that searches the web, inspects images, and follows visual clues across multiple searches. We construct questions from Wikipedia by comparing semantically related images and by combining reasoning branches that identify a unique answer together. We train the agent on expert demonstrations and then apply reinforcement learning.</p>
-<p>![Figure 1. From Wikipedia graphs to verified questions, expert trajectories and agent training.](assets/figure-1.png)</p>
-<h2>Run the code</h2>
-<ul>
-<li><strong>[Evaluate a checkpoint](evaluation/README.md)</strong> — Deploy VGR-Searcher and a shared evidence-extraction and judging model, Qwen3.6-35B-A3B. Configure SerpApi and OSS, then generate and grade trajectories with the seven-tool harness.</li>
-<li><strong>[Construct questions](construct_MMSAQA/README.md)</strong> — Build text and image graphs from public dumps, start the graph service, and generate sequential or branch-intersection questions.</li>
-<li><strong>[Inspect an example](examples/question.jsonl)</strong> — A branch-intersection question with its reference answer, ready for the evaluation CLI.</li>
-</ul>
-<h2>Benchmark results</h2>
-<p>VGR-Searcher-9B achieves <strong>68.9%</strong> mean accuracy across ten multimodal search benchmarks, including <strong>48.2%</strong> on MM-BrowseComp and <strong>52.0%</strong> on BrowseComp-V³. The SFT and RL scores are means over three independent runs.</p>
-<p>![Table 2. Multimodal search accuracy across ten benchmarks.](assets/main-results.png)</p>
-<h2>License</h2>
-<p>The code is licensed under [Apache-2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and terms applicable to reused components.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>美团 LongCat</category>
-      <category>GitHub</category>
     </item>
   </channel>
 </rss>
