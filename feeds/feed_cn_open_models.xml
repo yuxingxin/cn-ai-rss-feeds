@@ -289,13 +289,14 @@
       <link>https://github.com/inclusionAI/FineRich</link>
       <guid isPermaLink="true">https://github.com/inclusionAI/FineRich</guid>
       <pubDate>Fri, 11 Dec 2026 08:50:23 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/FineRich。FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis Beibei Zhang¹², Zongyi Li¹\ , Jun Lan¹\ , Zhiheng Li³, Huijia Zhu¹, Weiqiang Wang¹ ¹ Ant Group · ² Nanjing University · ³ Institute of Automation, Chinese Academy of Sciences \ Corresponding authors. &lt;p &lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/finerich&quot; &lt;img src=&quot;https://img.shields.…</description>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/FineRich。FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis Beibei Zhang¹², Zongyi Li¹\ , Jun Lan¹\ , Zhiheng Li³, Huijia Zhu¹, Weiqiang Wang¹ ¹ Ant Group · ² Nanjing University · ³ Institute of Automation, Chinese Academy of Sciences \ Corresponding authors. &lt;p &lt;a href=&quot;https://arxiv.org/html/2612.11339v1&quot; &lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/FineRich">inclusionAI/FineRich</a>。</p>
 <h2>FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis</h2>
 <p>**Beibei Zhang¹², Zongyi Li¹\*, Jun Lan¹\*, Zhiheng Li³, Huijia Zhu¹, Weiqiang Wang¹**</p>
 <p>¹ Ant Group · ² Nanjing University · ³ Institute of Automation, Chinese Academy of Sciences</p>
 <p>\*Corresponding authors.</p>
 <p>&lt;p&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/html/2612.11339v1&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.11339-b31b1b?style=flat-square&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;FineRich paper on arXiv&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/finerich&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-Dataset-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face Dataset&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/inclusionAI/finerich_4B&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-FineRich--4B-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face FineRich-4B&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/inclusionAI/finerich_8B&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-FineRich--8B-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face FineRich-8B&quot;&gt;&lt;/a&gt;</p>
@@ -309,6 +310,7 @@
 <p>Experiments show that FineRich achieves leading performance on FRBench while improving performance on other fine-grained TIU and general OCR benchmarks.</p>
 <h2>📢 News</h2>
 <ul>
+<li>The <a href="https://arxiv.org/html/2612.11339v1">FineRich paper</a> is available on arXiv.</li>
 <li>Evaluation benchmark and code: <a href="https://huggingface.co/datasets/inclusionAI/finerich">FRBench</a> · <a href="https://github.com/inclusionAI/FineRich">Evaluation Code</a></li>
 </ul>
 <h2>📊 Results</h2>
@@ -329,13 +331,7 @@
 <p>&quot;sample_id&quot;: &quot;your_response&quot;</p>
 <p>}</p>
 <p>```</p>
-<p>Use the IDs from the same ground-truth release as your predictions. Each task row has its own ID. Grounding responses use <code>&lt;box&gt;x0, y0, x1, y1&lt;/box&gt;</code> with coordinates normalized to 0–1000; repeat the tag for multiple regions.</p>
-<p>Run:</p>
-<p>```bash</p>
-<p>python eval.py \</p>
-<p>--prediction /path/to/predictions.json \</p>
-<p>--gt /path/to/data/test.parquet \</p>
-<p>--save_dir /path/to/save/evaluation_me</p>]]></content:encoded>
+<p>Use the IDs from the same ground-truth release as your predictions. Each task row has its own ID. Grou</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>

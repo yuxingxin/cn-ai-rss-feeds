@@ -204,83 +204,6 @@
       <category>技术博客</category>
     </item>
     <item>
-      <title>MiniMax M4 上线后，超 60 家企业首发接入</title>
-      <link>https://www.minimax.cn/news/m4-60-partners</link>
-      <guid isPermaLink="true">https://www.minimax.cn/news/m4-60-partners</guid>
-      <pubDate>Mon, 07 Dec 2026 15:11:00 GMT</pubDate>
-      <description>MiniMax M4 正式上线后，全球已有超 60 家合作伙伴完成接入，覆盖从推理基础设施、云服务、生产力工具到各行各业的应用场景。</description>
-      <content:encoded><![CDATA[<p>2026-12-07</p>
-<h3>MiniMax M4 上线后，超 60 家企业首发接入</h3>
-<p>MiniMax M4 正式上线后，全球已有超 60 家合作伙伴完成接入，覆盖从推理基础设施、云服务、生产力工具到各行各业的应用场景。</p>
-<ul>
-<li>基础设施：M4 发布即获两大推理引擎生态支持——vLLM（Inferact）与 SGLang（RadixArk）；阿里云、腾讯云、百度智能云、京东云、移动云等云服务厂商也已接入上线。</li>
-<li>生产力提效：MiniMax M4 不仅上线 WorkBuddy、Qoder、Trae等多家主流办公与开发平台；也上线 OpenArt、Miora、LibTV、Tapnow 等 AI 创作平台，依托代码能力提供 Code2Video、3D等多元创作方式。</li>
-<li>千行百业：M4 已上线智能终端如华为、荣耀，金融科技公司如熵简科技、进门财经，AI 经营与电商工作台如美团妙手、阿里 Accio，游戏行业头部公司如游戏引擎 Unity、腾讯光子工作室等。</li>
-</ul>
-<p>M4 正在成为各行业智能化的底座，我们期待与更多合作伙伴一起，把 M4 的能力带到更多真实场景。</p>]]></content:encoded>
-      <category>MiniMax</category>
-      <category>官方新闻</category>
-    </item>
-    <item>
-      <title>Dare to Dream, Build in the Open</title>
-      <link>https://www.minimax.cn/news/dare-to-dream</link>
-      <guid isPermaLink="true">https://www.minimax.cn/news/dare-to-dream</guid>
-      <pubDate>Mon, 07 Dec 2026 03:48:45 GMT</pubDate>
-      <description>今天，我们举办了 2026 MiniMax 伙伴日，创始人 IO 展开了一场题为「Dare to Dream, Build in the Open」的主旨分享。</description>
-      <content:encoded><![CDATA[<p>2026-12-07</p>
-<h3>Dare to Dream, Build in the Open</h3>
-<p>2026年12月6日，我们举办了 2026 MiniMax 伙伴日，创始人 IO 展开了一场题为「Dare to Dream, Build in the Open」的主旨分享。</p>
-<p>过去一年在 IO 看来跌宕起伏，现在整个公司在一起优化“把智能推向更前沿”这个唯一目标。H3 和 M4 的推出是我们的一大步，但只能算是行业里的一小步。希望接下来，我们的模型能做到越来越智能，让我们的一大步也能变成整个行业的一大步。 Dare to Dream, Intelligence with Everyone.</p>
-<p>以下为分享全文：</p>
-<p>欢迎大家来到美丽的西岸，今天上午刚举行了上海的马拉松，不知道大家有没有参加。这个 PPT 其实还是人做的，虽然我们是一家 AI 公司，可能 PPT 还没有 AI 做得好，但我还是手工做了一个 PPT，也是好久没有做过 PPT 了。</p>
-<p>非常感谢大家能够花时间来我们的伙伴日。</p>
-<p>大概两天前，我偶然在 X 上看到一张图，还是挺让我感慨的。我们今年经历了非常多的跌宕起伏，从一开始年初的时候做出来的最早的智能体的模型，到研发遇到了困难，经历了重重挑战，到终于在几天前又做出来了目前可能是国内最好的模型。当然，我们知道 AI 的路还很长，也希望后面有机会来跟大家一起经历更多。</p>
-<h3>Founder Mode 不是创始人一个人的 Mode，而是整个公司的 Mode</h3>
-<p>给大家讲一下为什么当时我们的 M3 做得不好，为什么 M4 重新做到了真正在开源跟国内的前沿。我们到底经历了什么？</p>
-<p>如果归因到一点只有一件事情，其实是一个非常朴素的道理。我们首先是一个大模型公司，之前做 M3 的时候，公司里面只有一个部门在做语言模型。后面我们很快意识到，既然我们是个大模型公司，就应该整个公司来做大语言模型。意识到这一点后，很快就推导出来我们需要发生的变化和革新，重构我们的组织、技术、Infra。</p>
-<p>其实也是在这个过程中，我们开始越来越意识到另外一件事情，正好那段时间有一个词很流行叫 Founder Mode。那个时候开始意识到 Founder Mode 其实不是创始人一个人的 Mode，真正的 Founder Mode 其实是整个公司一起优化单一的目标，是怎么样能够鼓励整个公司来追求同一件事。</p>
-<p>这个事是什么？就是能够来把智能推向更前沿。这个也是我们从 M3 做得不好，到现在的过去五个月里我们公司里面唯一在干的一件事情，以及为了能把这个事做成我们做了非常大的技术的创新，非常多的组织的变化。</p>
-<h3>M4：真正的东西，从来不在地图上</h3>
-<p>过去几天，大家可能看到了我们的 M4 模型。这个模型应该是现在国内最好的模型。坦白说，在我们内部认为可能只做到了 50 分。我先给大家介绍一下这个模型到底是怎么做的，以及为什么它还是非常的早期。</p>
-<p>首先，对这个模型的设计，我们从去年这个时候就开始了。为什么在当时决定要设计一个这么大的模型？核心的原因是，我们认为想让模型能够解决更智能的问题，规模首先必须足够大。当时全世界最好的模型其实是 Opus 4.6 ，我们发现当有了 Opus 4.6 之后，很多事情可以干了，比如说一个生物制药的问题、操作机器人的问题，其实是从 Opus 4.6 开始的，我们开始意识到大模型足够大、足够聪明的时候，它是可以让模型从只能解决简单的问题到真正能够站在前沿领域的，所以我们就开始来设计这个模型。</p>
-<p>设计这个模型非常难。原因是，那时我们的算力没有这么多，也没有足够好的架构，更没有这种大规模强化学习系统和这么多高质量数据，为了做这件事我们花了整整一年的时间。</p>
-<p>具体来说，我们先构建了 Infra。可能大家表面上看起来我们是一个模型公司，但在过去一年几乎构建了 80% 的基建，从我们的集群、沙盒系统、存储系统，几乎整个公司都投入非常大的精力去构建 AI 原生基建，思考怎么样支持这么一个巨大模型的研发和业务上的使用。这是第一件事情。</p>
-<p>第二件事情，在有了这样一个巨大的基建之后，我们又进一步做了在有限的算力资源下，能够做的最大量级的模型。这个量级的模型核心是我们从模型、算力到 Infra 做了非常整体的设计。</p>
-<p>过去几个月，国内模型受到了很多质疑，比如为什么国内模型的进步比海外模型慢？首先是因为基础模型不够大，其次是强化学习没有海外做得好。这个模型在两个月前预训练基本上已经做完了，为什么两个月之后我才发布出来？实质的原因是过去两个月一直在做强化学习，有可能是国内最大量级的强化学习的系统。这两个月里，我们做了二十几个专家模型。在我们的 2.7T 的 base 之上，我们把每个专家模型都做到最好，又通过一种机制把它们整合在了一起。</p>
-<p>我们现在强化学习的这套系统只花了整个算力的 20%，发现它远远没有到头。我们的计划是说下一版可以把算力推到整体的 50%。右边的图是目前的结果，可以看到为什么当前的模型只做到了我们认为的 50 分，因为只是在模型进步的一个小的起点之上。</p>
-<h3>自主创新不是把别人做过的事情重新做一遍，而是找到自己的路径</h3>
-<p>分享一点技术。这个图稍微有点复杂，我还是想分享一下，我觉得它还是改变了行业的。我们为了能够做这么一个超大型的模型，从根本上改变了架构、改变了硬件的使用方式。</p>
-<p>首先非常缺乏 HBM，但是当语言模型很大的时候又需要很多的 HBM，并且虽然 Agent 越来越复杂，需要 HBM 就越来越大，我们希望能够达到这个算力的上限。在此基础之上，唯一一个限制是 HBM 容量太小了，所以我们这套系统核心设计就是说让它尽可能少依赖 HBM，从而使得算力的利用率能够尽可能大，能够达到芯片功率的极限，这是我们所有设计的根源。</p>
-<p>为了能够做到这件事情，我们首先发明了 MSA2，我们自己的稀疏注意力机制，并且我们更新了两个版本，在当前的版本里面，它实际上已经做到了非常极限。</p>
-<p>给大家举个例子，我们知道对一个长的 Agent 我们只要算大概千分之二数据是真的需要来做计算的，这意味着是 500 倍效率的提升。同时是说即使千分之二对这个超大型的模型来说 HBM 还是太大了，我又进一步把 KV（Key-Value）的计算放到了 SSD 里面，实际上这应该是全世界第一次做这件事，之前所有的 SSD 只是用来存储一个已经算好的 KV Cache，在计算的时候也可以用 SSD。</p>
-<p>这里面一个非常直接的设计，我们的 MFlashKV，也是一套全新的系统，它核心假设也很简单：一个大语言模型有几十层，我们提前计算两层之后会需要读哪些数据，这样的话当前这层计算的时候，就提前把后面两层的数据从 SSD 里面搬运过来，这样就减缓了 SSD 带宽要求。这个事情使得我们非常昂贵的 HBM，转移到超级便宜的 SSD，并且 SSD 的容量可以无限大。理论上我们几乎可以通过这种方式训练一个无限大的语言模型。</p>
-<p>我们做了大量类似的创新，以上只是举个例子。</p>
-<h3>极致效率不是 Scaling 的结果，而是 Scaling 的前提</h3>
-<p>当我们把模型做得很大之后，第二个工作是做了国内几乎最大的强化学习的训练系统。这是什么概念？我们在过去两个月里面，基本上有万卡级的算力，同时训练三、四十个模型或者是实验。大家可以想一下，每个模型有 2.7T，同时训练 40 个，意味着这些模型需要实时读取、实时存储、实时传输，意味着整个资源上实时处理几十T量级的读写。</p>
-<p>即使有万卡集群在做强化学习，我们发现算力还是不够，核心优化目标是怎么样尽可能提高强化学习的吞吐。我们做了一个非常关键的设计：一开始的时候我们认为强化学习的过程本质上是 70%的推理，因为我们线上也有很大的推理流量。最初的想法是把线上的推理系统直接搬过来，后面发现这样不极致。因为线上的推理是不可预测的流量，但是我们在做强化学习的时候，所有的东西都是可控的，我们可以来决定是说需要放什么样的 Query，需要放多复杂的 Query，这个 Query 多少轮，这个东西因为都是我们的训练数据，所以我们可以自己决定。</p>
-<p>我们可以这样理解，强化学习的训练本质上是有个全局视角可以来决定我们什么时候需要放什么的数据，需要多大计算量，而不是线上自然流量。基于这样的假设，我们在每一步可预测的情况下，就基本可以把这套吞吐再提高 50%。这样做了之后，我们发现还没有到极限，为什么？因为模型能处理越来越复杂的任务，对特别长程的任务可能会很慢。可能有些简单任务半个小时就做完了，长程任务可能要 8 个小时才做完，这会导致做得比较快的任务一直要等做得比较慢的任务，怎么办？</p>
-<p>这套东西是我们可以控制的系统，可以让那些比较慢的任务让它推理上跑得比较快，这个是来自另外一个推理的技术，叫 MegaKernel。基于这样的方式可以非常精确控制，让比较快的 agent 任务跑比较慢的推理框架，让比较慢的跑比较快的推理框架，同时让整个系统的 Prefill / Decoding 做任意切换，通过这样的机制又把我们效率提升了 20%。类似这样大量工作组织在一起，我们现在的强化学习的系统相比于两个月前的强化学习整个吞吐效率提升了 5 倍。5 倍的意思是说是一个能够像海外一样，能够 Scaling 强化学习的前提。</p>
-<p>接下来讲一下异构算力，这也是我们能够接下来进一步 Scaling 的前提。右边的图举了一个例子，我们比较了一下这个模型在国产算力上的吞吐效果。现在这个模型虽然只有 2.7T 大小，但是推理的吞吐几乎是超过了所有国内其他量级的模型在最先进芯片上推理的速度，基本上是 2-3 倍的关系，这个是什么概念？如果这个模型跑在一个更先进的芯片上，又会是一个 3 倍的关系，乘起来就是 9 倍的关系，这意味着强化学习可以快 9 倍。</p>
-<p>强化学习快 9 倍，意味着接下来当有更多的算力可以 Scaling 的时候，它可以变得越来越领先。也正是因为我们非常早跑通了异构算力，不同的专家模型可以跑在不同的算力上，在强化学习这件事上就几乎不会受到算力的困扰。只要是有不同类型的芯片，按照这种系统几乎可以无限的来 Scaling。</p>
-<h3>下一代视频模型，是智能的视觉表达层</h3>
-<p>接下来给大家分享一下 H3 这个模型，它是过去四个月全球下载量最大的开源模型。在过去两个月里，H3 被下载了 2 亿次，平均每秒会被下载 26 次。这个模型延伸出了大量此前我们完全没想到的场景，比如说具身、模拟器，还有人把它做成实时的渲染引擎等。基于它延伸出来的有接近两千个不同的模型。前段时间统计了一下，有超过 100 个高校和实验室以这个模型作为基础，做更加前沿的研究跟应用的创新。</p>
-<p>我们已经把 H3 的容量做得很大，也把 M4 做到了国内的前沿。再往后看，这两个模型到底是什么关系？</p>
-<p>我们一开始认为视频模型就是生成一个视频。随着我们对语言模型的理解越来越深，对视频模型的理解也越来越深之后，越来越意识到一件事：我们可以把 DiT 想象成是一个语言模型的 Realizer。</p>
-<p>语言模型现在越来越大，具备了很多世界知识，具备了很多分析能力。我们可以把语言模型想象成是一个宇宙，这个宇宙很大。之前人类跟这个宇宙只能做一维交互，可以跟它对话、可以跟它打字，写代码，这些都是文字，本质上是个一维的信息。</p>
-<p>但是我们看不到语言模型内部到底发生了什么。人类的交互是三维的，我们越来越认为可以借用物理学的「弦理论」来理解：宇宙是一个高维空间，它有很多维，人类只能理解一个低维世界。跟语言模型交互的时候，可以想象成是人漫步在语言模型里面；DiT 就是这场漫步的可视化工具，而且是交互式的。这是我们对 DiT 的理解。</p>
-<p>基于这种理解可以推导出来：第一，生成能力会越来越强，因为生成能力非常大依赖于理解能力的提升；第二，生成这件事情一定可以变得实时可交互，我相信这件事情可能在几个月之后就会发生。我们也相信在新的技术变革到来的时候，当我们同时把语言模型跟生成模型都能做到比较前沿的时候，这是一次新的机会：让我们能够从一个视频领域的开源前沿变成一个整体的前沿，给各行各业带来新的生产力变革，这就是 DiT 的下一代。</p>
-<h3>一家 AI 公司的组织方式，本身也是它 Scaling 能力的一部分</h3>
-<p>效率能够推动智能前沿。但是什么才是智能前沿，以及怎么实现这件事情呢？</p>
-<p>我们过去半年开始越来越意识到，为了能够做到智能前沿，我们一定需要专业人士加入到公司里面一起来工作。但是我们开始发现，单纯招一个专业人士并不足以让模型变得更好。怎么办？我们做了一套新的组织形式，在我们能够把强化学习的基建做得越来越好，模型能力做得越来越好基础之上，进一步的把基建做到从专业人士只是来迭代数据，到专业人士可以参与来迭代模型，这个事情是我们组织形式上的一个非常核心的变化。</p>
-<p>当专业人士可以来参与迭代模型，而不是只来做一份数据评估的时候，整个技术迭代飞轮就变得非常快，很幸运我们在过去几个月也跑通了这件事情。后面大家可以看到我们在芯片、安全领域的进展，本质上都是依赖于这么一套更加 AI 原生的迭代形式。</p>
-<p>简单介绍一下 Harness。我们在做大模型强化学习的时候，需要用到很多不同的 Harness 放到 agent 训练里面。用 Harness 的时候，我们发现市面上大部分 Harness 的效率都没有那么极致。过去几个月，我们一直在研究这个事情，怎么样把 Harness 做到最极致。</p>
-<p>比如，有人反馈 M4 模型效果很好，但是价格偏高。怎么办？我们的做法是给大家提供一个更好的 Harness。我们做了大量的技术创新，从 ToolSearch 的索引，到尽可能让它做 Prefix-Cache，到 PTC 的模式，可以把使用最前沿模型的推理成本进一步下降。在我们比较了几乎所有的 Harness 后，我们发现它可以进一步推动前沿，这个 Harness 很快也会开源出来。</p>
-<p>最后一点，我们来做前沿模型的前提是，我们一定要做 AI 原生的基建。一开始大量依赖公有云，现在也用了很多公有云，但是我们发现 AI 需要的基建跟公有云不完全一样。这里面非常关键的假设发生了变化，比如说沙盒在强化学习的训练非常依赖于速度，沙盒速度非常重要，强化学习里面有 30%的时间是跑在 CPU 上，但是 CPU 的频率决定了整个训练的效率。因为 GPU 比 CPU 贵特别多，这种情况下我们唯一能干的事情，就是把这个沙盒做到最高。为了达到这个目标，我们做了大量系统的创新。</p>
-<p>再比如，大模型强化学习依赖于异构的集群，甚至同样一个语言模型不同的部分可以跑在不同的芯片上，比如 ViT 部分可以…</p>]]></content:encoded>
-      <category>MiniMax</category>
-      <category>官方新闻</category>
-    </item>
-    <item>
       <title>MiniMax Research: Finance Last Exam —— 当金融 AI 面对真实的 MD 终审</title>
       <link>https://www.minimax.cn/blog/finance-last-exam</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/finance-last-exam</guid>
@@ -718,6 +641,52 @@
       <category>技术博客</category>
     </item>
     <item>
+      <title>插件即应用：MiniMax Code Mini App 正式发布</title>
+      <link>https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</guid>
+      <pubDate>Thu, 22 Oct 2026 06:32:09 GMT</pubDate>
+      <description>Mini App 是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用，让 Agent 干的活留在一个一直在跑的页面上。</description>
+      <content:encoded><![CDATA[<p>Mini App 是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用，让 Agent 干的活留在一个一直在跑的页面上。</p>
+<p>今天，我们在 MiniMax Code 桌面端推出 Mini App 。它是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用。我们想让 Agent 干的活留在一个一直在跑的页面上，不用再去各个会话里翻。</p>
+<p>现在很多工作已经交给 Agent 去做，比如重构代码、整理消息。可每件事都在单独的会话里推进，接着做之前，得先在一堆会话里找到上下文，回忆这个会话当初在做什么。让 Agent 生成一个 HTML 看板能把信息聚到一起，但页面上只有生成那一刻的数据。要持续更新、推进任务、保存结果，还得回到聊天里重新交代。AI 与人的交付从来不是一次性，有时我们需要一些人类的修订，有时又需要一些 AI 的协作。</p>
+<p>Agent 插件让你改造 Agent，Mini App 让你在 Agent 之上做应用。端口、Agent 和数据目录这些系统级的事交给宿主 MiniMax Code，由它划清边界；工具长什么样，用户自己和 Agent 一起讨论。</p>
+<h3>Mini App</h3>
+<p>Mini App 是一个兼容 MiniMax Plugin 协议 的扩展，多了一份 miniapp.json 声明，以及前端和 Node.js 服务端。结构很简单：Node.js 服务负责取数、保存结果，并把业务能力通过托管 MCP 交给 Agent；页面显示在会话侧栏，也可以弹出为独立窗口；进程、端口、鉴权、凭证和可回滚的发布都由宿主负责。</p>
+<p>今天发布的内容包括三部分：</p>
+<ul>
+<li>Mini App 运行时：Node 后端与持久数据目录、托管 MCP、Agent API、Host Connector，以及在页面中处理工具审批</li>
+<li>/miniapp-creator ：在聊天里用一句话，从需求走到可用的页面</li>
+<li>插件市场中的官方 Mini App，和开源社区仓库 MiniMax-Code-MiniApps</li>
+</ul>
+<p>用 /miniapp-creator 时，Agent 会先对每个数据源做一次只读查询，确认能拿到真实数据，再写页面和后端、发布、打开，最后用内置浏览器截图验收。</p>
+<p>首批官方 Mini App 里，有几款是团队里的非研发同事这样做出来的：</p>
+<ul>
+<li>股市 Mini App 把分散在知识星球、进门财经、腾讯文档里的股票信息集中到一个看板；</li>
+<li>CadQuery Viewer 让你在 3D 模型上标出位置，发回对话让 Agent 修改；</li>
+<li>自驾规划把地图算路、搜索和图片生成串成一个行程工作台。</li>
+<li>MiniMax Bot 本身也是一个 Mini App。主 bot 组建团队，把耗时任务交给后台 Agent 会话，做完再统一验收和汇报；会话里的 Agent 又能调用 Bot 的工具发消息、保存和查找记忆。大多数 Bot 功能的更新只需要改插件，不必等 MiniMax Code 发版。它的源码已经放进开源社区。</li>
+</ul>
+<p>开源社区里也陆续出现了开发者自己做的 Mini App，比如按日期和模型查看 Token 用量的看板、用泳道图浏览 Git 提交历史的 Git Commit Tree，以及回看一次对话模型轨迹的 Session Trajectory；也有偏生活和创作的，比如每天记心情、抽灵感卡的心屿，和让 Agent 新建、修改交互式图解的 Anatomy 画廊。</p>
+<p>“从早期的工作流，到 RAG、Agentic Search 以及在 MiniMax 的实践的启发下，我发现，比起酷炫的 Agent，专业工作更需要一个让 Agent 与人深度协作、高度内聚的原生环境。之前，作为金融行业的分析师，我的多数时间都花在零散的信息整理上，现在用 Mini App 把他们融入到我的工作台，我可以更加专注于思考和判断，把信息的整理和分析推演完全交给 Mini App。”</p>
+<p>—— MiniMax 产品经理</p>
+<p>安全上，账号凭证由宿主保管，插件和页面都拿不到；Connector 和 Agent 权限必须在清单里声明才能使用；服务端口只对 Mini App 自己的页面和 Agent 开放。页面想把内容交给 Agent 时，内容先进入你的输入框，由你确认、修改后再发送。 Mini App 的代码以你的身份在本机运行，请只安装来源可信的包 。</p>
+<h3>开始使用</h3>
+<p>Mini App 现已在 MiniMax Code 桌面端（macOS / Windows）的本地会话中可用。</p>
+<p>你可以从插件市场安装现成的 Mini App，也可以在聊天里描述需求，让 Agent 当场做一个，用一段时间后再让它按你的习惯改。</p>
+<p>开始构建：</p>
+<p>下载 MiniMax Code：</p>
+<ul>
+<li>国内 https://agent.minimax.cn/download</li>
+<li>海外 https://agent.minimax.io/download</li>
+</ul>
+<p>阅读快速上手，用 /miniapp-creator 做出第一个 Mini App： https://agent.minimax.cn/docs/miniapp/authors/quickstart</p>
+<h3>开放的社区</h3>
+<p>MiniMax Bot 的源码和社区作品都放在开源仓库 MiniMax-Code-MiniApps 里。做了好用的 Mini App，欢迎提 Pull Request 分享出来。</p>
+<p>需要 Mini App 还没有的运行时能力，可以到开源社区置顶的 能力许愿单 留言。</p>]]></content:encoded>
+      <category>MiniMax</category>
+      <category>技术博客</category>
+    </item>
+    <item>
       <title>MiniMax M3.1 Flash：重新定义 Agent 的性能与成本</title>
       <link>https://www.minimax.cn/blog/minimax-m31f</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m31f</guid>
@@ -758,6 +727,208 @@
 <p>API 调用： https://platform.minimax.cn/docs/pricing/overview</p>
 <p>Flash 是我们对效率与能力平衡的持续探索，而追求智能上限的 Pro 版本也会在稍后与大家见面。</p>
 <p>Intelligence with Everyone.</p>]]></content:encoded>
+      <category>MiniMax</category>
+      <category>技术博客</category>
+    </item>
+    <item>
+      <title>MiniMax Music 3.0：新一代开放权重、生产级全能音乐模型</title>
+      <link>https://www.minimax.cn/blog/minimax-music-3-0-cn</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-music-3-0-cn</guid>
+      <pubDate>Thu, 13 Aug 2026 13:33:59 GMT</pubDate>
+      <description>今天，我们正式推出新一代音乐生成模型 MiniMax Music 3.0。只需提供一个创意想法和可选的歌词，模型即可在一次生成中完成作曲、编曲、演唱与制作，创作出一首完整的歌曲。</description>
+      <content:encoded><![CDATA[<p>今天，我们正式推出新一代音乐生成模型 MiniMax Music 3.0。只需提供一个创意想法和可选的歌词，模型即可在一次生成中完成作曲、编曲、演唱与制作，创作出一首完整的歌曲。</p>
+<p>Music 3.0 专注于音乐创作中最难以被简单提示词概括的部分：真正理解创作者的表达意图，在最长 5 分钟的完整歌曲中持续贯彻这一意图，以清晰且富有真实质感的方式呈现乐器，并让生成的人声更像真实演唱，而不是机器合成。</p>
+<p>为此，我们从音乐描述、语言模型到声音渲染重新设计了整条生成链路：用细粒度时序描述呈现情绪、配器与演唱的发展，以全局—局部协作的 Hybrid-LM 兼顾长程结构和声学细节，再通过多层 RVQ、Hidden States 融合与 Flow-Matching/Flow-VAE 提升最终声音的保真度。由此带来三项核心升级：更准确地理解创作意图、更完整且富于变化的编曲，以及更清晰、更自然的声音表现。</p>
+<h3>Music 3.0 的技术路线</h3>
+<p>Music 3.0 由三个相互衔接的核心组件组成：Tokenizer、Hybrid-LM 与 Synthesis。它们分别解决音乐信息如何被表示、长程结构与局部细节如何被建模，以及声音如何被高保真还原。全部工作流如图：</p>
+<p>MiniMax Music 3.0 technical architecture</p>
+<h3>多层 RVQ：分离核心结构与声学细节</h3>
+<p>八层 RVQ 将音乐信息分级表达：第一层聚焦核心语义和结构，后七层逐步补足声学残差。分阶段训练让第一层先建立稳定的信息骨架，再由完整码本共同学习精细声音。这一设计既为长序列预测提供更稳定的离散表示，也避免让单层 token 同时承担过多结构与音质信息。</p>
+<h3>Hybrid-LM：全局结构与局部声学协同建模</h3>
+<p>8B Global LLM 基于 Qwen3.5-8B 初始化，负责语义 token 的逐帧预测和全局上下文；随机初始化的 0.6B Local LLM 则负责帧内声学 token 的深度轴预测。训练分为全局对齐和联合训练两个阶段：先建立 Global LLM 对音乐语义的预测能力，再对全局与局部模型进行全参数联合训练。通过分层协作，模型能够同时处理完整歌曲的结构稳定性和每一帧中的声学细节。</p>
+<h3>Hidden State Fusion：从离散预测走向连续声音渲染</h3>
+<p>传统方案通常将离散声学 token 直接送入解码器。Music 3.0 则融合 Global LLM 与 Local LLM 的连续 Hidden States，并将其作为 2.4B Flow-Matching 模块的条件输入，随后由 123M Flow-VAE 完成音频解码。完整链路为：</p>
+<p>LLM 融合特征 → Flow-Matching → VAE Hidden States → Flow-VAE Decoder → 最终音频</p>
+<p>这一设计让语言模型负责的结构理解与声学模型负责的声音还原通过连续表征直接连接，在保持长程一致性的同时，进一步提升发音准确性、乐器连贯性以及细节保真度。</p>
+<p>用户prompt</p>
+<p>歌词</p>
+<p>Demo</p>
+<p>Classic Shanghai jazz / soul with gentle lo-fi warmth. Tender, nostalgic verses unfold into a softly radiant chorus, led by an intimate female vocal with restrained phrasing, supported by mellow piano, upright bass, brushed drums, warm brass accents, and a vintage room-like mix.</p>
+<p>[Verse 1]</p>
+<p>信封带着阳光味，</p>
+<p>角边微卷，像在笑。</p>
+<p>我拆得慢，怕太快，</p>
+<p>把好梦抖落了。</p>
+<p>[Verse 2]</p>
+<p>字迹软得像云絮，</p>
+<p>写：“近来可安好？”</p>
+<p>没大事，没长句，</p>
+<p>却让我眼眶忽地潮。</p>
+<p>[Chorus]</p>
+<p>信里有晴，</p>
+<p>落在掌心不响。</p>
+<p>可整日房间，</p>
+<p>都亮得像在唱。</p>
+<p>我不藏它，不裱它，</p>
+<p>只轻轻，</p>
+<p>压在茶杯下——</p>
+<p>让暖，慢慢，</p>
+<p>泡进日子的茶。</p>
+<p>[Verse 3]</p>
+<p>窗外雨还在下，</p>
+<p>可我心里晴了。</p>
+<p>因你记得问一句，</p>
+<p>“花开了吗？”</p>
+<p>[Chorus]</p>
+<p>信里有晴，</p>
+<p>不炫，不嚷，不张。</p>
+<p>却让我——</p>
+<p>把昨日的灰，</p>
+<p>折成纸船，</p>
+<p>放向有你的光。</p>
+<p>[Bridge]</p>
+<p>[Final Chorus]</p>
+<p>信里有晴，</p>
+<p>是我小小的天。</p>
+<p>若世界偶有寒霜，</p>
+<p>我就读一遍——</p>
+<p>那句“安好”，</p>
+<p>如何，</p>
+<p>把我的心，</p>
+<p>轻轻，</p>
+<p>哄成春天。</p>
+<p>[Outro]</p>
+<p>信旧了，</p>
+<p>字淡了，</p>
+<p>可晴……</p>
+<p>还在。</p>
+<p>Futuristic melodic EDM / progressive house. Reflective verses about memory and digital identity build into an uplifting, hook-driven chorus, with an emotive lead vocal, bright layered synths, pulsing bass, crisp four-on-the-floor drums, subtle glitch textures, and a wide polished festival mix.</p>
+<p>[Verse 1]</p>
+<p>Upload my heart to the cloud tonight</p>
+<p>Save every spark of neon light</p>
+<p>If this body starts to fade away</p>
+<p>Let my code keep dancing in the data stream</p>
+<p>Stay</p>
+<p>[Chorus]</p>
+<p>Cloud copy of me</p>
+<p>Living on when these bones finally break free</p>
+<p>Every joke, every scar</p>
+<p>Every cheap memory we made</p>
+<p>Save it, save it</p>
+<p>Cloud copy of me</p>
+<p>If the screen goes dark, I’m still in the machine</p>
+<p>Every glitch, every dream</p>
+<p>Every version you ever did see</p>
+<p>Save it, save it</p>
+<p>[Verse 2]</p>
+<p>Tag every laugh in a secret folder</p>
+<p>Archive the nights we outran the thunder</p>
+<p>If the wiring turns to rust and gray</p>
+<p>Hit restore… press replay</p>
+<p>[Chorus]</p>
+<p>Cloud copy of me</p>
+<p>Living on when these bones finally break free</p>
+<p>Every joke, every scar</p>
+<p>Every cheap memory we made</p>
+<p>Save it, save it</p>
+<p>Cloud copy of me</p>
+<p>If the screen goes dark, I’m still in the machine</p>
+<p>Every glitch, every dream</p>
+<p>Every version you ever did see</p>
+<p>Save it, save it (oh)</p>
+<p>[Bridge]</p>
+<p>Even the crashes, the late-night confessions</p>
+<p>The parts of me I never learned to mention</p>
+<p>Don’t let the silence swallow me whole</p>
+<p>Keep a ghost in the glow…</p>
+<p>So I never go</p>
+<p>[Final Chorus]</p>
+<p>Cloud copy of me</p>
+<p>Still laughing somewhere in the binary</p>
+<p>Every joke, every scar</p>
+<p>Every moment you saved for me</p>
+<p>Save it, save it</p>
+<p>Cloud copy of me</p>
+<p>When the lights go out, I’ll still be in the machine</p>
+<p>Dancing in the code that you still believe</p>
+<p>Save it…</p>
+<p>Save me</p>
+<p>Progressive house / EDM, 126 BPM, B-flat major. Reflective and nostalgic verses rise into a cathartic, euphoric chorus, with a smooth breathy male tenor, pulsing side-chained synths, punchy club bass, crisp drums, and wide hall reverb.</p>
+<p>[Verse 1]</p>
+<p>I wish I’d called you back that night</p>
+<p>Not stared so long at my own pride</p>
+<p>I wish I’d said what scared me most</p>
+<p>Instead of turning into smoke</p>
+<p>[Chorus]</p>
+<p>I wish you were here</p>
+<p>Right now</p>
+<p>Right here</p>
+<p>Laughing at my bad ideas</p>
+<p>Spilling secrets in my ear</p>
+<p>I wish you were here</p>
+<p>Right now</p>
+<p>This year</p>
+<p>Every little thing I do</p>
+<p>Keeps circling back to you</p>
+<p>[Verse 2]</p>
+<p>I wish I’d learned to let things go</p>
+<p>To lose an argument</p>
+<p>Not you though</p>
+<p>I wish I’d held you in that storm</p>
+<p>Not tried to tough it out alone</p>
+<p>[Chorus]</p>
+<p>I wish you were here</p>
+<p>Right now</p>
+<p>Right here</p>
+<p>Laughing at my bad ideas</p>
+<p>Spilling secrets in my ear</p>
+<p>I wish you were here</p>
+<p>Right now</p>
+<p>This year</p>
+<p>Every little thing I do</p>
+<p>Keeps circling back to you</p>
+<p>[Bridge]</p>
+<p>I wish on traffic lights</p>
+<p>On receipts and license plates</p>
+<p>On every almost-kind-of sign</p>
+<p>That says it’s not too late</p>
+<p>[Chorus]</p>
+<p>I wish you were here</p>
+<p>Right now</p>
+<p>Right here</p>
+<p>Tracing circles on my sleeve</p>
+<p>Saying what you really mean</p>
+<p>I wish you were here</p>
+<p>Right now</p>
+<p>This year</p>
+<p>Every little thing I do</p>
+<p>Keeps circling back to you</p>
+<p>Bright power pop / pop rock, 112 BPM, E-flat major. Nostalgic, bittersweet verses burst into cathartic choruses, led by a clear female mezzo-soprano with soaring octave hooks, punchy drums, wide layered guitars, subtle synths, and a polished modern mix.</p>
+<p>(Verse 1)</p>
+<p>We were the kind who never stayed in one place,</p>
+<p>Running through the city with the wind in our face.</p>
+<p>Trading every secret like a currency of trust,</p>
+<p>Didn’t know the moment when it started turning dust.</p>
+<p>(Pre-Chorus)</p>
+<p>I still scroll back just to see your name,</p>
+<p>But the messages feel like another game.</p>
+<p>(Chorus)</p>
+<p>Forever friends – we promised it one day,</p>
+<p>And we haven’t seen each other since the following day.</p>
+<p>Guess forever’s quicker than we thought it’d be,</p>
+<p>Faded like a sticker on a teenage diary.</p>
+<p>Yeah, we said we’d never change… but life got in the way.</p>
+<p>(Verse 2)</p>
+<p>Now you’re a highlight in a story I outgrew,</p>
+<p>A blurry little moment in a world that was new.</p>
+<p>Funny how the rhythm doesn’t hit the same beat,</p>
+<p>When the people that you dance with walk off down another street.</p>
+<p>(Pre-Chorus)</p>
+<p>I could call you up, but what would I say?</p>
+<p>“Hey, remember us?”—it feels too far away.</p>
+<p>(Chorus)</p>
+<p>Forever friends – we promised it one day,</p>
+<p>And we hav…</p>]]></content:encoded>
       <category>MiniMax</category>
       <category>技术博客</category>
     </item>
