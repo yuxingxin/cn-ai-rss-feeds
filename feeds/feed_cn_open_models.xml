@@ -62,6 +62,17 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：SafeRobo</title>
+      <link>https://github.com/inclusionAI/SafeRobo</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/SafeRobo</guid>
+      <pubDate>Thu, 17 Dec 2026 09:48:20 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/SafeRobo。</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/SafeRobo">inclusionAI/SafeRobo</a>。</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
+    </item>
+    <item>
       <title>[智源研究院 BAAI] 开源模型发布：Tac-vla</title>
       <link>https://huggingface.co/BAAI/Tac-vla</link>
       <guid isPermaLink="true">https://huggingface.co/BAAI/Tac-vla</guid>
@@ -109,6 +120,72 @@
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
       <category>GitHub</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：finerich_8B</title>
+      <link>https://huggingface.co/inclusionAI/finerich_8B</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/finerich_8B</guid>
+      <pubDate>Thu, 17 Dec 2026 05:59:38 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 finerich_8B（含 3 个同系列版本）。FineRich-8B &lt;p align=&quot;center&quot; 📄 &lt;a href=&quot;https://arxiv.org/abs/2612.11339&quot; Paper&lt;/a · 🏠 &lt;a href=&quot;https://github.com/inclusionAI/FineRich&quot; Project&lt;/a · 🤗 &lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/finerich&quot; FRBench&lt;/a &lt;/p ✨ Model Summary FineRich-8B is a vision-language model for reading text-rich images. It can read a small label in a chart, locate the line that supports an answer, or reconstruct a…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/finerich_8B</code>。</p>
+<p>同系列同步发布：<a href="https://huggingface.co/inclusionAI/finerich_4B">finerich_4B</a>、<a href="https://huggingface.co/inclusionAI/finerich_27B">finerich_27B</a></p>
+<h2>FineRich-8B</h2>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>📄 &lt;a href=&quot;https://arxiv.org/abs/2612.11339&quot;&gt;Paper&lt;/a&gt; · 🏠 &lt;a href=&quot;https://github.com/inclusionAI/FineRich&quot;&gt;Project&lt;/a&gt; · 🤗 &lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/finerich&quot;&gt;FRBench&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<h2>✨ Model Summary</h2>
+<p><strong>FineRich-8B</strong> is a vision-language model for reading text-rich images. It can read a small label in a chart, locate the line that supports an answer, or reconstruct a table from a document. It works with documents, infographics, charts, tables, slides, and webpages.</p>
+<h2>⚙️ Method and Data</h2>
+<p>FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location.</p>
+<p>The <a href="https://arxiv.org/abs/2612.11339">paper</a> describes two training stages. In prefix-guided region-to-image self-distillation, a frozen teacher sees a crop while the student sees the full image. Multi-task GRPO then uses task-specific rewards for reading, locating, and parsing evidence.</p>
+<p><a href="https://huggingface.co/datasets/inclusionAI/finerich">FRBench</a> is the evaluation benchmark. Its 2,190 examples cover all 90 combinations of six image types, five tasks, and three levels of detail.</p>
+<h2>📊 Performance in the FineRich Paper</h2>
+<p><a href="https://raw.githubusercontent.com/inclusionAI/FineRich/main/assets/results.png">![FRBench results from the FineRich paper</a>](https://github.com/inclusionAI/FineRich/blob/main/assets/results.png)</p>
+<h2>🚀 Quickstart</h2>
+<p>Install PyTorch for your accelerator, then install the inference dependencies.</p>
+<p>```bash</p>
+<p>python -m pip install &quot;transformers&gt;=5.2.0,&lt;6&quot; accelerate pillow</p>
+<p>```</p>
+<p>Save a document image as <code>page.png</code> and run the following example. Replace the question with one that fits your document.</p>
+<p>```python</p>
+<p>import torch</p>
+<p>from PIL import Image</p>
+<p>from transformers import AutoProcessor, Qwen3VLForConditionalGeneration</p>
+<p>model_id = &quot;inclusionAI/finerich_8B&quot;</p>
+<p>processor = AutoProcessor.from_pretrained(model_id)</p>
+<p>model = Qwen3VLForConditionalGeneration.from_pretrained(</p>
+<p>model_id, dtype=torch.bfloat16, device_map=&quot;auto&quot;</p>
+<p>).eval()</p>
+<p>image = Image.open(&quot;page.png&quot;).convert(&quot;RGB&quot;)</p>
+<p>messages = [</p>
+<p>{</p>
+<p>&quot;role&quot;: &quot;user&quot;,</p>
+<p>&quot;content&quot;: [</p>
+<p>{&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: image},</p>
+<p>{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is the invoice number? Return only the number.&quot;},</p>
+<p>],</p>
+<p>}</p>
+<p>]</p>
+<p>inputs = processor.apply_chat_template(</p>
+<p>messages,</p>
+<p>tokenize=True,</p>
+<p>add_generation_prompt=True,</p>
+<p>return_dict=True,</p>
+<p>return_tensors=&quot;pt&quot;,</p>
+<p>).to(model.device)</p>
+<p>with torch.inference_mode():</p>
+<p>ids = model.generate(**inputs, max_new_tokens=256, do_sample=False)</p>
+<p>reply = ids[:, inputs[&quot;input_ids&quot;].shape[1]:]</p>
+<p>print(processor.batch_decode(reply, skip_special_tokens=True)[0])</p>
+<p>```</p>
+<p>For longer outputs such as tables, increase <code>max_new_tokens</code>. The example uses greedy decoding for a short answer. For benchmark evaluation, follow the <a href="https://github.com/inclusionAI/FineRich#-quick-start">FRBench evaluation instructions</a>.</p>
+<h3>Example prompts</h3>
+<p>| Task | Input | Prompt |</p>
+<p>|---|---|---|</p>
+<p>| Understanding | Chart | Which month had the largest increase</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
     </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：GroovaScore</title>
@@ -1003,64 +1080,6 @@
       <category>GitHub</category>
     </item>
     <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：SingVL_S1_27B</title>
-      <link>https://huggingface.co/inclusionAI/SingVL_S1_27B</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/SingVL_S1_27B</guid>
-      <pubDate>Tue, 01 Dec 2026 02:35:56 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 SingVL_S1_27B。Sing VL S1 27B Sing VL S1 27B is a multimodal decision model built on Qwen3.5-27B. It answers named questions over text or JSON and up to four images. Each question is encoded as a complete prompt. The model scores the candidate labels at the last input position using bidirectional full attention and causal Gated DeltaNet GDN . - Choice selects an option and returns a probability for each candidate. - Noul returns the…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/SingVL_S1_27B</code>。</p>
-<h2>Sing VL S1 27B</h2>
-<p>Sing VL S1 27B is a multimodal decision model built on Qwen3.5-27B. It answers named questions over text or JSON and up to four images. Each question is encoded as a complete prompt. The model scores the candidate labels at the last input position using bidirectional full attention and causal Gated DeltaNet (GDN).</p>
-<ul>
-<li><strong>Choice</strong> selects an option and returns a probability for each candidate.</li>
-<li><strong>Noul</strong> returns the probability that a yes/no proposition is true.</li>
-<li><strong>Score</strong> rates the input against 2–10 levels ordered from low to high and returns the probability of each level and the expected zero-based level.</li>
-</ul>
-<h2>Public Decision Index 0.3</h2>
-<p>| Panel | Public index | Successful requests | Official scorer output |</p>
-<p>| --- | ---: | ---: | --- |</p>
-<p>| <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188/runs/text">Text</a> | <strong>75.76</strong> | 140,178 / 140,178 | <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/ced7ce0232967486f5fb47061e25158c186dc188/runs/text/scores.json">scores.json</a> |</p>
-<p>| <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/tree/ced7ce0232967486f5fb47061e25158c186dc188/runs/vision">Vision</a> | <strong>84.3352</strong> | 12,210 / 12,210 | <a href="https://huggingface.co/datasets/echoxvf/SingVL_S1_27B-DI-results/blob/ced7ce0232967486f5fb47061e25158c186dc188/runs/vision/vision-scores.json">vision-scores.json</a> |</p>
-<p>The public Text run used Scheme1 v2 on 16 PPU-ZW810E workers with PyTorch 2.9.0 and Transformers 5.2.0, one forward pass per question, temperature 1 and the original candidate order. The native predictor batches independent questions within each request by default.</p>
-<p>The public Vision run used the native predictor on eight PPU-ZW810E workers with PyTorch 2.10.0, Transformers 5.13.1 and flash-linear-attention 0.5.2. Each device handled one request at a time with a cap of 1,638,400 pixels per image.</p>
-<p>See the [reproduction guide](inference/DECISION_INDEX.md) for installation, inference settings, latency and commands.</p>
-<p>&lt;details&gt;</p>
-<p>&lt;summary&gt;Per-benchmark results&lt;/summary&gt;</p>
-<h3>Vision (11 benchmarks)</h3>
-<p>| Benchmark | Accuracy | Skill |</p>
-<p>| --- | ---: | ---: |</p>
-<p>| CV-Bench | 90.48 | 84.30 |</p>
-<p>| BLINK | 88.66 | 82.44 |</p>
-<p>| RealWorldQA | 87.27 | 79.19 |</p>
-<p>| CharXiv | 88.16 | 84.21 |</p>
-<p>| InfographicVQA | 99.59 | 99.45 |</p>
-<p>| Mind2Web | 95.79 | 94.38 |</p>
-<p>| Winoground | 95.50 | 91.00 |</p>
-<p>| KIE (CORD+FUNSD) | 96.55 | 94.32 |</p>
-<p>| Moderation (Hateful Memes) | 85.49 | 70.98 |</p>
-<p>| R-Bench-M | 63.61 | 56.32 |</p>
-<p>| MMMU-Pro vision | 61.04 | 55.32 |</p>
-<h3>Text (43 benchmarks)</h3>
-<p>| Benchmark | Original metric | Raw | Skill |</p>
-<p>| --- | --- | ---: | ---: |</p>
-<p>| BFCL | case exact accuracy | 97.70 | 96.89 |</p>
-<p>| ToolRet | nDCG@10 | 73.14 | 68.98 |</p>
-<p>| API-Bank | accuracy | 86.42 | 86.16 |</p>
-<p>| BANKING77 | macro-F1 | 94.09 | 94.01 |</p>
-<p>| CLINC150+OOS | macro-F1 | 97.71 | 97.70 |</p>
-<p>| RouterBench † | selected quality (quality objective) | 79.67 | 52.33 |</p>
-<p>| Home appliance simulator | case exact accuracy | 94.32 | 94.32 |</p>
-<p>| SGD/SGD-X † | macro-F1 | 71.42 | 52.45 |</p>
-<p>| ContractNLI | macro-F1 | 87.09 | 81.33 |</p>
-<p>| ANLI | macro-F1 | 82.79 | 74.22 |</p>
-<p>| BPoMP | accuracy | 99.31 | 98.61 |</p>
-<p>| Humicroedit | accuracy | 69.56 | 39.12 |</p>
-<p>| POP909-CL | ac</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
       <title>[腾讯混元] 开源项目：InfraDev</title>
       <link>https://github.com/Tencent-Hunyuan/InfraDev</link>
       <guid isPermaLink="true">https://github.com/Tencent-Hunyuan/InfraDev</guid>
@@ -1336,56 +1355,6 @@
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[书生 InternLM] 开源模型发布：Sage-Med-Preview</title>
-      <link>https://huggingface.co/internlm/Sage-Med-Preview</link>
-      <guid isPermaLink="true">https://huggingface.co/internlm/Sage-Med-Preview</guid>
-      <pubDate>Fri, 27 Nov 2026 04:41:40 GMT</pubDate>
-      <description>书生 InternLM 在 Hugging Face 开源发布 Sage-Med-Preview。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/sage-med-logo.svg&quot; alt=&quot;Sage-Med&quot; width=&quot;420&quot; &lt;/p &lt;h1 align=&quot;center&quot; Sage-Med-Preview&lt;/h1 &lt;p align=&quot;center&quot; &lt;b Scaling Medical Multimodal Intelligence&lt;/b &lt;br Sage-Med Team · Shanghai Artificial Intelligence Laboratory &lt;/p &lt;p align=&quot;center&quot; 🌐 &lt;a href=&quot;https://sage-med-preview.github.io/&quot; Website&lt;/a | 📄 &lt;a href=&quot;https://arxiv.org/abs/2611.34575&quot; Paper&lt;/a | 💻 &lt;a href=&quot;https://github.…</description>
-      <content:encoded><![CDATA[<p><strong>书生 InternLM</strong> 在 Hugging Face 发布了开源模型 <code>internlm/Sage-Med-Preview</code>。</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;assets/sage-med-logo.svg&quot; alt=&quot;Sage-Med&quot; width=&quot;420&quot;&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;Sage-Med-Preview&lt;/h1&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;b&gt;Scaling Medical Multimodal Intelligence&lt;/b&gt;&lt;br&gt;</p>
-<p>Sage-Med Team · Shanghai Artificial Intelligence Laboratory</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>🌐 &lt;a href=&quot;https://sage-med-preview.github.io/&quot;&gt;Website&lt;/a&gt; &amp;nbsp; | &amp;nbsp;</p>
-<p>📄 &lt;a href=&quot;https://arxiv.org/abs/2611.34575&quot;&gt;Paper&lt;/a&gt; &amp;nbsp; | &amp;nbsp;</p>
-<p>💻 &lt;a href=&quot;https://github.com/Sage-Med/Sage-Med-Preview&quot;&gt;GitHub&lt;/a&gt; &amp;nbsp; | &amp;nbsp;</p>
-<p>🏆 &lt;a href=&quot;https://sage-med-preview.github.io/leaderboard.html&quot;&gt;Leaderboard&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<h2>Introduction</h2>
-<p><strong>Sage-Med-Preview</strong> is a medical multimodal model developed by the <strong>Shanghai Artificial Intelligence Laboratory</strong>, built on <strong>Intern-S2-Preview</strong> with <strong>35B total and 3B active parameters</strong>. It brings medical knowledge, image understanding, report generation and visual grounding into one model.</p>
-<h2>Highlights</h2>
-<ul>
-<li><strong>Scaling medical multimodal intelligence.</strong> A systematic exploration at hundred-million-record scale, using curated pools totaling approximately <strong>164M records and 226B tokens</strong>. Training combines continual pretraining, task-oriented mid-training, three-stage supervised fine-tuning (SFT), and difficulty-adaptive reinforcement learning (RL) with task-specific rewards and reference replay.</li>
-<li><strong>Strong performance with only 3B active parameters.</strong> With <strong>35B total parameters</strong>, Sage-Med-Preview averages <strong>58.26</strong> across <strong>31 public medical multimodal benchmarks</strong>. This exceeds Hulu-Med-235B-A22B (<strong>50.99</strong>), Intern-S2-Preview (<strong>52.24</strong>), GPT-5.4 (<strong>52.78</strong>) and Claude-Opus-4.6 (<strong>49.18</strong>).</li>
-<li><strong>Strong medical understanding and report generation.</strong> Sage-Med-Preview outperforms GPT-6.2-Sol on comprehensive multimodal understanding (<strong>80.05 vs 76.81</strong>), MIMIC-CXR report generation (<strong>33.37 vs 30.31 ROUGE-L</strong>), and MedFrameQA (<strong>65.52 vs 62.78 accuracy</strong>).</li>
-<li><strong>Broad evaluation and clinical transfer.</strong> <strong>238 clinical tasks · 74 benchmarks · 40+ modalities · 77 comparison models</strong>, including private benchmarks from <strong>14 hospitals and institutions</strong>. Across 11 scores from nine held-out private understanding tasks, Sage-Med-Preview ranks first with <strong>57.72</strong>, ahead of runner-up GPT-6.2-Sol (<strong>51.24</strong>).</li>
-</ul>
-<h2>Inference with vLLM</h2>
-<h3>Environment preparation</h3>
-<p>This setup was tested on a single NVIDIA H200 with BF16 and a 32,768-token context. Use an x86-64 Linux host with a CUDA 12.9-compatible NVIDIA driver. The [environment file](requirements-h200.txt) pins the CUDA 12.9 builds of vLLM and PyTorch.</p>
-<p>```bash</p>
-<p>pip install uv</p>
-<p>uv venv --python 3.12 ~/.venvs/sage-med-vllm</p>
-<p>source ~/.venvs/sage-med-vllm/bin/activate</p>
-<p>curl -fsSL https://huggingface.co/internlm/Sage-Med-Preview/resolve/main/requirements-h200.txt -o requirements-h200.txt</p>
-<p>uv pip install --torch-backend=cu129 -r requirements-h200.txt</p>
-<p>vllm download-kernels</p>
-<p>```</p>
-<h3>Run inference</h3>
-<h4>Server</h4>
-<p>The first launch downloads about 131 GiB of model files from <a href="https://huggingface.co/internlm/Sage-Med-Preview">Hugging Face</a>. Set <code>MODEL_PATH</code> to a local directory containing <code>config.json</code> and the weight shards to serve an existing copy.</p>
-<p>```bash</p>
-<p>MODEL_PATH=&quot;${MODEL_PATH:-internl</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>书生 InternLM</category>
-      <category>Hugging Face</category>
     </item>
   </channel>
 </rss>
