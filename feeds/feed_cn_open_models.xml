@@ -5,8 +5,51 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:33:38 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 03:05:57 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LingSante-Pulse-RefineICL-2</title>
+      <link>https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2</guid>
+      <pubDate>Tue, 22 Dec 2026 03:05:57 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 LingSante-Pulse-RefineICL-2。RefineICL-2 · Thinking in Two Spaces RefineICL-2 is a general-purpose tabular foundation model for classification and regression . Give it a table of labeled examples and it predicts class probabilities or continuous values for new rows. The Thinking System adapts features and combines predictions using training data. The native Model uses the same frozen checkpoint with thinking=False . Thinking is enabled by…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/LingSante-Pulse-RefineICL-2</code>。</p>
+<h2>RefineICL-2 · Thinking in Two Spaces</h2>
+<p>RefineICL-2 is a <strong>general-purpose tabular foundation model for classification and regression</strong>. Give it a table of labeled examples and it predicts class probabilities or continuous values for new rows. The <strong>Thinking System</strong> adapts features and combines predictions using training data. The <strong>native Model</strong> uses the same frozen checkpoint with <code>thinking=False</code>. Thinking is enabled by default.</p>
+<p>[<strong>Run TabArena</strong>](benchmarks/tabarena/README.md) · [<strong>Run BeyondArena</strong>](benchmarks/beyondarena/README.md) · [<strong>Results CSV</strong>](benchmarks/results.csv) · [Python quick start](#quick-start) · [Technical report](refineicl-2-technical-report.pdf)</p>
+<h2>Benchmark evaluation</h2>
+<p>For upstream integration, [install the unified package and register the four Thinking entries](integrations/tabarena/README.md). For the reported scores, use the pinned launchers below.</p>
+<p>Both benchmarks take tables directly. The examples below run Thinking classification. Choose a code from the table for a different task or mode and use a separate work directory for each entry.</p>
+<p>| Guide | Thinking classification / regression | Native classification / regression | Lite splits (C / R) | Leaderboard splits (C / R) |</p>
+<p>|---|---|---|---:|---:|</p>
+<p>| [TabArena](benchmarks/tabarena/README.md) | <code>tcs</code> / <code>trs</code> | <code>tcm</code> / <code>trm</code> | 38 / 13 | full 594 / 222 |</p>
+<p>| [BeyondArena](benchmarks/beyondarena/README.md) | <code>bcs</code> / <code>brs</code> | <code>bcm</code> / <code>brm</code> | 98 / 44 | core2k 1446 / 554 |</p>
+<p>Run from the repository root with both checkpoints, Linux, Python 3.12, uv, a CUDA 12.8 compatible driver and official data access. Check the linked guide for resources, especially temporary storage for BeyondArena regression. Adjust GPU and CPU IDs to your allocation.</p>
+<h3>TabArena</h3>
+<p>```bash</p>
+<p>export CUDA_VISIBLE_DEVICES=0 CPUSET=0,1</p>
+<p>ta=$(mktemp -d)</p>
+<p>bash benchmarks/tabarena/evaluate.sh tcs lite &quot;$ta&quot;</p>
+<p>```</p>
+<p>Open <strong><code>$ta/comparison/tcs_lite/upstream.csv</code></strong> for Lite Elo and rank. [Continue to full](benchmarks/tabarena/README.md#run-the-full-grid) with <code>bash benchmarks/tabarena/evaluate.sh tcs full &quot;$ta&quot;</code>.</p>
+<h3>BeyondArena</h3>
+<p>```bash</p>
+<p>export CUDA_VISIBLE_DEVICES=0 CPUSET=0,1</p>
+<p>ba=$(mktemp -d)</p>
+<p>bash benchmarks/beyondarena/evaluate.sh bcs core2k &quot;$ba&quot;</p>
+<p>```</p>
+<p>Open <strong><code>$ba/comparison/bcs/upstream.csv</code></strong> for core2k Elo and rank. For a shorter first pass, [start with Lite](benchmarks/beyondarena/README.md#run-lite) and reuse those splits for core2k. The [parallel instructions](benchmarks/beyondarena/README.md#parallel-evaluation) cover distributing large runs across GPUs.</p>
+<h2>Results</h2>
+<p>We evaluated Native and Thinking separately on the same reference pool using <a href="https://github.com/autogluon/tabarena/tree/b43f4990856110825842ad238f8f0274f456ef21">TabArena b43f499</a>. Each local leaderboard includes one RefineICL-2 entry.</p>
+<p>[All 16 results (CSV)](benchmarks/results.csv) · [Protocols and budgets](benchmarks/README.md#compare-results) · [Evaluation notes](#evaluation-notes)</p>
+<p>| Benchmark | Task | Splits | Native Elo | Native rank | Thinking Elo | Thinking rank |</p>
+<p>|---|---|---:|---:|---:|---:|---:|</p>
+<p>| TabArena full | Classification | 594 | 1942.1 | 6/128 | <strong>1999.5</strong> | 2/128 |</p>
+<p>| TabArena full | Regression | 222 | 2329.6 | 7/125 | **2</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[智源研究院 BAAI] 开源模型发布：Innata-0-Hand</title>
       <link>https://huggingface.co/BAAI/Innata-0-Hand</link>
@@ -966,76 +1009,6 @@
       <category>国内开源模型</category>
       <category>书生 InternLM</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Qwen3.8-27B-UBTree</title>
-      <link>https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree</guid>
-      <pubDate>Tue, 01 Dec 2026 11:35:57 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Qwen3.8-27B-UBTree。Qwen3.8-27B-UBTree-B16 Website https://www.inclusion-ai.org/ubtree · Paper https://www.inclusion-ai.org/ubtree/UBTree.pdf · Code https://github.com/inclusionAI/ubtree · Target model https://huggingface.co/Qwen/Qwen3.8-27B Qwen3.8-27B-UBTree-B16 accelerates Qwen3.8-27B https://huggingface.co/Qwen/Qwen3.8-27B with a five-layer parallel draft network and a trainable bigram selector. The draft produces candidate tokens,…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Qwen3.8-27B-UBTree</code>。</p>
-<h2>Qwen3.8-27B-UBTree-B16</h2>
-<p><a href="https://www.inclusion-ai.org/ubtree">Website</a> · <a href="https://www.inclusion-ai.org/ubtree/UBTree.pdf">Paper</a> · <a href="https://github.com/inclusionAI/ubtree">Code</a> · <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Target model</a></p>
-<p><strong>Qwen3.8-27B-UBTree-B16</strong> accelerates <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a></p>
-<p>with a five-layer parallel draft network and a trainable bigram selector.</p>
-<p>The draft produces candidate tokens, the selector connects them into a tree,</p>
-<p>and Qwen3.8-27B checks the proposed continuations.</p>
-<p>Load this checkpoint together with its target model, which supplies the</p>
-<p>tokenizer, token embeddings, and language-model head. The draft alone does</p>
-<p>not provide a text-generation service. This model card covers text inference.</p>
-<h2>How UBTree works</h2>
-<p>![UBTree architecture and training pipeline](assets/ubtree_pipeline.png)</p>
-<p>*UBTree pipeline*</p>
-<p>UBTree uses unigram predictions to propose tokens and bigram scores to choose</p>
-<p>branches:</p>
-<p>1. Predict candidates for several future positions in one parallel draft pass.</p>
-<p>2. Estimate how well neighbouring candidates fit together with the selector.</p>
-<p>3. Assemble a candidate tree up to the requested node budget.</p>
-<p>4. Run target verification and append the accepted tokens to the output.</p>
-<p>The draft backbone starts from DFlash training, then learns jointly with the</p>
-<p>selector. Method details and tree-native supervision are described in the</p>
-<p><a href="https://arxiv.org/abs/2609.39972">paper</a>.</p>
-<h2>Model specifications</h2>
-<p>| Item | Value |</p>
-<p>|---|---|</p>
-<p>| Target model | <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen/Qwen3.8-27B</a> |</p>
-<p>| Draft architecture | <code>Qwen3UBTreeModel</code> |</p>
-<p>| Draft backbone | 5 full-attention Transformer layers |</p>
-<p>| Parameters stored in this checkpoint | 1,841,887,774 (1.842B) |</p>
-<p>| Weight dtype | BF16 |</p>
-<p>| Hidden size | 5,120 |</p>
-<p>| Attention heads / KV heads | 24 / 4 |</p>
-<p>| Target auxiliary feature layers (zero-based) | 5, 19, 33, 47, 61 |</p>
-<p>| Draft block size | 16, including the anchor |</p>
-<p>| Candidate top-k | 64 per draft position |</p>
-<p>| Default verification tree budget | 64 non-root nodes + 1 anchor |</p>
-<p>| Serving tree budget below | 32 nodes, including the anchor |</p>
-<p>| Training | DFlash warm start, followed by joint backbone and selector training |</p>
-<p>The parameter count excludes the embeddings and output head loaded from the</p>
-<p>target.</p>
-<p><strong>B16</strong> specifies the draft block size; the serving tree budget is configured</p>
-<p>separately. The serving profile overrides the checkpoint&#39;s 65-node default</p>
-<p>with a 32-node tree.</p>
-<h2>Serving with SGLang</h2>
-<p>Install the inference component from the <a href="https://github.com/inclusionAI/ubtree">UBTree project</a></p>
-<p>in a dedicated environment:</p>
-<p>```bash</p>
-<p>git clone https://github.com/inclusionAI/ubtree.git</p>
-<p>cd ubtree</p>
-<p>python3.12 -m venv .venv-inference</p>
-<p>source .venv-inference/bin/activate</p>
-<p>python -m pip install --upgrade pip</p>
-<p>python scripts/install.py inference</p>
-<p>```</p>
-<p>Use the bundled SGLang source, pinned to commit</p>
-<p><code>329c30b65946a51c46c60bb197419cbf3c44ecf6</code> of</p>
-<p><a href="https://github.com/AsaHIXx/sglang/tree/xiaoqiu/ubtree_qwen38_recent">`xiaoqiu/ubtree_qwen38_recent`</a>.</p>
-<p>The <a href="https://github.com/inclusionAI/ubtree/blob/main/docs/installation.md">installation guide</a></p>
-<p>lists CUDA, build-tool, and dependency requirements.</p>
-<p>Point the laun</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
     </item>
     <item>
       <title>[腾讯混元] 开源项目：HyBioBench</title>

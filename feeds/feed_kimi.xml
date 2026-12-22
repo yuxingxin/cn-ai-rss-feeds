@@ -5,19 +5,19 @@
     <link>https://www.kimi.com/blog/</link>
     <description>月之暗面（Moonshot AI / Kimi）研究博客、K 系列模型发布与开放平台更新日志。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_kimi.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work</title>
+      <title>Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI</title>
       <link>https://www.kimi.com/en/blog/kimi-k3-2-flash</link>
       <guid isPermaLink="true">https://www.kimi.com/en/blog/kimi-k3-2-flash</guid>
-      <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
-      <description>Meet Kimi K3.2 Flash, a smaller model for everyday work with a 1M context window and native support for image and video inputs.</description>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>Meet Kimi K3.2 Flash, our first Flash model for everyday work. 1M context, native image and video input support. Excels at coding, reasoning, and agentic tasks.</description>
       <content:encoded><![CDATA[<p>Scroll to explore</p>
 <h3>Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work</h3>
 <p>Since the release of Kimi K3, many of you have asked for a faster, more affordable model for everyday use.</p>
 <p>Today, we&#39;re introducing Kimi K3.2 Flash , our first attempt to build a smaller model with a focus on speed and cost efficiency.</p>
-<p>With a 1M context window and native support for image and video inputs , Kimi K3.2 Flash delivers strong performance across coding, reasoning, and agentic tasks. However, within the Kimi model family, K3.1 Pro is still stronger on more demanding tasks, and a performance gap remains between K3.2 Flash and other frontier models.</p>
+<p>With 1M context window and native support for image and video inputs , Kimi K3.2 Flash delivers strong performance across coding, reasoning, and agentic tasks. However, within the Kimi model family, K3.1 Pro is still stronger on more demanding tasks, and a performance gap remains between K3.2 Flash and other frontier models.</p>
 <p>Kimi K3.2 Flash is available today in Kimi Work , Kimi Code , Kimi.com , and the Kimi app (the rollout may take up to 12 hours to reach all users). We&#39;ll roll out API access and open the model weights in the coming weeks. Also, Kimi K3.2 Flash has been adapted and optimized on a variety of chips (including Huawei Ascend 950DT and T-Head Zhenwu M890) to fully leverage their compute capacities to generate tokens efficiently without any loss in model quality.</p>
 <h3>Performance</h3>
 <p>We evaluated K3.2 Flash across coding, agentic, knowledge and reasoning:</p>
