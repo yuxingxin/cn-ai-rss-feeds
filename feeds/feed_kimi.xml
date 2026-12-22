@@ -5,8 +5,59 @@
     <link>https://www.kimi.com/blog/</link>
     <description>月之暗面（Moonshot AI / Kimi）研究博客、K 系列模型发布与开放平台更新日志。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 31 Oct 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_kimi.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work</title>
+      <link>https://www.kimi.com/en/blog/kimi-k3-2-flash</link>
+      <guid isPermaLink="true">https://www.kimi.com/en/blog/kimi-k3-2-flash</guid>
+      <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+      <description>Meet Kimi K3.2 Flash, a smaller model for everyday work with a 1M context window and native support for image and video inputs.</description>
+      <content:encoded><![CDATA[<p>Scroll to explore</p>
+<h3>Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work</h3>
+<p>Since the release of Kimi K3, many of you have asked for a faster, more affordable model for everyday use.</p>
+<p>Today, we&#39;re introducing Kimi K3.2 Flash , our first attempt to build a smaller model with a focus on speed and cost efficiency.</p>
+<p>With a 1M context window and native support for image and video inputs , Kimi K3.2 Flash delivers strong performance across coding, reasoning, and agentic tasks. However, within the Kimi model family, K3.1 Pro is still stronger on more demanding tasks, and a performance gap remains between K3.2 Flash and other frontier models.</p>
+<p>Kimi K3.2 Flash is available today in Kimi Work , Kimi Code , Kimi.com , and the Kimi app (the rollout may take up to 12 hours to reach all users). We&#39;ll roll out API access and open the model weights in the coming weeks. Also, Kimi K3.2 Flash has been adapted and optimized on a variety of chips (including Huawei Ascend 950DT and T-Head Zhenwu M890) to fully leverage their compute capacities to generate tokens efficiently without any loss in model quality.</p>
+<h3>Performance</h3>
+<p>We evaluated K3.2 Flash across coding, agentic, knowledge and reasoning:</p>
+<h3>Capability Gains During RL Training</h3>
+<p>To examine how model capabilities develop during reinforcement learning, we compared outputs from checkpoints at different stages of training on the same set of tasks.</p>
+<p>In the visual coding example below, three checkpoints were given the same prompt to build an interactive miniature garden in Godot 4, with all visual assets generated programmatically.</p>
+<p>As training progressed, we observed improvements in scene geometry, spatial composition, and material rendering, including more realistic glass refraction and dynamic lighting and particle effects synchronized with game state transitions.</p>
+<h3>Pricing</h3>
+<p>Kimi K3.2 Flash will be available through the Kimi API at $0.30 per million input tokens and $1.20 per million output tokens . Cached input costs $0.006 per million tokens , 98% less than uncached input:</p>
+<h3>Everyday Use Cases</h3>
+<p>Kimi K3.2 Flash is a good fit for high-volume workloads such as document processing, information extraction, and classification, as well as latency-sensitive applications like real-time assistants and browser use. It also pairs well with K3.1 Pro as a subagent for parallel tasks such as codebase exploration, testing, and verification.</p>
+<h3>Agentic Coding: K3.1 Pro as Orchestrator and K3.2 Flash as Executors</h3>
+<p>K3.2 Flash is well suited to parallel execution, with K3.1 Pro handling orchestration and task decomposition. For example, in software engineering, Flash subagents can explore the codebase, implement changes, and run tests in parallel, while Pro focuses on planning and code review.</p>
+<h3>Everyday Research: Scaling Scientific and Investment Research</h3>
+<p>K3.2 Flash is well suited to everyday research workflows, from literature review, data cleaning, scientific visualization to financial data extraction and market mapping.</p>
+<p>In scientific research, K3.2 Flash can help researchers quickly review papers, clean datasets, generate publication-quality figures, and format manuscripts for submission; in investment research, K3.2 Flash can extract financial metrics from filings and support startup sourcing and market mapping.</p>
+<h3>Browser Use: Automating Repetitive Enterprise Workflows</h3>
+<p>Browser use often involves hundreds of sequential interactions, where even small reductions in inference latency can significantly reduce total execution time. K3.2 Flash can automate repetitive browser tasks across a range of enterprise workflows, including finance, legal, and sales operations.</p>
+<h3>Video Editing: Automating Storyboarding and Motion Graphics</h3>
+<p>K3.2 Flash&#39;s multimodal understanding and inference speed make it well suited to video editing tasks involving footage analysis, shot planning, and motion graphics. Our marketing team has been experimenting with custom skills to automate parts of video tutorial production.</p>
+<h3>Known Limitations</h3>
+<p>We&#39;ve noticed a few limitations of K3.2 Flash in day-to-day use:</p>
+<ul>
+<li>Over-explaining. K3.2 Flash tends to over-explain. Sometimes you ask for a sentence and get an essay. Specifying the desired length or format in your prompt can help keep responses concise.</li>
+<li>Overthinking. K3.2 Flash tends to overthink at Max reasoning effort. We recommend Low or High for everyday use and Max for the most challenging tasks. Max is an early attempt to push the limits of smaller models through inference-time scaling. We’re still working to balance reasoning length and peak performance.</li>
+<li>Scope overreach. K3.2 Flash may occasionally explore files or directories outside the scope of a task. We recommend setting explicit boundaries in your prompt or AGENTS.md , alongside sandboxing, directory permissions, or approval controls.</li>
+</ul>
+<h3>Availability</h3>
+<p>Kimi K3.2 Flash rolls out today across the Kimi product family, including Kimi.com , the Kimi mobile apps, Kimi Work , and Kimi Code .</p>
+<p>It will be available soon through the Kimi API Platform . We&#39;ll also open the model weights shortly.</p>
+<ul>
+<li>Chat with Kimi K3.2 Flash. Visit Kimi.com or download the latest Kimi app for iOS, Android, or HarmonyOS.</li>
+<li>Work with Kimi K3.2 Flash. Download or update the Kimi Work desktop app for Windows or macOS.</li>
+<li>Code with Kimi K3.2 Flash. Select Kimi K3.2 Flash in Kimi Code using the /model command.</li>
+<li>Build with Kimi K3.2 Flash. API access will be available through the Kimi API Platform .</li>
+</ul>
+<p>Try K3.2 Flash</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>研究博客</category>
+    </item>
     <item>
       <title>Kimi 开放平台：托管智能体新增 GitHub 仓库资源</title>
       <link>https://platform.kimi.com/docs/changelog?entry=202611-942e4554</link>
