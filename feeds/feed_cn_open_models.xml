@@ -5,8 +5,49 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 03:05:57 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 14:05:59 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[美团 LongCat] 开源模型发布：WBench-Long-weights</title>
+      <link>https://huggingface.co/meituan-longcat/WBench-Long-weights</link>
+      <guid isPermaLink="true">https://huggingface.co/meituan-longcat/WBench-Long-weights</guid>
+      <pubDate>Tue, 22 Dec 2026 14:05:59 GMT</pubDate>
+      <description>美团 LongCat 在 Hugging Face 开源发布 WBench-Long-weights。WBench-Long Evaluation Weights This repository bundles the six evaluators used by WBench-Long https://github.com/meituan-longcat/WBench/tree/main/wbench-long . The benchmark data https://huggingface.co/datasets/meituan-longcat/WBench-Long and the world models that generate videos are separate. From WBench/wbench-long , download the bundle once for all evaluation environments. bash hf download…</description>
+      <content:encoded><![CDATA[<p><strong>美团 LongCat</strong> 在 Hugging Face 发布了开源模型 <code>meituan-longcat/WBench-Long-weights</code>。</p>
+<h2>WBench-Long Evaluation Weights</h2>
+<p>This repository bundles the six evaluators used by <a href="https://github.com/meituan-longcat/WBench/tree/main/wbench-long">WBench-Long</a>.</p>
+<p>The <a href="https://huggingface.co/datasets/meituan-longcat/WBench-Long">benchmark data</a> and the world models that generate videos are separate.</p>
+<p>From <code>WBench/wbench-long</code>, download the bundle once for all evaluation environments.</p>
+<p>```bash</p>
+<p>hf download meituan-longcat/WBench-Long-weights --local-dir weights</p>
+<p>```</p>
+<p>Follow the <a href="https://github.com/meituan-longcat/WBench/tree/main/wbench-long#-quick-start">installation and evaluation instructions</a>.</p>
+<p>Keep the directory layout intact. DreamSim and MEt3R use the included Torch Hub entry points and checkpoints.</p>
+<p>| Evaluator | Role | Location |</p>
+<p>| --- | --- | --- |</p>
+<p>| Depth Anything 3 Giant 1.1 | Camera poses and depth | <code>DA3-GIANT-1.1/</code> |</p>
+<p>| DreamSim ensemble | Visual distance between visits | <code>dreamsim/</code> |</p>
+<p>| DINOv2 ViT-B/14 | Frame validity and view overlap | <code>torch_hub/facebookresearch_dinov2_main/</code> and <code>torch_hub/checkpoints/</code> |</p>
+<p>| d3-mini (Decision 3.0) | Quality, degradation, collapse and drift | <code>d3-mini/</code> |</p>
+<p>| MASt3R | Geometry reconstruction for MEt3R | <code>MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric/</code> |</p>
+<p>| FeatUp with DINO ViT-S/16 | Dense features for MEt3R | <code>torch_hub/mhamilton723_FeatUp_main/</code>, <code>torch_hub/facebookresearch_dino_main/</code> and <code>torch_hub/checkpoints/</code> |</p>
+<h2>Judge Version</h2>
+<p>The archived judge weights, readout, tokenizer, configuration and runtime match <a href="https://huggingface.co/vllm-sr/d3-mini/tree/bd0090dd758d32ba59ef5c749910a8e87fc4391f">vllm-sr/d3-mini at bd0090d</a>.</p>
+<p>The [package manifest](d3-mini/MODEL_MANIFEST.json) identifies <a href="https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a">Qwen3.5-4B at 851bf6e</a> as the base model.</p>
+<p>The evaluator loads the bundled d3-mini runtime with Transformers 5.17.0.</p>
+<h2>Sources and Licenses</h2>
+<p>Each component retains its upstream terms. The bundle includes non-commercial checkpoints.</p>
+<ul>
+<li><a href="https://huggingface.co/depth-anything/DA3-GIANT-1.1/tree/72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19">Depth Anything 3</a> uses <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</li>
+<li><a href="https://github.com/ssundaram21/dreamsim">DreamSim</a> includes the [MIT license](dreamsim/LICENSE). The ensemble uses <a href="https://github.com/facebookresearch/dino">DINO</a>, <a href="https://github.com/openai/CLIP">CLIP</a> and <a href="https://github.com/mlfoundations/open_clip">OpenCLIP</a>. DreamSim and DINOv2 match the <a href="https://huggingface.co/meituan-longcat/WBench-weights/tree/1c5fde9aed33c2659a620e244d0151b7741e237d">WBench evaluation bundle</a>.</li>
+<li><a href="https://github.com/facebookresearch/dinov2">DINOv2</a> and <a href="https://github.com/facebookresearch/dino">DINO</a> include their Apache 2.0 licenses in the corresponding Torch Hub directories.</li>
+<li><a href="https://huggingface.co/vllm-sr/d3-mini">d3-mini</a> includes its [Apache 2.0 license](d3-mini/LICENSE) and [notice](d3-mini/NOTICE).</li>
+<li><a href="https://huggingface.co/naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric/tree/06e7259f34c3060f322df5cb0c7b9094f57e41fc">MASt3R</a> uses <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The additional terms for the training data and base checkpoints a</li>
+</ul>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>美团 LongCat</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LingSante-Pulse-RefineICL-2</title>
       <link>https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2</link>
@@ -70,9 +111,9 @@
       <link>https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</link>
       <guid isPermaLink="true">https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</guid>
       <pubDate>Thu, 17 Dec 2026 11:44:28 GMT</pubDate>
-      <description>腾讯混元 在 Hugging Face 开源发布 Qwen4-35B-A3B-DSpine2-b8。&lt;h1 align=&quot;center&quot; DSpine2&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://github.com/Tencent/DSpine&quot; &lt;img src=&quot;https://img.shields.io/badge/Code-Tencent%2FDSpine-181717?logo=github&quot; alt=&quot;GitHub&quot; &lt;/a &lt;a href=&quot;https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt&quot; &lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot; &lt;/a &lt;/p DSpine2 is a 0.6B draft model trained on…</description>
+      <description>腾讯混元 在 Hugging Face 开源发布 Qwen4-35B-A3B-DSpine2-b8。&lt;h1 align=&quot;center&quot; DSpine&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://github.com/Tencent/DSpine&quot; &lt;img src=&quot;https://img.shields.io/badge/Code-Tencent%2FDSpine-181717?logo=github&quot; alt=&quot;GitHub&quot; &lt;/a &lt;a href=&quot;https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt&quot; &lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot; &lt;/a &lt;/p DSpine2 is a 0.6B draft model trained on…</description>
       <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/Qwen4-35B-A3B-DSpine2-b8</code>。</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;DSpine2&lt;/h1&gt;</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;DSpine&lt;/h1&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;https://github.com/Tencent/DSpine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Code-Tencent%2FDSpine-181717?logo=github&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot;&gt;&lt;/a&gt;</p>
@@ -99,7 +140,7 @@
 <p>| <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 (incoai)</a> | 8 | 3.58 | 3.53 | 3.26 | 3.34 | 2.87 | 2.89 | 3.21 | 2.67 | 3.14 |</p>
 <p>| <a href="https://huggingface.co/dymoo/Qwen4-35B-A3B-DFlash2">DFlash2 (dymoo)</a> | 16 | 3.70 | 3.67 | 3.46 | 3.46 | 2.93 | 2.93 | 3.31 | 2.67 | 3.22 |</p>
 <p>| <a href="https://huggingface.co/Piggy12/Qwen4-35B-A3B-dmtp">DMTP (Piggy12)</a> | 8 | 3.61 | 4.30 | 4.31 | 3.58 | 3.14 | 3.55 | 3.62 | 2.99 | 3.55 |</p>
-<p>| <strong>DSpine2</strong> | 8 | <strong>4.11</strong> | <strong>4.82</strong> | <strong>4.73</strong> | <strong>4.19</strong> | <strong>3.56</strong> | <strong>3.96</strong> | <strong>4.02</strong> |</p>]]></content:encoded>
+<p>| <strong>DSpine2</strong> | 8 | <strong>4.11</strong> | <strong>4.82</strong> | <strong>4.73</strong> | <strong>4.19</strong> | <strong>3.56</strong> | <strong>3.96</strong> | <strong>4.02</strong> | *</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
@@ -138,7 +179,7 @@
 <p>&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;https://meituan-longcat.github.io/EmbodiGrade/&quot;&gt;&lt;img src=&quot;assets/images/embodigrade-mark.svg&quot; width=&quot;18&quot; height=&quot;18&quot; alt=&quot;&quot;&gt;&amp;nbsp;&lt;strong&gt;Website&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;https://raw.githubusercontent.com/meituan-longcat/EmbodiGrade/master/assets/EmbodiGrade.pdf&quot;&gt;&lt;strong&gt;📄&amp;nbsp;Paper&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://arxiv.org/abs/2612.34004&quot;&gt;&lt;strong&gt;📄&amp;nbsp;Paper&lt;/strong&gt;&lt;/a&gt; ·</p>
 <p>&lt;a href=&quot;https://huggingface.co/datasets/meituan-longcat/EmbodiGrade&quot;&gt;&lt;strong&gt;🤗&amp;nbsp;Hugging&amp;nbsp;Face&lt;/strong&gt;&lt;/a&gt; ·</p>
 <p>&lt;a href=&quot;#benchmark-results&quot;&gt;&lt;strong&gt;🏆&amp;nbsp;Leaderboard&lt;/strong&gt;&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
@@ -159,7 +200,7 @@
 <p>| Basic Skills | 60 | 100 | <a href="https://huggingface.co/datasets/meituan-longcat/EmbodiGrade/tree/main/bench/suites/basic_skills_60">Basic skills 60</a> |</p>
 <p>| Real TableTop Manipulation | 50 | 300 | <a href="https://huggingface.co/datasets/meituan-longcat/EmbodiGrade/tree/main/bench/suites/real_tabletop_manipulation_50">Real tabletop manipulation 50</a> |</p>
 <p>| Mobile Manipulation | 50 | — | Coming soon |</p>
-<p>The lab tasks test individual skills such as passing a plate between grippers. Tabletop tasks combine them into jobs such</p>]]></content:encoded>
+<p>The lab tasks test individual skills such as passing a plate between grippers. Tabletop tasks combine them into jobs such as packing an order. Mobile tasks add travel between workst</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
       <category>GitHub</category>
@@ -1277,57 +1318,6 @@
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
       <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[腾讯混元] 开源项目：Hy-Embodied-Apexio-1.0</title>
-      <link>https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0</link>
-      <guid isPermaLink="true">https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0</guid>
-      <pubDate>Fri, 27 Nov 2026 05:46:38 GMT</pubDate>
-      <description>Apexio: Always-On Perceptual Embodied X-agent for Interactive Operations。&lt;div align=&quot;center&quot; &lt;!-- TODO release : a logo. -- &lt;h1 Hy-Embodied-Apexio-1.0&lt;/h1 &lt;h3 Always-On Perceptual Embodied X-agent for Interactive Operations&lt;/h3 &lt;p &lt;b Tencent Robotics X · Futian Laboratory · Tencent Hy Team&lt;/b &lt;/p &lt;!-- TODO release : the project page badge once it is published. -- &lt;p &lt;a href=&quot;https://arxiv.org/abs/2612.13810&quot; &lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.…</description>
-      <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0">Tencent-Hunyuan/Hy-Embodied-Apexio-1.0</a>：Apexio: Always-On Perceptual Embodied X-agent for Interactive Operations。</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;!-- TODO(release): a logo. --&gt;</p>
-<p>&lt;h1&gt;Hy-Embodied-Apexio-1.0&lt;/h1&gt;</p>
-<p>&lt;h3&gt;Always-On Perceptual Embodied X-agent for Interactive Operations&lt;/h3&gt;</p>
-<p>&lt;p&gt;&lt;b&gt;Tencent Robotics X &amp;nbsp;·&amp;nbsp; Futian Laboratory &amp;nbsp;·&amp;nbsp; Tencent Hy Team&lt;/b&gt;&lt;/p&gt;</p>
-<p>&lt;!-- TODO(release): the project page badge once it is published. --&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/abs/2612.13810&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.13810-B31B1B?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;arXiv:2612.13810&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/collections/tencent/hy-embodied-apexio-10&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging_Face-Models-FFD21E?logo=huggingface&amp;logoColor=black&quot; alt=&quot;Hugging Face&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;b&gt;English&lt;/b&gt; &amp;nbsp;|&amp;nbsp; &lt;a href=&quot;README_zh.md&quot;&gt;&lt;b&gt;简体中文&lt;/b&gt;&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>---</p>
-<p>https://github.com/user-attachments/assets/70ee3b15-4ead-4a28-a470-de64c2bfbe03</p>
-<p>&lt;br/&gt;</p>
-<p>For an embodied agent (an intelligent robot) to run continuously and autonomously in open environments, driven by external tasks and internal needs, it has to balance continuous perception, cognitive capability, response speed and compute cost. To this end, Tencent Robotics X, Futian Laboratory and the Tencent Hy Team release Hy-Embodied-Apexio-1.0 (Apexio). Apexio is a Stratified Embodied AI Architecture: the Always-On Perception–Action tier (PerAction) continuously perceives the external environment and the robot&#39;s internal state, executes actions and predicts their consequences; the On-Demand fast and slow Cognition tier handles complex task understanding, reasoning and planning; the Reflexive Execution tier handles high-frequency body control and physical feedback. Facing external tasks and internal needs, the system combines prediction errors with task progress to allocate the capabilities of each tier dynamically, forming a continuously running stratified collaboration loop.</p>
-<p><strong>Technical report:</strong> <a href="https://arxiv.org/abs/2612.13810">Hy-Embodied-Apexio-1.0 (arXiv:2612.13810)</a>.</p>
-<h2>News</h2>
-<ul>
-<li><strong>2026-12-03</strong>: code and pretrained checkpoints released.</li>
-</ul>
-<h2>Project Highlights</h2>
-<ul>
-<li><strong>Stratified Embodied Architecture:</strong> On-demand Cognition, always-on PerAction and reflexive Execution, coordinated by prediction errors and task progress.</li>
-<li><strong>Lower Cognition Cost, Stronger Manipulation:</strong> 95% long-horizon success at about 74% lower Cognition-Sys2 cost; 79.4% average success on RoboTwin 2.0 ([Results](#results)).</li>
-<li><strong>Lightweight Model Family:</strong> <code>nano</code> / <code>s</code> / <code>m</code> PerAction cores (0.47B–3.26B, 7.8–28.1 ms per action), with Cognition-Sys1 outside the control loop.</li>
-<li><strong>Any Agent as Cognition-Sys2:</strong> Any OpenAI-compatible VLM or agent harness connects through the [Cognition-Sys2 gateway](docs/protocols/cognition_sys2_gateway.md), e.g. [DeepSeek Harness](integrations/dsh/README.md).</li>
-<li><strong>Coding Agent Guides:</strong> Step-by-step [guides](#get-started-with-a-coding-agent) for Cursor, Claude Code and Codex.</li>
-</ul>
-<p>---</p>
-<h2>Architecture</h2>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;docs/images/report/2-architecture.png&quot; width=&quot;800&quot; alt=&quot;Hy-Embodied-Apexio-1.0 architecture: On-Demand Cognition (Sys2 &amp; Sys1) above the Always-On PerAction core&quot;&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>&lt;br/&gt;</p>
-<ul>
-<li><strong>Cognition (on-demand):</strong> the <strong>Router</strong> (<code>TaskRouter</code>) s</li>
-</ul>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>腾讯混元</category>
-      <category>GitHub</category>
     </item>
   </channel>
 </rss>
