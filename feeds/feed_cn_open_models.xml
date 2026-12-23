@@ -49,6 +49,54 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：Uni-merge</title>
+      <link>https://github.com/inclusionAI/Uni-merge</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/Uni-merge</guid>
+      <pubDate>Tue, 22 Dec 2026 03:21:34 GMT</pubDate>
+      <description>Uni-merge: Open-source training-free model merging toolkit for LLMs &amp; MLLMs, combining mainstream baselines with our continuously updated in-house merging algorithms (CADS-Flow, CalibFlow, and more).。&lt;div align=&quot;center&quot; &lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot; &lt;img src=&quot;docs/assets/unimerge-banner.png&quot; alt=&quot;Uni-merge: Fuse the Best Open LLMs &amp; MLLMs. Zero Retraining.&quot; width=&quot;100%&quot; &lt;/a &lt;br &lt;h1 Uni-merge&lt;/h1 &lt;p &lt;strong Unified Training-Free Model Merging Toolkit &amp;…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Uni-merge">inclusionAI/Uni-merge</a>：Uni-merge: Open-source training-free model merging toolkit for LLMs &amp; MLLMs, combining mainstream baselines with our continuously updated in-house merging algorithms (CADS-Flow, CalibFlow, and more).。</p>
+<p>&lt;div align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot;&gt;</p>
+<p>&lt;img src=&quot;docs/assets/unimerge-banner.png&quot; alt=&quot;Uni-merge: Fuse the Best Open LLMs &amp; MLLMs. Zero Retraining.&quot; width=&quot;100%&quot;&gt;</p>
+<p>&lt;/a&gt;</p>
+<p>&lt;br&gt;</p>
+<p>&lt;h1&gt;Uni-merge&lt;/h1&gt;</p>
+<p>&lt;p&gt;</p>
+<p>&lt;strong&gt;Unified Training-Free Model Merging Toolkit &amp;amp; Open-Weight Checkpoints for LLMs and MLLMs&lt;/strong&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p&gt;</p>
+<p>&lt;strong&gt;🌐 English&lt;/strong&gt; &amp;nbsp;|&amp;nbsp; &lt;a href=&quot;README_ZH.md&quot;&gt;简体中文&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p&gt;</p>
+<p>&lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project%20Page-Live%20Hub-0d9488?style=flat-square&amp;logo=googlechrome&amp;logoColor=white&quot; alt=&quot;Project Page&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/uni-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/HuggingFace-6%20Checkpoints-fbbf24?style=flat-square&amp;logo=huggingface&amp;logoColor=111827&quot; alt=&quot;HuggingFace Collection&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#methods&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Baselines-17%20Methods-4f46e5?style=flat-square&amp;logo=pytorch&amp;logoColor=white&quot; alt=&quot;17 Merging Baselines&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#agent-auto-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square&quot; alt=&quot;Agent · Auto-Merge Skill&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p&gt;</p>
+<p>&lt;a href=&quot;#news&quot;&gt;&lt;strong&gt;🔥 News &amp;amp; Releases&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#models&quot;&gt;&lt;strong&gt;📦 Released Checkpoints&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#methods&quot;&gt;&lt;strong&gt;🧠 17 Merging Methods&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#installation&quot;&gt;&lt;strong&gt;🔧 Installation&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#agent-auto-merge&quot;&gt;&lt;strong&gt;🤖 Auto-Merge Agent&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;strong&gt;⚡ Quick Start&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot;&gt;&lt;strong&gt;🌐 Project Page ↗&lt;/strong&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;/div&gt;</p>
+<p>---</p>
+<p>Uni-merge is a unified, training-free model merging toolkit for multimodal large language models (MLLMs) and language models (LLMs). It combines specialist checkpoints derived from a shared Base into a single deployable model without additional supervised training. The native runtime supports dense <code>Qwen3_5ForConditionalGeneration</code> checkpoints, including language-only experts represented within a compatible multimodal architecture.</p>
+<p>&lt;a id=&quot;news&quot;&gt;&lt;/a&gt;</p>
+<h2>🔥 News &amp; Releases</h2>
+<blockquote><p>Follow the latest <strong>open-weight merged checkpoints</strong>, <strong>in-house merging algorithms</strong>, and <strong>toolkit releases</strong> from <code>inclusionAI/Uni-merge</code> — synced with our <a href="https://www.inclusion-ai.org/Uni-merge/#releases">Project Page</a>.</p></blockquote>
+<p>| Date | Category | Release &amp; Highlights | Links |</p>
+<p>| :--- | :---: | :--- | :--- |</p>
+<p>| <strong><code>2026-12</code></strong> | !<a href="https://img.shields.io/badge/Agent%20%26%20Data-0ea5e9?style=flat-square">Agent &amp; Data</a> | 🤖 <strong>Uni-merge v1.1 Ecosystem</strong> — Added 9-domain + general-anchor answer-free calibration pack builder (<code>scripts/prepare_calib.py</code>), one-click Auto-Merge CLI planner with automated license auditing (<code>scripts/auto_merge.py</code>), and portable Agent Skill (<code>skills/unimerge-auto-merge/SKILL.md</code>). | [🤖 Agent Guide](#agent-auto-merge) · [📊 Calib Guide](docs/CALIBRATION_DATA.md) · [🧩 Skill](skills/unimerge-auto-merge/SKILL.md) |</p>
+<p>| <strong><code>2026-12</code></strong> | !<a href="https://img.shields.io/badge/Models-0d9488?style=flat-square&amp;logo=huggingface&amp;logoColor=white">Models</a> | 🚀 **UniMerge-Qwen3.5 Domain-Mix</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
+    </item>
+    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LingSante-Pulse-RefineICL-2</title>
       <link>https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2</guid>
@@ -444,6 +492,45 @@
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[面壁智能 OpenBMB] 开源项目：CPM-o-Desktop</title>
+      <link>https://github.com/OpenBMB/CPM-o-Desktop</link>
+      <guid isPermaLink="true">https://github.com/OpenBMB/CPM-o-Desktop</guid>
+      <pubDate>Mon, 14 Dec 2026 11:21:36 GMT</pubDate>
+      <description>CPM-o Desktop: an open-source full-duplex omni agent harness for MiniCPM-o 5.5 and other omni models.。&lt;div align=&quot;center&quot; &lt;img src=&quot;desktop/icon/icon-1024.png&quot; width=&quot;112&quot; alt=&quot;CPM-o Desktop&quot; / &lt;h1 CPM-o Desktop&lt;/h1 &lt;a href=&quot;https://openbmb.cn/en/application/cpm-o-desktop&quot; Official website&lt;/a &lt;p &lt;b A desktop agent harness for MiniCPM-o 5.5, a full-duplex, omni-modal model.&lt;/b &lt;/p ! Download installer https://img.shields.…</description>
+      <content:encoded><![CDATA[<p><strong>面壁智能 OpenBMB</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/OpenBMB/CPM-o-Desktop">OpenBMB/CPM-o-Desktop</a>：CPM-o Desktop: an open-source full-duplex omni agent harness for MiniCPM-o 5.5 and other omni models.。</p>
+<p>&lt;div align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;desktop/icon/icon-1024.png&quot; width=&quot;112&quot; alt=&quot;CPM-o Desktop&quot; /&gt;</p>
+<p>&lt;h1&gt;CPM-o Desktop&lt;/h1&gt;</p>
+<p>&lt;a href=&quot;https://openbmb.cn/en/application/cpm-o-desktop&quot;&gt;Official website&lt;/a&gt;</p>
+<p>&lt;p&gt;&lt;b&gt;A desktop agent harness for MiniCPM-o 5.5, a full-duplex, omni-modal model.&lt;/b&gt;&lt;/p&gt;</p>
+<p><a href="https://img.shields.io/badge/Download%20installer-2ea44f?style=flat-square&amp;logo=github&amp;logoColor=white">![Download installer</a>](https://github.com/OpenBMB/CPM-o-Desktop/releases)</p>
+<p>[Introduction](#introduction) · [Capabilities](#capabilities) · [Demo &amp; Metric](#demo--metric) · [Quick start](#quick-start) · [FAQ](#faq) · [Community](#community) · [Citation](#citation) · [License](#license)</p>
+<p>English · [简体中文](README.zh-CN.md)</p>
+<p>&lt;/div&gt;</p>
+<h2>Introduction</h2>
+<p><strong>CPM-o Desktop</strong> is an open-source agent harness for MiniCPM-o 5.5. It includes a local runtime and a desktop client. Agents can process audio, video, text and events together. They keep listening and responding to interruptions and follow-up questions even as they carry out multi-step tasks, call tools or coordinate with sub-agents.</p>
+<p>Developers can connect their own model endpoints, add tools through plugins and MCP, and use the built-in task manager, memory retrieval and permission controls. The desktop client shows conversations, task progress and tool calls so you can trace and debug a request from the first user input to the final reply.</p>
+<h3>Architecture</h3>
+<p>An asynchronous message bus separates real-time conversation from task execution. While the background model reasons through a task or waits for a tool, the foreground keeps listening and speaking, so you can interrupt or give new instructions.</p>
+<p>&lt;img src=&quot;docs/figures/cpmo-harness-main.svg&quot; width=&quot;100%&quot; alt=&quot;MiniCPM-o 5.5 keeps listening and speaking while the task model runs tools and agents. An asynchronous bus carries requests, progress and results between them.&quot; /&gt;</p>
+<ul>
+<li><strong>Foreground.</strong> MiniCPM-o 5.5 continuously processes audio, video, text and events. It listens while speaking, handles interruptions and calls lightweight tools directly.</li>
+<li><strong>Background.</strong> A separate language model breaks complex tasks into steps, coordinates tools and delegates work to local [sub-agents](docs/sub-agents.md).</li>
+<li><strong>Message bus.</strong> The foreground sends a request through <code>delegate_task</code> and keeps listening. Follow-ups and cancellations go to the active task. Progress, questions and a short spoken summary come back over the same bus.</li>
+</ul>
+<p>See the [architecture guide](docs/architecture.md) for the audio pipeline, task routing and plugin interfaces.</p>
+<h2>Capabilities</h2>
+<p>| Capability | What you can do |</p>
+<p>| --- | --- |</p>
+<p>| Full-duplex conversation | Share your camera or screen, talk over the assistant, or switch to text in the same session. Use [local speech recognition](docs/asr.md) for transcripts. |</p>
+<p>| Task management | Add instructions to a running task, start an unrelated task in parallel, inspect tool calls or stop a task. Answer questions by voice or on screen. |</p>
+<p>| Tools and plugins | Add a Cordis plugin, connect an MCP server or register a tool at runtime under <code>tools/dynamic/</code>. Review new tools before enabling them. |</p>
+<p>| Local agents | Connect Codex, Claude Code and other CLI agents o</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>面壁智能 OpenBMB</category>
+      <category>GitHub</category>
     </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：FineRich</title>
@@ -1266,58 +1353,6 @@
       <category>国内开源模型</category>
       <category>智源研究院 BAAI</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源项目：DocGallery</title>
-      <link>https://github.com/inclusionAI/DocGallery</link>
-      <guid isPermaLink="true">https://github.com/inclusionAI/DocGallery</guid>
-      <pubDate>Mon, 30 Nov 2026 06:40:07 GMT</pubDate>
-      <description>Evaluation code for DocGallery, a benchmark for multi-hop visual reasoning in rich documents.。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/emblem.png&quot; width=&quot;104&quot; alt=&quot;DocGallery&quot; &lt;/p &lt;h1 align=&quot;center&quot; DocGallery: Diagnosing Multi-Hop Visual Reasoning in Rich Documents&lt;/h1 &lt;p align=&quot;center&quot; Zhiheng Li&lt;sup 1,2,3,12, &lt;/sup , Zongyi Li&lt;sup 2, &lt;/sup , Hengrui Zhang&lt;sup 4, &lt;/sup , Ziyu Su&lt;sup 5, &lt;/sup , Jun Lan&lt;sup 2,†&lt;/sup , Beibei Zhang&lt;sup 2,6&lt;/sup , Yansi Li&lt;sup 2,7&lt;/sup , Linhan…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/DocGallery">inclusionAI/DocGallery</a>：Evaluation code for DocGallery, a benchmark for multi-hop visual reasoning in rich documents.。</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;assets/emblem.png&quot; width=&quot;104&quot; alt=&quot;DocGallery&quot;&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;DocGallery: Diagnosing Multi-Hop Visual Reasoning in Rich Documents&lt;/h1&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>Zhiheng Li&lt;sup&gt;1,2,3,12,*&lt;/sup&gt;, Zongyi Li&lt;sup&gt;2,*&lt;/sup&gt;, Hengrui Zhang&lt;sup&gt;4,*&lt;/sup&gt;, Ziyu Su&lt;sup&gt;5,*&lt;/sup&gt;, Jun Lan&lt;sup&gt;2,†&lt;/sup&gt;, Beibei Zhang&lt;sup&gt;2,6&lt;/sup&gt;, Yansi Li&lt;sup&gt;2,7&lt;/sup&gt;, Linhan Cao&lt;sup&gt;2,7&lt;/sup&gt;, Zhiyin Yu&lt;sup&gt;8&lt;/sup&gt;, Jiaxian Chen&lt;sup&gt;3&lt;/sup&gt;, Jianing Zhang&lt;sup&gt;6&lt;/sup&gt;, Haobo Lin&lt;sup&gt;9&lt;/sup&gt;, Hao Yu&lt;sup&gt;9&lt;/sup&gt;, Kang Liu&lt;sup&gt;9&lt;/sup&gt;, Linnan Zhao&lt;sup&gt;10&lt;/sup&gt;, Huijia Zhu&lt;sup&gt;2&lt;/sup&gt;, Weiqiang Wang&lt;sup&gt;2&lt;/sup&gt;, Zongyang Ma&lt;sup&gt;3&lt;/sup&gt;, Ziqi Zhang&lt;sup&gt;3&lt;/sup&gt;, Chunfeng Yuan&lt;sup&gt;1,3,12,‡&lt;/sup&gt;, Bing Li&lt;sup&gt;1,3,12&lt;/sup&gt;, Weiming Hu&lt;sup&gt;1,3,11,12&lt;/sup&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;&lt;sub&gt;</p>
-<p>&lt;sup&gt;1&lt;/sup&gt;School of Artificial Intelligence, University of Chinese Academy of Sciences &amp;nbsp; &lt;sup&gt;2&lt;/sup&gt;Ant Group &amp;nbsp; &lt;sup&gt;3&lt;/sup&gt;Institute of Automation, Chinese Academy of Sciences &amp;nbsp; &lt;sup&gt;4&lt;/sup&gt;Jilin University &amp;nbsp; &lt;sup&gt;5&lt;/sup&gt;Northwestern Polytechnical University &amp;nbsp; &lt;sup&gt;6&lt;/sup&gt;Nanjing University &amp;nbsp; &lt;sup&gt;7&lt;/sup&gt;Shanghai Jiao Tong University &amp;nbsp; &lt;sup&gt;8&lt;/sup&gt;Peking University &amp;nbsp; &lt;sup&gt;9&lt;/sup&gt;Tsinghua University &amp;nbsp; &lt;sup&gt;10&lt;/sup&gt;Xidian University &amp;nbsp; &lt;sup&gt;11&lt;/sup&gt;ShanghaiTech University &amp;nbsp; &lt;sup&gt;12&lt;/sup&gt;Beijing Key Laboratory of Super Intelligent Security of Multi-Modal Information</p>
-<p>&lt;br&gt;&lt;sup&gt;*&lt;/sup&gt;Core contributors &amp;nbsp; &lt;sup&gt;†&lt;/sup&gt;Project leader &amp;nbsp; &lt;sup&gt;‡&lt;/sup&gt;Corresponding author</p>
-<p>&lt;/sub&gt;&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://docgallery.github.io&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project-Page-4c51bf?style=flat-square&amp;logo=googlechrome&amp;logoColor=white&quot; alt=&quot;Project page&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/abs/2612.01118&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.01118-b31b1b?style=flat-square&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;arXiv&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/pdf/2612.01118&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat-square&quot; alt=&quot;Paper PDF&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/datasets/inclusionAI/DocGallery&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Hugging%20Face-Dataset-ffcc4d?style=flat-square&amp;logo=huggingface&amp;logoColor=black&quot; alt=&quot;Dataset&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;img src=&quot;https://img.shields.io/badge/Code-MIT-24292f?style=flat-square&quot; alt=&quot;Code license&quot;&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;assets/teaser.jpg&quot; width=&quot;100%&quot; alt=&quot;DocGallery at a glance&quot;&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>DocGallery is a benchmark for multi-hop visual reasoning in rich documents. It has 120 pages rendered from agent-written source code, with a mean resolution of 7,655 × 6,106 pixels, and 932 questions whose reference answers are computed by programs. Each question comes with its hops, evidence regions and intermediate results.</p>
-<p>This repository holds the evaluation code, the prompts and settings of every run in the paper, and the construction method. The data is on <a href="https://huggingface.co/datasets/inclusionAI/DocGallery">Hugging Face</a>.</p>
-<h2>Results</h2>
-<p>&lt;p align=&quot;center&quot;&gt;&lt;img src=&quot;assets/table_main.png&quot; width=&quot;100%&quot; alt=&quot;Main results&quot;&gt;&lt;/p&gt;</p>
-<p>Accuracy (%) of 18 models on the 932 questions without tools, by number of hops, and on a 9</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>[美团 LongCat] 开源模型发布：VGR-Searcher-9B</title>
-      <link>https://huggingface.co/meituan-longcat/VGR-Searcher-9B</link>
-      <guid isPermaLink="true">https://huggingface.co/meituan-longcat/VGR-Searcher-9B</guid>
-      <pubDate>Fri, 27 Nov 2026 06:55:20 GMT</pubDate>
-      <description>美团 LongCat 在 Hugging Face 开源发布 VGR-Searcher-9B（含 2 个同系列版本）。VGR-Searcher-9B We applied reinforcement learning to VGR-Searcher-9B-SFT, a supervised fine-tune of Qwen/Qwen3.5-9B, and converted the resulting weights to Hugging Face format. The agent uses search, web browsing, and image inspection tools. The evaluation harness https://github.com/meituan-longcat/VGR-Searcher/tree/main/evaluation supplies these tools at inference time. Paper https://arxiv.org/abs/2611.35691 ·…</description>
-      <content:encoded><![CDATA[<p><strong>美团 LongCat</strong> 在 Hugging Face 发布了开源模型 <code>meituan-longcat/VGR-Searcher-9B</code>。</p>
-<p>同系列同步发布：<a href="https://huggingface.co/meituan-longcat/VGR-Searcher-9B-SFT">VGR-Searcher-9B-SFT</a></p>
-<h2>VGR-Searcher-9B</h2>
-<p>We applied reinforcement learning to VGR-Searcher-9B-SFT, a supervised fine-tune of Qwen/Qwen3.5-9B, and converted the resulting weights to Hugging Face format. The agent uses search, web browsing, and image inspection tools. The <a href="https://github.com/meituan-longcat/VGR-Searcher/tree/main/evaluation">evaluation harness</a> supplies these tools at inference time.</p>
-<p><a href="https://arxiv.org/abs/2611.35691">Paper</a> · <a href="https://huggingface.co/datasets/meituan-longcat/VGR-Searcher-Data">Training data</a></p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>美团 LongCat</category>
-      <category>Hugging Face</category>
     </item>
   </channel>
 </rss>
