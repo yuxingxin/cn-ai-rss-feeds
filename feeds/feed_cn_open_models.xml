@@ -19,6 +19,67 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：MergeBench-VL</title>
+      <link>https://huggingface.co/inclusionAI/MergeBench-VL</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/MergeBench-VL</guid>
+      <pubDate>Wed, 23 Dec 2026 06:55:50 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 MergeBench-VL。MergeBench-VL MergeBench-VL is a benchmark for evaluating multimodal model merging across diverse capabilities. We release 12 task-specific expert checkpoints fine-tuned from two multimodal foundation models, Qwen3.5-9B and Gemma-4-12B-IT, covering six domains: Grounding, Chart, VQA, OCR, GUI, and Embodied. Expert checkpoints Each checkpoint is a standalone model. Under experts https://huggingface.…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/MergeBench-VL</code>。</p>
+<h2>MergeBench-VL</h2>
+<p><strong>MergeBench-VL</strong> is a benchmark for evaluating multimodal model merging across diverse capabilities. We release 12 task-specific expert checkpoints fine-tuned from two multimodal foundation models, Qwen3.5-9B and Gemma-4-12B-IT, covering six domains: Grounding, Chart, VQA, OCR, GUI, and Embodied.</p>
+<h2>Expert checkpoints</h2>
+<p>Each checkpoint is a standalone model. Under <a href="https://huggingface.co/inclusionAI/MergeBench-VL/tree/main/experts">experts</a>, select a model family and a domain. For example, <code>experts/Qwen3.5-9B/grounding</code> contains the Qwen grounding expert.</p>
+<h2>In-domain performance</h2>
+<p>Each cell shows <strong>Base → Expert</strong> with the change in percentage points in parentheses. The last row averages 18 benchmarks equally, using the corresponding domain expert for each benchmark.</p>
+<p>| Domain | Qwen3.5-9B | Gemma-4-12B-IT |</p>
+<p>|:--|--:|--:|</p>
+<p>| Grounding | 78.59 → <strong>91.08</strong> (+12.49) | 71.49 → <strong>90.33</strong> (+18.84) |</p>
+<p>| Chart | 74.68 → <strong>78.84</strong> (+4.16) | 71.15 → <strong>71.40</strong> (+0.25) |</p>
+<p>| VQA | 72.86 → <strong>79.82</strong> (+6.96) | 68.33 → <strong>71.82</strong> (+3.49) |</p>
+<p>| OCR | 75.14 → <strong>91.60</strong> (+16.46) | 52.47 → <strong>76.12</strong> (+23.65) |</p>
+<p>| GUI | 53.26 → <strong>56.38</strong> (+3.12) | 4.96 → <strong>10.65</strong> (+5.69) |</p>
+<p>| Embodied | 37.73 → <strong>61.57</strong> (+23.84) | 43.10 → <strong>57.58</strong> (+14.48) |</p>
+<p>| <strong>Average (18)</strong> | 68.89 → <strong>80.85</strong> (+11.96) | 55.10 → <strong>68.70</strong> (+13.60) |</p>
+<p><a href="https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/results/README.md">Cross-domain results and per-benchmark CSVs</a> include all six experts and the base model for each family, evaluated on 18 domain benchmarks and 7 general benchmarks.</p>
+<h2>Training details</h2>
+<p>| Expert | Training data |</p>
+<p>|:--|:--|</p>
+<p>| Grounding | RefCOCO, RefCOCO+, RefCOCOg, GRefCOCO, Visual Genome, Flickr30k |</p>
+<p>| Chart | NVIDIA ChartQA-CoT v3, DVQA, OpenCQA, ChartX QA validation split |</p>
+<p>| VQA | GQA, VQA v2, OK-VQA, VizWiz, single-turn examples from CogVLM and LLaVA-Instruct |</p>
+<p>| OCR | DocVQA, InfographicVQA, OCRVQA, TextVQA, TextCaps, ST-VQA, SynthDog-en, LLaVAR, DeepForm, Kleister Charity, TabFact |</p>
+<p>| GUI | GUI-SD and 10,000 DeskForge examples sampled with one click per episode |</p>
+<p>| Embodied | Static images from VSI-590K, multiview QA from MindCube and 20-frame QA from LLaVA-3D |</p>
+<h3>Fine-tuning settings</h3>
+<p>We trained all 12 experts using supervised fine-tuning (SFT) on their respective domain datasets. We updated the language model weights while keeping the vision encoder and vision-language projector frozen.</p>
+<p>&lt;table&gt;</p>
+<p>&lt;thead&gt;</p>
+<p>&lt;tr&gt;</p>
+<p>&lt;th rowspan=&quot;2&quot; scope=&quot;col&quot; align=&quot;left&quot;&gt;Expert&lt;/th&gt;</p>
+<p>&lt;th colspan=&quot;3&quot; scope=&quot;colgroup&quot; align=&quot;center&quot;&gt;Qwen3.5-9B&lt;/th&gt;</p>
+<p>&lt;th colspan=&quot;3&quot; scope=&quot;colgroup&quot; align=&quot;center&quot;&gt;Gemma-4-12B-IT&lt;/th&gt;</p>
+<p>&lt;/tr&gt;</p>
+<p>&lt;tr&gt;</p>
+<p>&lt;th scope=&quot;col&quot; align=&quot;center&quot;&gt;LR&lt;/th&gt;</p>
+<p>&lt;th scope=&quot;col&quot; align=&quot;center&quot;&gt;Epochs&lt;/th&gt;</p>
+<p>&lt;th scope=&quot;col&quot; align=&quot;center&quot;&gt;Max tokens&lt;/th&gt;</p>
+<p>&lt;th scope=&quot;col&quot; align=&quot;center&quot;&gt;LR&lt;/th&gt;</p>
+<p>&lt;th scope=&quot;col&quot; align=&quot;center&quot;&gt;Epochs&lt;/th&gt;</p>
+<p>&lt;th scope=&quot;col&quot; align=&quot;center&quot;&gt;Max tokens&lt;/th&gt;</p>
+<p>&lt;/tr&gt;</p>
+<p>&lt;/thead&gt;</p>
+<p>&lt;tbody&gt;</p>
+<p>&lt;tr&gt;</p>
+<p>&lt;td align=&quot;left&quot;&gt;Grounding&lt;/td&gt;</p>
+<p>&lt;td align=&quot;center&quot;&gt;&lt;code&gt;1e-6&lt;/code&gt;&lt;/td&gt;</p>
+<p>&lt;td align=&quot;center&quot;&gt;1&lt;/td&gt;</p>
+<p>&lt;td align=&quot;center&quot;&gt;10,000&lt;/td&gt;</p>
+<p>&lt;td align=&quot;center&quot;&gt;&lt;code&gt;1</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-2B-DomainMix-16in1</title>
       <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1</guid>
@@ -167,51 +228,12 @@
       <category>Hugging Face</category>
     </item>
     <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-2B-General-10in1</title>
-      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1</guid>
-      <pubDate>Tue, 22 Dec 2026 09:36:07 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-2B-General-10in1。Uni-Merge-Qwen3.5-2B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-2B https://huggingface.co/Qwen/Qwen3.5-2B · 9B https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1 · 4B https://huggingface.…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1</code>。</p>
-<h2>Uni-Merge-Qwen3.5-2B-General-10in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Base: Qwen3.5-2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">4B</a> · <strong>2B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">Domain-Mix 16-in-1</a></p>
-<p><strong>Uni-Merge-Qwen3.5-2B-General-10in1</strong> merges <strong>10 vetted open-source general-domain specialists (5 LLM + 5 MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen/Qwen3.5-2B</a> into a single <code>bfloat16</code> checkpoint using training-free <strong>CADS-Flow</strong>. It achieves <strong>104.91%</strong> Common-8 general retention (<code>+1.42 pp</code>), <strong>93.39%</strong> overall specialist absorption (<strong>94.76%</strong> LLM / <strong>90.64%</strong> MLLM), and <strong>+33.95 pp</strong> on 16K thinking reasoning over Base (<code>6.09</code> → <strong><code>40.04</code></strong>).</p>
-<blockquote><p><strong>Covered Domains</strong>: Math &amp; Reasoning · SQL &amp; Coding · OCR &amp; Document Parsing · GUI · General Multimodal Reasoning</p></blockquote>
-<p>![Uni-Merge-Qwen3.5-2B-General-10in1 benchmark overview](assets/overview.png)</p>
-<h2>Highlights</h2>
-<p>| Metric | Base | Merged | Score / Gain |</p>
-<p>| :--- | ---: | ---: | ---: |</p>
-<p>| General Retention (Common-8) | 60.80 | <strong>62.22</strong> | <strong>104.91%</strong> (+1.42 pp) |</p>
-<p>| LLM Specialist Absorption (4 owners) | — | — | <strong>94.76%</strong> |</p>
-<p>| MLLM Specialist Absorption (2 owners) | — | — | <strong>90.64%</strong> |</p>
-<p>| Overall Specialist Absorption (6 owners) | — | — | <strong>93.39%</strong> |</p>
-<p>| 16K Thinking Reasoning (3-Bench Avg) | 6.09 | <strong>40.04</strong> | <strong>+33.95 pp</strong> |</p>
-<ul>
-<li><strong>General Retention (Common-8)</strong>: Mean of <code>100 × Merged / Base</code> across 4 MLLM (<code>MMStar</code>, <code>MMMU</code>, <code>MMBench-EN</code>, <code>HallusionBench</code>) and 4 LLM (<code>IFEval</code>, <code>C-Eval</code>, <code>ARC-Challenge</code>, <code>BBH</code>) benchmarks.</li>
-<li><strong>Specialist Absorption (M/E)</strong>: Mean of <code>100 × Merged / MaxPositiveExpert</code> across specialist benchmarks where at least one participating expert exceeds Base.</li>
-<li><strong>16K Thinking Reasoning</strong>: Mean of <code>GPQA-Diamond</code> (198), <code>MATH-500</code> (500), and <code>LiveCodeBench</code> (175) under thinking mode (<code>enable_thinking=True</code>, <code>max_tokens=16,384</code>).</li>
-</ul>
-<h2>UniMerge General-10in1 Family</h2>
-<p>| Model | Base | Method | Common-8 Ret. | LLM Abs. | MLLM Abs. | Overall Abs. | 16K 3-Bench Avg |</p>
-<p>| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |</p>
-<p>| <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1">Uni-Merge-Qwen3.5-9B-General-10in1</a> | Qwen3.5-9B | CADS-Flow | <strong>101.62%</strong> | 108.81% | 98.64% | <strong>102.71%</strong> | 69.73% |</p>
-<p>| <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">Uni-Merge-Qwen3.5-4B-General-10in1</a> | Qwen3.5-4B | CADS-Flow | <strong>113.73%</strong> | 94.92% | 96.03% | <strong>95.47%</strong> | 57.06% |</p>
-<p>| <strong>Uni-Merge-Qwen3.5-2B-General-10in1</strong> *(this repo)* | Qwen3.5-2B | CADS-Flow | <strong>104.91%</strong> | 94.76% | 90.64% | <strong>93.39%</strong> | 40.04% |</p>
-<h2>Merged Experts (5 General LLM + 5 General MLLM)</h2>
-<p>All 10 participating specialists are fine-tuned from the same base checkpoint (<a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen/Qwen3.5-2B</a>).</p>
-<p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
-<p>| :--- | :--- | :-</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：Agent-Venus</title>
       <link>https://github.com/inclusionAI/Agent-Venus</link>
       <guid isPermaLink="true">https://github.com/inclusionAI/Agent-Venus</guid>
       <pubDate>Tue, 22 Dec 2026 08:10:09 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/Agent-Venus。&lt;h1 align=&quot;center&quot; &lt;img src=&quot;assets/venus.svg&quot; height=&quot;42&quot; alt=&quot;Venus&quot; Agent-Venus &lt;/h1 &lt;p align=&quot;center&quot; &lt;strong Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence&lt;/strong &lt;/p &lt;p align=&quot;center&quot; Venus Team, Ant Group&lt;/p &lt;p align=&quot;center&quot; &lt;strong English&lt;/strong · &lt;a href=&quot;README_CN.md&quot; 简体中文&lt;/a &lt;/p &lt;p align=&quot;center&quot; &lt;strong 🤗 Hugging Face&lt;/strong &lt;a href=&quot;https://huggingface.…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Agent-Venus">inclusionAI/Agent-Venus</a>。</p>
+      <description>Agent-Venus is a family of efficient, intrinsically safe multimodal MoE agents supporting tool use, skill following, terminal coding, file operations, browser use, agentic search, and computer use.。&lt;h1 align=&quot;center&quot; &lt;img src=&quot;assets/venus.svg&quot; height=&quot;42&quot; alt=&quot;Venus&quot; Agent-Venus &lt;/h1 &lt;p align=&quot;center&quot; &lt;strong Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence&lt;/strong &lt;/p &lt;p align=&quot;center&quot; Venus Team, Ant Group&lt;/p &lt;p align=&quot;center&quot; &lt;strong…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Agent-Venus">inclusionAI/Agent-Venus</a>：Agent-Venus is a family of efficient, intrinsically safe multimodal MoE agents supporting tool use, skill following, terminal coding, file operations, browser use, agentic search, and computer use.。</p>
 <p>&lt;h1 align=&quot;center&quot;&gt;</p>
 <p>&lt;img src=&quot;assets/venus.svg&quot; height=&quot;42&quot; alt=&quot;Venus&quot;&gt; Agent-Venus</p>
 <p>&lt;/h1&gt;</p>
@@ -277,35 +299,30 @@
 <p>&lt;/p&gt;</p>
 <p>&lt;p&gt;</p>
 <p>&lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project%20Page-Live%20Hub-0d9488?style=flat-square&amp;logo=googlechrome&amp;logoColor=white&quot; alt=&quot;Project Page&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#methods&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&amp;logo=pytorch&amp;logoColor=white&quot; alt=&quot;Merge Toolkit · 17 Baselines&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#research-benchmark&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Papers-Uni--merge%20Research-b91c1c?style=flat-square&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;Papers · Uni-merge Research&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/MergeBench-VL&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&amp;logo=huggingface&amp;logoColor=white&quot; alt=&quot;Benchmark · MergeBench-VL&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/uni-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/HuggingFace-6%20Checkpoints-fbbf24?style=flat-square&amp;logo=huggingface&amp;logoColor=111827&quot; alt=&quot;HuggingFace Collection&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;#methods&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Baselines-17%20Methods-4f46e5?style=flat-square&amp;logo=pytorch&amp;logoColor=white&quot; alt=&quot;17 Merging Baselines&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;#agent-auto-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square&quot; alt=&quot;Agent · Auto-Merge Skill&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;p&gt;</p>
-<p>&lt;a href=&quot;#news&quot;&gt;&lt;strong&gt;🔥 News &amp;amp; Releases&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#models&quot;&gt;&lt;strong&gt;📦 Released Checkpoints&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#methods&quot;&gt;&lt;strong&gt;🧠 17 Merging Methods&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#installation&quot;&gt;&lt;strong&gt;🔧 Installation&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#agent-auto-merge&quot;&gt;&lt;strong&gt;🤖 Auto-Merge Agent&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;strong&gt;⚡ Quick Start&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot;&gt;&lt;strong&gt;🌐 Project Page ↗&lt;/strong&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#news&quot;&gt;&lt;strong&gt;🔥 News&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#methods&quot;&gt;&lt;strong&gt;🧰 Merge Toolkit&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#models&quot;&gt;&lt;strong&gt;📦 Models&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#research-benchmark&quot;&gt;&lt;strong&gt;📚 Research &amp;amp; Benchmark&lt;/strong&gt;&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;strong&gt;⚡ Quick Start&lt;/strong&gt;&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;/div&gt;</p>
 <p>---</p>
 <p><strong>Uni-merge</strong> is an open-source, training-free model merging toolkit that unifies general and vertical <strong>LLM &amp; MLLM</strong> specialists into a single deployable model — <strong>zero retraining, zero inference overhead</strong>.</p>
 <p>&lt;a id=&quot;news&quot;&gt;&lt;/a&gt;</p>
 <h2>🔥 News &amp; Releases</h2>
-<blockquote><p>Follow the latest <strong>open-weight models</strong>, <strong>in-house merging algorithms</strong>, and <strong>toolkit releases</strong> — synced with our <a href="https://www.inclusion-ai.org/Uni-merge/#releases">Project Page</a>.</p></blockquote>
+<blockquote><p>Follow the latest <strong>open-weight models</strong>, <strong>in-house merging algorithms</strong>, <strong>merging benchmarks</strong>, and <strong>toolkit releases</strong> — synced with our <a href="https://www.inclusion-ai.org/Uni-merge/#releases">Project Page</a>.</p></blockquote>
 <h3><code>2026-12</code></h3>
 <ul>
 <li><strong>📦 Models</strong> — Released <strong>[Domain-Mix 16-in-1](#domain-mix-16in1)</strong> (<code>2B/4B/9B</code>, <strong>99.33%</strong> absorption at 9B &amp; <strong>101%–111%</strong> retention) &amp; <strong>[General-10in1](#general-10in1)</strong> (<code>2B/4B/9B</code>, <strong>102.71%</strong> absorption &amp; <strong>69.73%</strong> 16K reasoning at 9B). (<a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 HF Collection</a>)</li>
-<li><strong>🔬 Methods</strong> — Open-sourced in-house <strong>[CalibFlow](#methods)</strong> (general anchor <code>λ_gen</code> + smooth 2-pass IRLS), <strong>[CADS-Flow](#methods)</strong> (lightweight specialist-only dual-subspace spectral flow), and <strong>[ModuleFit](#methods)</strong> (hierarchical module activation fitting, powering Domain-Mix 2B).</li>
-<li><strong>🧰 Toolkit &amp; Agent</strong> — Launched <strong>Uni-merge Toolkit</strong> (<strong>17 baselines</strong>) &amp; <strong>[Auto-Merge Agent](#agent-auto-merge)</strong> ([<code>SKILL.md</code>](skills/unimerge-auto-merge/SKILL.md) + 9-domain answer-free calibration builder).</li>
-</ul>
-<p>&lt;a id=&quot;capabilities&quot;&gt;&lt;/a&gt;</p>
-<h2>✨ Key Capabilities</h2>
-<ul>
-<li><strong>In-House Methods + 17 Baselines</strong> — Led by training-free <strong>CalibFlow</strong>, <strong>CADS-Flow</strong>, and <strong>ModuleFit</strong>, unifying 17 merging algorithms</li>
+<li><strong>🔬 Methods</strong> — Open-sourced in-house <strong>[CalibFlow](#methods)</strong> (general anchor <code>λ_gen</code> + smooth 2-pass IRLS), <strong>[CADS-Flow](#methods)</strong> (lightweight specialist-only dual-subspace spectral flow), and <strong>[ModuleFit](#methods)</strong> (hierarchical module activation fitting, powering Domain-Mix 2B). ([Papers](#research-benchmark) for CalibFlow and ModuleFit · arXiv coming soon)</li>
+<li><strong>🧰 Toolkit &amp; Agent</strong> — Launched <strong>Uni-merge Toolkit</strong></li>
 </ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
