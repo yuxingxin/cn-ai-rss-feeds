@@ -40,13 +40,12 @@
 <p>|  | MATH-500 | 0.00 | <strong>12.00</strong> | <strong>+12.00</strong> |</p>
 <p>|  | LiveCodeBench | 0.00 | <strong>1.14</strong> | <strong>+1.14</strong> |</p>
 <p>| <strong>Specialist Improved Avg</strong> | <strong>9 benchmarks</strong> | <strong>23.28</strong> | <strong>39.35</strong> | <strong>+16.07</strong> |</p>
+<blockquote><p>*Note*: Under the unified default thinking protocol (same as 2B/4B/9B), <code>Qwen3.5-0.8B</code> Base loops without closing <code>&lt;/think&gt;</code> on thinking benchmarks; merging restores <code>&lt;/think&gt;</code> closure to 89.2% on GSM8K.</p></blockquote>
 <h2>Merged Experts (5 General LLM + 5 General MLLM)</h2>
 <p>All 10 participating specialists are fine-tuned from <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> and released under <strong>Apache-2.0</strong>.</p>
 <p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
 <p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| <a href="https://huggingface.co/occ-ai/Qwen3.5-0.8B-Unloop">occ-ai/Qwen3.5-0.8B-Unloop</a> | Qwen3.5-0.8B | General | LLM | Instruction &amp; Reasoning | GSM8K, MMLU |</p>
-<p>| <a href="https://huggingface.co/apodex/Apodex-1.0-0.8B-SFT">apodex/Apodex-1.0-0.8B-SFT</a> | Qwen3.5-0.8B | General | LLM | Agent &amp; General SFT | ARC-Challenge, BBH |</p>
-<p>| [qvac/BotPsy-</p>]]></content:encoded>
+<p>| <a href="https://huggingface.co/occ-ai/Qwen3.5-0.8B-Unloop">occ-ai/Qwen3.5-0.8B-Unloop</a> | Qwen3.5-0.8B | General | LLM | Instru</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
