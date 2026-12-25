@@ -5,8 +5,52 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 15:00:26 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 22:54:27 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</title>
+      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</guid>
+      <pubDate>Thu, 24 Dec 2026 22:54:27 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1。Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-0.8B https://huggingface.co/Qwen/Qwen3.5-0.8B · 9B…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</code>。</p>
+<h2>Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</h2>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Base: Qwen3.5-0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1">4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">2B</a> · <strong>0.8B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</strong> fuses <strong>16 Apache-2.0 open-source specialists (10 General + 6 Vertical across LLM &amp; MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> into a single <code>1.75 GB</code> <code>bfloat16</code> checkpoint via <strong>ModuleFit (hierarchical FP64 activation fitting)</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>MMLU</strong> <code>3.9 → 52.8</code> (<strong>+49.0</strong>), <strong>GSM8K</strong> <code>0.0 → 49.0</code> (<strong>+49.0</strong>), <strong>MATH-500 (16K)</strong> <code>0.0 → 30.6</code> (<strong>+30.6</strong>), <strong>ARC-Challenge</strong> <code>43.4 → 66.3</code> (<strong>+22.9</strong>), <strong>MMBench-EN</strong> <code>62.7 → 80.2</code> (<strong>+17.5</strong>), <strong>MMMU</strong> <code>22.3 → 37.8</code> (<strong>+15.5</strong>), <strong>EmbSpatial</strong> <code>57.9 → 65.5</code> (<strong>+7.6</strong>), <strong>AfriMMLU</strong> <code>24.4 → 29.6</code> (<strong>+5.2</strong>), <strong>ThaiOCRBench</strong> <code>24.0 → 28.9</code> (<strong>+4.9</strong>).</p>
+<h2>Highlights (Gains vs Base)</h2>
+<h3>General Benchmarks (Common-8)</h3>
+<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
+<p>| :--- | ---: | ---: | ---: |</p>
+<p>| ARC-Challenge | 43.43 | <strong>66.30</strong> | <strong>+22.87</strong> |</p>
+<p>| MMBench-EN | 62.70 | <strong>80.20</strong> | <strong>+17.50</strong> |</p>
+<p>| MMMU | 22.33 | <strong>37.78</strong> | <strong>+15.45</strong> |</p>
+<p>| BBH | 31.26 | <strong>38.37</strong> | <strong>+7.11</strong> |</p>
+<p>| IFEval | 52.50 | <strong>57.30</strong> | <strong>+4.80</strong> |</p>
+<p>| C-Eval | 42.35 | <strong>46.73</strong> | <strong>+4.38</strong> |</p>
+<p>| MMStar | 50.20 | <strong>51.93</strong> | <strong>+1.73</strong> |</p>
+<p>| <strong>Common-8 Improved Avg (7 benchmarks)</strong> | <strong>43.54</strong> | <strong>54.09</strong> | <strong>+10.55</strong> |</p>
+<h3>Specialist Benchmarks</h3>
+<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
+<p>| :--- | :--- | ---: | ---: | ---: |</p>
+<p>| <strong>LLM General</strong> | GSM8K | 0.00 | <strong>48.98</strong> | <strong>+48.98</strong> |</p>
+<p>|  | MMLU | 3.86 | <strong>52.84</strong> | <strong>+48.98</strong> |</p>
+<p>| <strong>LLM Vertical</strong> | AfriMMLU | 24.40 | <strong>29.60</strong> | <strong>+5.20</strong> |</p>
+<p>|  | MedQA | 38.65 | <strong>41.95</strong> | <strong>+3.30</strong> |</p>
+<p>|  | MedMCQA | 38.30 | <strong>40.20</strong> | <strong>+1.90</strong> |</p>
+<p>| <strong>MLLM General</strong> | Jev-Decisions | 35.00 | <strong>37.20</strong> | <strong>+2.20</strong> |</p>
+<p>|  | ScreenSpot-Pro | 17.58 | <strong>18.72</strong> | <strong>+1.14</strong> |</p>
+<p>| <strong>MLLM Vertical</strong> | EmbSpatial | 57.90 | <strong>65.50</strong> | <strong>+7.60</strong> |</p>
+<p>|  | ThaiOCRBench | 24.03 | <strong>28.90</strong> | <strong>+4.87</strong> |</p>
+<p>|  | Chinese-EcomQA | 67.05 | <strong>69.36</strong> | <strong>+2.31</strong> |</p>
+<p>| <strong>16K Thinking</strong> | MATH-500 | 0.00 | <strong>30.60</strong> | <strong>+30.60</strong> |</p>
+<p>|  | LiveCodeBench | 0.00 | <strong>6.29</strong> | <strong>+6.29</strong> |</p>
+<p>|  | GPQA-Diamond | 0.00 | <strong>4.04</strong> | <strong>+4.04</strong> |</p>
+<p>| <strong>Specialist Improved Avg</strong> | <strong>13 benchmarks</strong> | <strong>23.60</strong> | <strong>36.48</strong> | <strong>+12.88</strong> |</p>
+<blockquote><p>*Note*: Under the unified default thinking protocol (same as 2B/4B/9B), <code>Qwen3.5-0.8B</code> Base loops without closing <code>&lt;/think&gt;</code> on thinking b</p></blockquote>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-0.8B-General-10in1</title>
       <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1</link>
@@ -15,7 +59,7 @@
       <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-0.8B-General-10in1。Uni-Merge-Qwen3.5-0.8B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-0.8B https://huggingface.co/Qwen/Qwen3.5-0.8B · 9B…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1</code>。</p>
 <h2>Uni-Merge-Qwen3.5-0.8B-General-10in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Base: Qwen3.5-0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1">2B</a> · <strong>0.8B</strong> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Base: Qwen3.5-0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1">2B</a> · <strong>0.8B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1">Domain-Mix 16-in-1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
 <p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen3.5-0.8B-General-10in1</strong> fuses <strong>10 Apache-2.0 open-source general specialists (5 LLM + 5 MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> into a single <code>1.75 GB</code> <code>bfloat16</code> checkpoint via <strong>CalibFlow (<code>λ_gen = 1.0</code>, 2-pass smooth-tanh IRLS)</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>GSM8K</strong> <code>0.0 → 46.1</code> (<strong>+46.1</strong>), <strong>MMLU</strong> <code>3.9 → 37.5</code> (<strong>+33.6</strong>), <strong>ARC-Challenge</strong> <code>43.4 → 72.3</code> (<strong>+28.8</strong>), <strong>Jev-Decisions</strong> <code>35.0 → 60.0</code> (<strong>+25.0</strong>), <strong>GPQA-Diamond</strong> <code>0.0 → 20.2</code> (<strong>+20.2</strong>), <strong>MMBench-EN</strong> <code>62.7 → 81.5</code> (<strong>+18.8</strong>), <strong>MMMU</strong> <code>22.3 → 38.7</code> (<strong>+16.3</strong>).</p>
 <h2>Highlights (Gains vs Base)</h2>
 <h3>General Benchmarks (Common-8)</h3>
@@ -45,7 +89,7 @@
 <p>All 10 participating specialists are fine-tuned from <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> and released under <strong>Apache-2.0</strong>.</p>
 <p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
 <p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| <a href="https://huggingface.co/occ-ai/Qwen3.5-0.8B-Unloop">occ-ai/Qwen3.5-0.8B-Unloop</a> | Qwen3.5-0.8B | General | LLM | Instru</p>]]></content:encoded>
+<p>| [occ-ai/Qwen3.5-0.8B-</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -267,7 +311,7 @@
       <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-2B-DomainMix-16in1。Uni-Merge-Qwen3.5-2B-DomainMix-16in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-2B https://huggingface.co/Qwen/Qwen3.5-2B · 9B…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1</code>。</p>
 <h2>Uni-Merge-Qwen3.5-2B-DomainMix-16in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Base: Qwen3.5-2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1">4B</a> · <strong>2B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Base: Qwen3.5-2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1">4B</a> · <strong>2B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1">0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
 <p><strong>Standing on the shoulders of open-source giants</strong>, <strong>Uni-Merge-Qwen3.5-2B-DomainMix-16in1</strong> fuses <strong>16 open-source specialists (10 General + 6 Vertical)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen/Qwen3.5-2B</a> into a single <code>bfloat16</code> model via <strong>ModuleFit</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>GSM8K</strong> <code>20.7 → 81.0</code> (<strong>+60.3</strong>), <strong>MATH-500</strong> <code>12.0 → 57.8</code> (<strong>+45.8</strong>), <strong>MMLU</strong> <code>33.5 → 65.3</code> (<strong>+31.9</strong>), <strong>GPQA-Diamond</strong> <code>4.5 → 21.2</code> (<strong>+16.7</strong>).</p>
 <h2>Highlights (Gains vs Base)</h2>
 <h3>General Benchmarks (Common-8)</h3>
@@ -303,7 +347,7 @@
 <p>All 16 participating specialists are fine-tuned from the same base checkpoint (<a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen/Qwen3.5-2B</a>).</p>
 <p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
 <p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| <a href="https://huggingface.co/empero-ai/Qwen3.8-2B-Distill">empero-ai/Qwen3.8-2B-Distill</a> | Qwen3.5-2B | General |</p>]]></content:encoded>
+<p>| [empero-ai/Qwen3.8-2B-Dis</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -316,7 +360,7 @@
       <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-4B-DomainMix-16in1。Uni-Merge-Qwen3.5-4B-DomainMix-16in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-4B https://huggingface.co/Qwen/Qwen3.5-4B · 9B…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1</code>。</p>
 <h2>Uni-Merge-Qwen3.5-4B-DomainMix-16in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Base: Qwen3.5-4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <strong>4B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Base: Qwen3.5-4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <strong>4B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1">0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
 <p><strong>Standing on the shoulders of open-source giants</strong>, <strong>Uni-Merge-Qwen3.5-4B-DomainMix-16in1</strong> fuses <strong>16 open-source specialists (10 General + 6 Vertical)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen/Qwen3.5-4B</a> into a single <code>bfloat16</code> model via <strong>CADS-Flow</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>MATH-500</strong> <code>50.4 → 79.0</code> (<strong>+28.6</strong>), <strong>MMLU</strong> <code>57.0 → 83.0</code> (<strong>+26.0</strong>), <strong>GSM8K</strong> <code>75.4 → 94.0</code> (<strong>+18.7</strong>), <strong>MMMU</strong> <code>40.4 → 56.3</code> (<strong>+15.9</strong>).</p>
 <h2>Highlights (Gains vs Base)</h2>
 <h3>General Benchmarks (Common-8)</h3>
@@ -353,55 +397,7 @@
 <p>All 16 participating specialists are fine-tuned from the same base checkpoint (<a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen/Qwen3.5-4B</a>).</p>
 <p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
 <p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| <a href="https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder">ccore/Qwen3.5-4B-3D-Coder</a> | Qwen3</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-9B-DomainMix-16in1</title>
-      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1</guid>
-      <pubDate>Wed, 23 Dec 2026 01:45:04 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-9B-DomainMix-16in1。Uni-Merge-Qwen3.5-9B-DomainMix-16in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-9B https://huggingface.co/Qwen/Qwen3.5-9B · 9B · 4B…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1</code>。</p>
-<h2>Uni-Merge-Qwen3.5-9B-DomainMix-16in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Base: Qwen3.5-9B</a> · <strong>9B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1">4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
-<p><strong>Standing on the shoulders of open-source giants</strong>, <strong>Uni-Merge-Qwen3.5-9B-DomainMix-16in1</strong> fuses <strong>16 open-source specialists (10 General + 6 Vertical)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen/Qwen3.5-9B</a> into a single <code>bfloat16</code> model via <strong>CalibFlow (λ_gen=1.0, 2-Pass)</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>MATH-500</strong> <code>51.2 → 81.0</code> (<strong>+29.8</strong>), <strong>GSM8K</strong> <code>69.8 → 95.4</code> (<strong>+25.6</strong>), <strong>MMLU</strong> <code>67.2 → 84.6</code> (<strong>+17.4</strong>), <strong>LiveCodeBench</strong> <code>26.9 → 38.3</code> (<strong>+11.4</strong>).</p>
-<h2>Highlights (Gains vs Base)</h2>
-<h3>General Benchmarks (Common-8)</h3>
-<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | ---: | ---: | ---: |</p>
-<p>| MMStar | 67.53 | <strong>70.53</strong> | <strong>+3.00</strong> |</p>
-<p>| MMMU | 57.78 | <strong>60.33</strong> | <strong>+2.55</strong> |</p>
-<p>| BBH | 52.44 | <strong>53.78</strong> | <strong>+1.34</strong> |</p>
-<p>| MMBench-EN | 89.90 | <strong>90.60</strong> | <strong>+0.70</strong> |</p>
-<p>| C-Eval | 77.27 | <strong>77.86</strong> | <strong>+0.59</strong> |</p>
-<p>| <strong>Common-8 Improved Avg (5 benchmarks)</strong> | <strong>68.98</strong> | <strong>70.62</strong> | <strong>+1.64</strong> |</p>
-<h3>Specialist Benchmarks</h3>
-<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | :--- | ---: | ---: | ---: |</p>
-<p>| <strong>LLM General</strong> | GSM8K | 69.75 | <strong>95.38</strong> | <strong>+25.63</strong> |</p>
-<p>|  | MMLU | 67.23 | <strong>84.63</strong> | <strong>+17.40</strong> |</p>
-<p>| <strong>LLM Vertical</strong> | AfriMMLU | 41.80 | <strong>50.00</strong> | <strong>+8.20</strong> |</p>
-<p>|  | FLORES-200 | 60.55 | <strong>62.13</strong> | <strong>+1.58</strong> |</p>
-<p>| <strong>MLLM General</strong> | Jev-Decisions | 55.40 | <strong>66.50</strong> | <strong>+11.10</strong> |</p>
-<p>|  | HR-Bench-4K | 72.62 | <strong>78.63</strong> | <strong>+6.01</strong> |</p>
-<p>|  | ScreenSpot-Pro | 41.75 | <strong>46.87</strong> | <strong>+5.12</strong> |</p>
-<p>|  | ZoomBench | 48.70 | <strong>51.66</strong> | <strong>+2.96</strong> |</p>
-<p>|  | olmOCR-Bench | 49.62 | <strong>50.40</strong> | <strong>+0.78</strong> |</p>
-<p>| <strong>MLLM Vertical</strong> | EmbSpatial | 70.40 | <strong>81.60</strong> | <strong>+11.20</strong> |</p>
-<p>|  | Chinese-EcomQA | 74.57 | <strong>77.46</strong> | <strong>+2.89</strong> |</p>
-<p>|  | PathVQA | 36.90 | <strong>37.30</strong> | <strong>+0.40</strong> |</p>
-<p>| <strong>16K Thinking</strong> | MATH-500 | 51.20 | <strong>81.00</strong> | <strong>+29.80</strong> |</p>
-<p>|  | LiveCodeBench | 26.86 | <strong>38.29</strong> | <strong>+11.43</strong> |</p>
-<p>| <strong>Specialist Improved Avg</strong> | <strong>14 benchmarks</strong> | <strong>54.81</strong> | <strong>64.42</strong> | <strong>+9.61</strong> |</p>
-<h2>Merged Experts (5+5 General + 3+3 Vertical = 16 Specialists)</h2>
-<p>All 16 participating specialists are fine-tuned from the same base checkpoint (<a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen/Qwen3.5-9B</a>).</p>
-<p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
-<p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| <a href="https://huggingface.co/ornith-ai/Ornith-1.5-9B">ornith-ai/Ornith-1.5-9B</a> | Qwen3.5-9B | General | LLM | Code &amp; Reasoning | GSM8K, MMLU, HumanEval+, LiveCodeBench (16K) |</p>
-<p>| [empero-ai/Qwen3.</p>]]></content:encoded>
+<p>| [</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -729,7 +725,7 @@
 <p>&lt;a href=&quot;#methods&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&amp;logo=pytorch&amp;logoColor=white&quot; alt=&quot;Merge Toolkit · 17 Baselines&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://arxiv.org/abs/2612.38977&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Paper-arXiv%3A2612.38977-b91c1c?style=flat-square&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;CalibFlow Technical Report · arXiv:2612.38977&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/inclusionAI/MergeBench-VL&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&amp;logo=huggingface&amp;logoColor=white&quot; alt=&quot;Benchmark · MergeBench-VL&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/uni-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/HuggingFace-7%20Checkpoints-fbbf24?style=flat-square&amp;logo=huggingface&amp;logoColor=111827&quot; alt=&quot;HuggingFace Collection&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/uni-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/HuggingFace-8%20Checkpoints-fbbf24?style=flat-square&amp;logo=huggingface&amp;logoColor=111827&quot; alt=&quot;HuggingFace Collection&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;#agent-auto-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square&quot; alt=&quot;Agent · Auto-Merge Skill&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;mailto:yanhong.sjtu@gmail.com&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Contact-yanhong.sjtu%40gmail.com-0d9488?style=flat-square&amp;logo=gmail&amp;logoColor=white&quot; alt=&quot;Contact · Yan Hong&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
@@ -748,7 +744,7 @@
 <blockquote><p>Follow the latest <strong>open-weight models</strong>, <strong>in-house merging algorithms</strong>, <strong>merging benchmarks</strong>, and <strong>toolkit releases</strong> — synced with our <a href="https://www.inclusion-ai.org/Uni-merge/#releases">Project Page</a>.</p></blockquote>
 <h3><code>2026-12</code></h3>
 <ul>
-<li><strong>📦 Models</strong> — Released <strong>[Domain-Mix 16-in-1](#domain-mix-16in1)</strong> (<code>2B/4B/9B</code>, e.g., 9B <code>MATH-500</code> <code>51.2→81.0</code> <strong>+29.8</strong>, <code>GSM8K</code> <code>69.8→95.4</code> <strong>+25.6</strong>, <code>EmbSpatial</code> <code>70.4→81.6</code> <strong>+11.2</strong>, <code>ScreenSpot-Pro</code> <code>41.8→46.9</code> <strong>+5.1</strong>) &amp; <strong>[General-10in1](#general-10in1)</strong> (<code>0.8B/2B/4B/9B</code>, e.g., 9B <code>MATH-500</code> <code>51.2→87.4</code> <strong>+36.2</strong>, <code>LiveCodeBench</code> <code>26.9→48.6</code> <strong>+21.7</strong>; 2B <code>GSM8K</code> <code>20.7→79.8</code> <strong>+59.1</strong>; <strong>0.8B</strong> <code>GSM8K</code> <code>0.0→46.1</code> <strong>+46.1</strong>, <code>ARC-C</code> <code>43.4→72.3</code> **+28.</li>
+<li><strong>📦 Models</strong> — Released <strong>[Domain-Mix 16-in-1](#domain-mix-16in1)</strong> (<code>0.8B/2B/4B/9B</code>, e.g., 9B <code>MATH-500</code> <code>51.2→81.0</code> <strong>+29.8</strong>, <code>GSM8K</code> <code>69.8→95.4</code> <strong>+25.6</strong>, <code>EmbSpatial</code> <code>70.4→81.6</code> <strong>+11.2</strong>, <code>ScreenSpot-Pro</code> <code>41.8→46.9</code> <strong>+5.1</strong>; <strong>0.8B</strong> <code>MMLU</code> <code>3.9→52.8</code> <strong>+49.0</strong>, <code>GSM8K</code> <code>0.0→49.0</code> <strong>+49.0</strong>, <code>MATH-500</code> <code>0.0→30.6</code> <strong>+30.6</strong>) &amp; <strong>[General-10in1](#general-10in1)</strong> (<code>0.8B/2B/4B/9B</code>, e.g., 9B <code>MATH-500</code> <code>51.2→87.4</code> <strong>+36.2</strong>, <code>LiveCodeBench</code> <code>26.9→48.6</code> **+2</li>
 </ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
