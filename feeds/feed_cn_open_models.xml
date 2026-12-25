@@ -111,7 +111,7 @@
 <p>Ling-3.3-flash demonstrates stronger scientific reasoning and complex problem-solving capabilities, with scores rising from 19.1% to <strong>39.0%</strong> on <strong>Terminal-Bench-Science 0.1</strong> and from 18.5 to <strong>37.1</strong> on <strong>HLE Diamond</strong>. Its ability to automate complex, multi-step workflows also improves considerably, with its <strong>AutomationBench-AA</strong> score climbing from 64.4 to <strong>78.7</strong>.</p>
 <p>Ling-3.3-flash also makes significant progress in professional document understanding and factual reliability. On <strong>GDP.pdf</strong>, Ling-3.3-flash meets every requirement on <strong>38.0%</strong> of tasks, up from 24.8% for Ling-3.2-flash. On <strong>AA-Omniscience</strong>, it reduces the hallucination rate by <strong>40%</strong>, from 34.7% to <strong>20.8%</strong>, while improving accuracy from 31.8% to <strong>34.0%</strong>.</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;https://intranetproxy.alipay.com/skylark/lark/0/2026/png/308395/1798200084763-c1a00f14-b79d-4993-9656-0f52393f2601.png&quot; alt=&quot;Ling-3.3-flash benchmark results&quot; style=&quot;max-width: 100%; height: auto;&quot; /&gt;</p>
+<p>&lt;img src=&quot;https://cdn-uploads.huggingface.co/production/uploads/65d6aba7dee9f442f8ea7ded/N2klVniZjhw4hYyYGe42S.png&quot; alt=&quot;Ling-3.3-flash benchmark results&quot; style=&quot;max-width: 100%; height: auto;&quot; /&gt;</p>
 <p>&lt;/p&gt;</p>
 <blockquote><p><strong>FrontierCode-AA 2.0</strong>：Evaluated by AA.</p></blockquote>
 <p>&gt;</p>
@@ -125,7 +125,45 @@
 <p>&gt;</p>
 <blockquote><p><strong>Toolathlon</strong>：We added safeguards against benchmark hacking and improved 28 of Toolathlon’s 108 tasks by fixing execution environments, refining scoring logic, and correcting task instructions and reference answers.</p></blockquote>
 <p>&gt;</p>
-<blockquote><p><strong>BrowseComp</strong>：BrowseComp is evaluated with a single agent using context management (context compression threshold: 200k tok</p></blockquote>]]></content:encoded>
+<blockquote><p><strong>BrowseComp</strong>：BrowseComp is evaluated with a single agent using context management (context compression threshold: 200k tokens), and accu</p></blockquote>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Ling-3.3-flash-dspark</title>
+      <link>https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark</guid>
+      <pubDate>Thu, 24 Dec 2026 06:17:30 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Ling-3.3-flash-dspark。Ling-3.3-flash-dspark Model Overview Ling-3.3-flash-dspark-bf16 is a draft model for speculative decoding with Ling-3.3-flash https://huggingface.co/inclusionAI/Ling-3.3-flash on text-only and vision-language tasks. It proposes up to five tokens in parallel for verification. Three MoE Transformer layers process hidden states from the target’s last three CSA layers. Each uses sliding window attention SWA over up to…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Ling-3.3-flash-dspark</code>。</p>
+<h2>Ling-3.3-flash-dspark</h2>
+<h2>Model Overview</h2>
+<p><strong>Ling-3.3-flash-dspark-bf16</strong> is a draft model for speculative decoding with <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Ling-3.3-flash</a> on text-only and vision-language tasks. It proposes up to five tokens in parallel for verification.</p>
+<p>Three MoE Transformer layers process hidden states from the target’s last three CSA layers. Each uses sliding window attention (SWA) over up to 2,048 preceding tokens and activates 4 of 128 routed experts per token. A low-rank Markov head models token dependencies within each block, and a confidence head estimates per-token acceptance probabilities for adaptive verification. Excluding the shared token embeddings and LM head, the model has approximately <strong>6.43B total parameters</strong> and <strong>0.58B active parameters per token</strong>.</p>
+<p>We trained the draft model on a mix of text-only and vision-language data using <strong>FP8 mixed precision</strong> and <strong>512K-token sequences</strong>. The released <strong>BF16</strong> weights can be quantized to FP8 for inference.</p>
+<h2>Acceptance Length</h2>
+<p>We evaluated the draft model using <strong>5 speculative tokens</strong> per round, <code>temperature=1.0</code>, <code>top_p=0.95</code>, and <code>top_k=20</code>.</p>
+<p>| Group | Benchmark | Acceptance Length (5 draft tokens) |</p>
+<p>| :--- | :--- | ---: |</p>
+<p>| NLP | GSM8K | 4.616 |</p>
+<p>|  | MATH-500 | 4.624 |</p>
+<p>|  | AIME 2025 | 4.332 |</p>
+<p>|  | HumanEval | 4.671 |</p>
+<p>|  | MBPP | 4.608 |</p>
+<p>|  | LiveCodeBench | 4.129 |</p>
+<p>|  | MT-Bench | 3.334 |</p>
+<p>|  | Alpaca | 3.103 |</p>
+<p>|  | Arena-Hard-v2 | 3.306 |</p>
+<p>| VL | MMMU-Pro | 3.563 |</p>
+<p>|  | MathVision | 3.704 |</p>
+<p>|  | CharXiv | 4.289 |</p>
+<p>| Long context | AA-LCR | 4.346 |</p>
+<p>|  | HLE-NLP | 3.676 |</p>
+<p>|  | HLE-VL | 3.469 |</p>
+<p>Acceptance length (AL) measures the average number of tokens generated per verification round, including the bonus token, aggregated across all requests for each benchmark (Token Micro).</p>
+<h2>Serving with SGLang</h2>
+<p>For full instructions on serving with DSpark, see the <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash#quickstart">Ling-3.3-flash Quickstart</a>.</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -135,55 +173,48 @@
       <link>https://github.com/inclusionAI/cyber-jev-bench</link>
       <guid isPermaLink="true">https://github.com/inclusionAI/cyber-jev-bench</guid>
       <pubDate>Thu, 24 Dec 2026 03:32:31 GMT</pubDate>
-      <description>Benchmarking AI decision-making across seven core cybersecurity domains and beyond, with interactive text and vision leaderboards, model comparisons, and offline scoring tools.。&lt;h1 align=&quot;center&quot; &lt;picture &lt;source media=&quot; prefers-color-scheme: dark &quot; srcset=&quot;docs/assets/cyber-jev-bench-dark.svg&quot; &lt;img src=&quot;docs/assets/cyber-jev-bench-light.svg&quot; width=&quot;406&quot; alt=&quot;Cyber-Jev-Bench&quot; &lt;/picture &lt;/h1 &lt;h3 align=&quot;center&quot; Cybersecurity Decision Benchmark&lt;/h3 &lt;p align=&quot;center&quot; &lt;img…</description>
+      <description>Benchmarking AI decision-making across seven core cybersecurity domains and beyond, with interactive text and vision leaderboards, model comparisons, and offline scoring tools.。&lt;p align=&quot;center&quot; &lt;a href=&quot;https://huggingface.co/spaces/inclusionAI/cyber-jev-bench&quot; &lt;picture &lt;source media=&quot; max-width: 600px and prefers-color-scheme: dark &quot; srcset=&quot;docs/assets/cyber-jev-bench-dark.svg&quot; &lt;source media=&quot; max-width: 600px &quot; srcset=&quot;docs/assets/cyber-jev-bench-light.svg&quot; &lt;source…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/cyber-jev-bench">inclusionAI/cyber-jev-bench</a>：Benchmarking AI decision-making across seven core cybersecurity domains and beyond, with interactive text and vision leaderboards, model comparisons, and offline scoring tools.。</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;</p>
-<p>&lt;picture&gt;</p>
-<p>&lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;docs/assets/cyber-jev-bench-dark.svg&quot;&gt;</p>
-<p>&lt;img src=&quot;docs/assets/cyber-jev-bench-light.svg&quot; width=&quot;406&quot; alt=&quot;Cyber-Jev-Bench&quot;&gt;</p>
-<p>&lt;/picture&gt;</p>
-<p>&lt;/h1&gt;</p>
-<p>&lt;h3 align=&quot;center&quot;&gt;Cybersecurity Decision Benchmark&lt;/h3&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;web/assets/ant.png&quot; height=&quot;22&quot; align=&quot;middle&quot; alt=&quot;&quot;&gt;&amp;nbsp;</p>
-<p>&lt;img src=&quot;docs/assets/ant-ai-security-lab-en.svg&quot; height=&quot;24&quot; align=&quot;middle&quot; alt=&quot;Ant AI Security Lab&quot;&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/spaces/inclusionAI/cyber-jev-bench&quot;&gt;&lt;picture&gt;</p>
+<p>&lt;source media=&quot;(max-width: 600px) and (prefers-color-scheme: dark)&quot; srcset=&quot;docs/assets/cyber-jev-bench-dark.svg&quot;&gt;</p>
+<p>&lt;source media=&quot;(max-width: 600px)&quot; srcset=&quot;docs/assets/cyber-jev-bench-light.svg&quot;&gt;</p>
+<p>&lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;docs/assets/cover-dark.svg&quot;&gt;</p>
+<p>&lt;img src=&quot;docs/assets/cover-light.svg&quot; width=&quot;100%&quot; alt=&quot;Cyber-Jev-Bench&quot;&gt;</p>
+<p>&lt;/picture&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;Cybersecurity Decision Benchmark&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;Benchmarking cybersecurity decisions across text and vision&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;web/assets/ant.png&quot; height=&quot;28&quot; align=&quot;middle&quot; alt=&quot;&quot;&gt;&amp;nbsp;&lt;img src=&quot;docs/assets/ant-ai-security-lab-en.svg&quot; height=&quot;30&quot; align=&quot;middle&quot; alt=&quot;Ant AI Security Lab&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;docs/README.zh-CN.md&quot;&gt;简体中文&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;https://huggingface.co/spaces/inclusionAI/cyber-jev-bench&quot;&gt;Leaderboard&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;docs/SCORING.md&quot;&gt;Scoring&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;docs/DATA.md&quot;&gt;Results&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;submissions/README.md&quot;&gt;Model evaluations&lt;/a&gt;</p>
+<p>&lt;strong&gt;&lt;a href=&quot;https://huggingface.co/spaces/inclusionAI/cyber-jev-bench&quot;&gt;Leaderboard&lt;/a&gt;&lt;/strong&gt; &amp;nbsp;·&amp;nbsp;</p>
+<p>&lt;a href=&quot;#quick-start&quot;&gt;Quick Start&lt;/a&gt; &amp;nbsp;·&amp;nbsp;</p>
+<p>&lt;a href=&quot;docs/README.zh-CN.md&quot;&gt;简体中文&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
-<p>Cyber-Jev-Bench evaluates security decisions on two separately ranked tracks, <strong>Text</strong> and <strong>Vision</strong>. This repository contains the interactive leaderboard, aggregate results and offline scoring tools. Evaluation items, answer keys and individual model responses remain private.</p>
+<p>&lt;p align=&quot;center&quot;&gt;This repository includes the interactive leaderboards, aggregate results and offline scoring tools.&lt;br&gt;Evaluation items, answer keys and individual predictions remain private.&lt;/p&gt;</p>
+<p>&lt;h2 align=&quot;center&quot;&gt;Leaderboard Snapshot&lt;/h2&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;V1.0&lt;/strong&gt; · December 25, 2026 · &lt;a href=&quot;docs/DATA.md&quot;&gt;Data guide&lt;/a&gt;&lt;/p&gt;</p>
+<p>&lt;div align=&quot;center&quot;&gt;</p>
+<p>| Track | Ranked models | Questions evaluated |</p>
+<p>| :--- | ---: | ---: |</p>
+<p>| [<strong>Text</strong>](data/leaderboard/text.jsonl) | 127 | 92,980 |</p>
+<p>| [<strong>Vision</strong>](data/leaderboard/vision.jsonl) | 60 | 64,414 |</p>
+<p>&lt;/div&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;Text&lt;/strong&gt; and &lt;strong&gt;Vision&lt;/strong&gt; are ranked separately. A model can appear on both tracks.&lt;br&gt;Filter by model size or select &lt;strong&gt;Compare&lt;/strong&gt; to see score differences across all seven domains.&lt;/p&gt;</p>
 <h2>Inside Cyber-Jev-Bench</h2>
-<p><strong>Decision-Centric Evaluation</strong>&lt;br&gt;</p>
-<p>An administrator and an intruder can run the same command. Models must weigh the evidence and apply security policies to decide how to respond, even when context is incomplete.</p>
-<p><strong>Real-World Coverage</strong>&lt;br&gt;</p>
-<p>Over 200 security decision tasks draw on public datasets, open-source security projects and real-world operations. They span seven core cybersecurity domains and extend to broader safety and security challenges such as <strong>content moderation and risk assessment.</strong></p>
-<p><strong>Design and Validation</strong>&lt;br&gt;</p>
-<p>Each task specifies the decision, the context and the scoring criteria. We remove duplicates, manually review the remaining items and independently recompute leaderboard scores.</p>
-<h2>Leaderboard snapshot</h2>
-<p><strong>V1.0 · December 25, 2026</strong></p>
-<p>| Track | Ranked entries | Questions evaluated |</p>
-<p>| --- | ---: | ---: |</p>
-<p>| [Text](data/leaderboard/text.jsonl) | 127 | 92,980 |</p>
-<p>| [Vision](data/leaderboard/vision.jsonl) | 60 | 64,414 |</p>
-<p>Each entry represents one model on one track. A model can appear on both tracks. Use <strong>Compare</strong> on the leaderboard to see where two models differ across the seven domains.</p>
-<h2>Explore locally</h2>
-<p>From the repository root, run these commands with <strong>Python 3.10+</strong>. The build uses only the standard library and works offline.</p>
-<p>```sh</p>
-<p>python3 scripts/snapshot.py</p>
-<p>python3 scripts/build_site.py --out dist/site</p>
-<p>python3 scripts/verify_hub.py --site dist/site</p>
-<p>```</p>
-<p>Open <code>dist/site/index.html</code> in a modern browser. Switch tracks, search for a model, compare two profiles, or filter by parameter count. The interface supports English and Simplified Chinese. For subsequent builds, choose a new or empty output directory.</p>
-<p>The [build guide](docs/RELEASE.md) also covers the standalone HTML edition for static hosting.</p>
-<h2>What the scores measure</h2>
+<h3>Decision-Centric Evaluation</h3>
+<p>Understanding security concepts is only part of the challenge. An administrator and an intruder can run the same command. Across text and vision tasks, Cyber-Jev-Bench evaluates how well models interpret evidence, reason about context, and apply policies to make sound security decisions under uncertainty.</p>
+<h3>Real-World Coverage</h3>
+<p>Cyber-Jev-Bench brings together over 200 security decision tasks drawn from public datasets, open-source security projects, and real-world security operations. It spans seven core cybersecurity domains and extends to broader safety and security challenges such as content moderation and risk assessment.</p>
+<h3>Design and Validation</h3>
+<p>Each task in Cyber-Jev-Bench is designed around a specific security decision, with relevant context and clear scoring criteria. Evaluation items undergo manual review after deduplication. Leaderboard scores are independently recomputed for verification.</p>
+<h2>Seven Core Domains</h2>
 <p>| Domain | Decisions assessed |</p>
-<p>| --- | --- |</p>
+<p>| :--- | :--- |</p>
 <p>| <strong>D1</strong> · Endpoint &amp; Workload Security | Identify malicious files and suspicious processes, triage alerts and check host and container configurations. |</p>
-<p>| <strong>D2</strong> · Network &amp; Communications Security | Detect intrusions, protocol abuse, data exfiltration and wireless</p>]]></content:encoded>
+<p>| <strong>D2</strong> · Network &amp; Communications Security | Detect intrusions, protocol abuse, data exfiltration and wir</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
@@ -396,55 +427,6 @@
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-2B-DomainMix-16in1</title>
-      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1</guid>
-      <pubDate>Wed, 23 Dec 2026 01:45:27 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-2B-DomainMix-16in1。Uni-Merge-Qwen3.5-2B-DomainMix-16in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-2B https://huggingface.co/Qwen/Qwen3.5-2B · 9B…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1</code>。</p>
-<h2>Uni-Merge-Qwen3.5-2B-DomainMix-16in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Base: Qwen3.5-2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1">4B</a> · <strong>2B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1">0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
-<p><strong>Standing on the shoulders of open-source giants</strong>, <strong>Uni-Merge-Qwen3.5-2B-DomainMix-16in1</strong> fuses <strong>16 open-source specialists (10 General + 6 Vertical)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen/Qwen3.5-2B</a> into a single <code>bfloat16</code> model via <strong>ModuleFit</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>GSM8K</strong> <code>20.7 → 81.0</code> (<strong>+60.3</strong>), <strong>MATH-500</strong> <code>12.0 → 57.8</code> (<strong>+45.8</strong>), <strong>MMLU</strong> <code>33.5 → 65.3</code> (<strong>+31.9</strong>), <strong>GPQA-Diamond</strong> <code>4.5 → 21.2</code> (<strong>+16.7</strong>).</p>
-<h2>Highlights (Gains vs Base)</h2>
-<h3>General Benchmarks (Common-8)</h3>
-<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | ---: | ---: | ---: |</p>
-<p>| MMMU | 36.00 | <strong>43.44</strong> | <strong>+7.44</strong> |</p>
-<p>| BBH | 37.78 | <strong>42.67</strong> | <strong>+4.89</strong> |</p>
-<p>| C-Eval | 54.09 | <strong>57.73</strong> | <strong>+3.64</strong> |</p>
-<p>| MMBench-EN | 82.30 | <strong>84.90</strong> | <strong>+2.60</strong> |</p>
-<p>| MMStar | 59.73 | <strong>62.27</strong> | <strong>+2.54</strong> |</p>
-<p>| ARC-Challenge | 80.46 | <strong>81.14</strong> | <strong>+0.68</strong> |</p>
-<p>| HallusionBench | 68.03 | <strong>68.66</strong> | <strong>+0.63</strong> |</p>
-<p>| <strong>Common-8 Improved Avg (7 benchmarks)</strong> | <strong>59.77</strong> | <strong>62.97</strong> | <strong>+3.20</strong> |</p>
-<h3>Specialist Benchmarks</h3>
-<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | :--- | ---: | ---: | ---: |</p>
-<p>| <strong>LLM General</strong> | GSM8K | 20.70 | <strong>80.97</strong> | <strong>+60.27</strong> |</p>
-<p>|  | MMLU | 33.47 | <strong>65.33</strong> | <strong>+31.86</strong> |</p>
-<p>| <strong>LLM Vertical</strong> | MedMCQA | 47.80 | <strong>51.50</strong> | <strong>+3.70</strong> |</p>
-<p>| <strong>MLLM General</strong> | ThaiOCRBench | 28.33 | <strong>42.46</strong> | <strong>+14.13</strong> |</p>
-<p>|  | olmOCR-Bench | 46.96 | <strong>49.56</strong> | <strong>+2.60</strong> |</p>
-<p>|  | TurkishOCR-Bench | 79.37 | <strong>81.20</strong> | <strong>+1.83</strong> |</p>
-<p>|  | ScreenSpot-Pro | 24.48 | <strong>24.60</strong> | <strong>+0.12</strong> |</p>
-<p>| <strong>MLLM Vertical</strong> | VQA-RAD | 49.67 | <strong>56.32</strong> | <strong>+6.65</strong> |</p>
-<p>|  | PathVQA | 32.50 | <strong>39.00</strong> | <strong>+6.50</strong> |</p>
-<p>|  | Chinese-EcomQA | 69.36 | <strong>73.41</strong> | <strong>+4.05</strong> |</p>
-<p>|  | EmbSpatial | 64.70 | <strong>68.50</strong> | <strong>+3.80</strong> |</p>
-<p>| <strong>16K Thinking</strong> | MATH-500 | 12.00 | <strong>57.80</strong> | <strong>+45.80</strong> |</p>
-<p>|  | GPQA-Diamond | 4.55 | <strong>21.21</strong> | <strong>+16.66</strong> |</p>
-<p>|  | LiveCodeBench | 1.71 | <strong>13.71</strong> | <strong>+12.00</strong> |</p>
-<p>| <strong>Specialist Improved Avg</strong> | <strong>14 benchmarks</strong> | <strong>36.83</strong> | <strong>51.83</strong> | <strong>+15.00</strong> |</p>
-<h2>Merged Experts (5+5 General + 3+3 Vertical = 16 Specialists)</h2>
-<p>All 16 participating specialists are fine-tuned from the same base checkpoint (<a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen/Qwen3.5-2B</a>).</p>
-<p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
-<p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| [empero-ai/Qwen3.8-2B-Dis</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
     </item>
     <item>
       <title>[美团 LongCat] 开源模型发布：WBench-Long-weights</title>
@@ -815,40 +797,130 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[腾讯混元] 开源模型发布：DeepSeek-V4.1-Flash-1214-DSpine2-b8</title>
+      <link>https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8</link>
+      <guid isPermaLink="true">https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8</guid>
+      <pubDate>Fri, 18 Dec 2026 07:36:57 GMT</pubDate>
+      <description>腾讯混元 在 Hugging Face 开源发布 DeepSeek-V4.1-Flash-1214-DSpine2-b8。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot; &lt;/p &lt;h2 align=&quot;center&quot; DSpine2 for DeepSeek-V4.1-Flash-1214&lt;/h2 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot; &lt;/a &lt;a href=&quot;https://dspine-project.github.io&quot;…</description>
+      <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8</code>。</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;h2 align=&quot;center&quot;&gt;DSpine2 for DeepSeek-V4.1-Flash-1214&lt;/h2&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://dspine-project.github.io&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project-Page-blue&quot; alt=&quot;Project Page&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://github.com/Tencent/DSpine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-DSpine-black&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/collections/tencent/dspine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Collection-yellow&quot; alt=&quot;Hugging Face Collection&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/architecture.png&quot; alt=&quot;DSpine2 Architecture&quot; width=&quot;95%&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<h2>Highlights</h2>
+<p>This repository contains the <strong>DSpine2</strong> parallel speculative draft model (<code>B = 8</code> draft tokens) for <strong>DeepSeek-V4.1-Flash-1214</strong>.</p>
+<ul>
+<li><strong>In-Place Sparse MLA Memory.</strong> Reads the target model&#39;s sparse MLA attention cache directly in place together with a compact local sliding window, retaining long-range context retrieval across 128K tokens without a growing draft KV cache.</li>
+<li><strong>Token Spine.</strong> Passes sparse token expectations in the target&#39;s native embedding space before the upper MoE feed-forward stages, allowing downstream draft positions to condition on earlier lexical choices within a single parallel pass.</li>
+<li><strong>Fused Readout.</strong> Reuses the target&#39;s frozen token embeddings and LM head for parallel candidate shortlisting and lightweight one-hop predecessor refinement inside one static CUDA Graph.</li>
+<li><strong>Performance.</strong> Outperforms official <code>DSpark</code> across every text and multimodal domain on <code>SpecDiag</code> at matched <code>B = 5</code>, and scales cleanly to <code>B = 8</code> to reach <strong>4.42</strong> Workflow-Weighted mean accepted length (<strong>+24%–29%</strong> on text over native <code>DSpark</code>) while sustaining <strong>82.3%</strong> conditional acceptance at slot 8.</li>
+</ul>
+<h2>Quick Start</h2>
+<p>Install the <a href="https://github.com/Tencent/DSpine">DSpine</a> plugin on SGLang <code>1.0.0</code>:</p>
+<p>```bash</p>
+<p>git clone https://github.com/Tencent/DSpine.git</p>
+<p>cd DSpine</p>
+<p>python -m pip install -e .</p>
+<p>```</p>
+<p>Start the SGLang server:</p>
+<p>```bash</p>
+<p>sglang serve \</p>
+<p>--model-path /path/to/DeepSeek-V4.1-Flash-1214 \</p>
+<p>--speculative-algorithm DSPINE \</p>
+<p>--speculative-draft-model-path tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8 \</p>
+<p>--speculative-num-draft-tokens 9 \</p>
+<p>--tp-size 8 \</p>
+<p>--ep-size 8 \</p>
+<p>--mem-fraction-static 0.85 \</p>
+<p>--context-length 131072 \</p>
+<p>--max-running-requests 32 \</p>
+<p>--cuda-graph-max-bs-decode 32 \</p>
+<p>--trust-remote-code</p>
+<p>```</p>
+<h2>Results</h2>
+<h3>Cross-Domain &amp; Multimodal Acceptance (<code>SpecDiag</code>)</h3>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/specdiag_dsv41.png&quot; alt=&quot;SpecDiag Evaluation on DeepSeek-V4.1-Flash-1214&quot; width=&quot;95%&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>Mean accepted length across text and multimodal tasks (<code>T = 0.6, top_p = 0.95, top_k = 20</code>, where <code>B</code> denotes proposed draft tokens per step excluding the anchor):</p>
+<p>| Drafter | <code>B</code> | Code &amp; SWE | Agent &amp; Struct.</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>腾讯混元</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
       <title>[腾讯混元] 开源模型发布：Qwen4-35B-A3B-DSpine2-b8</title>
       <link>https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</link>
       <guid isPermaLink="true">https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</guid>
       <pubDate>Thu, 17 Dec 2026 11:44:28 GMT</pubDate>
-      <description>腾讯混元 在 Hugging Face 开源发布 Qwen4-35B-A3B-DSpine2-b8。&lt;h1 align=&quot;center&quot; DSpine&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://github.com/Tencent/DSpine&quot; &lt;img src=&quot;https://img.shields.io/badge/Code-Tencent%2FDSpine-181717?logo=github&quot; alt=&quot;GitHub&quot; &lt;/a &lt;a href=&quot;https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt&quot; &lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot; &lt;/a &lt;/p DSpine2 is a 0.6B draft model trained on…</description>
+      <description>腾讯混元 在 Hugging Face 开源发布 Qwen4-35B-A3B-DSpine2-b8。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot; &lt;/p &lt;h2 align=&quot;center&quot; DSpine2 for Qwen4-35B-A3B&lt;/h2 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot; &lt;/a &lt;a href=&quot;https://dspine-project.github.io&quot; &lt;img src=&quot;https://img.…</description>
       <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/Qwen4-35B-A3B-DSpine2-b8</code>。</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;DSpine&lt;/h1&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://github.com/Tencent/DSpine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Code-Tencent%2FDSpine-181717?logo=github&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
-<p><strong>DSpine2</strong> is a <strong>0.6B</strong> draft model trained on <strong>128K-token sequences</strong> for speculative decoding with <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>. Each <strong>8-token block</strong> pairs one anchor token with seven draft proposals.</p>
+<p>&lt;h2 align=&quot;center&quot;&gt;DSpine2 for Qwen4-35B-A3B&lt;/h2&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://dspine-project.github.io&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project-Page-blue&quot; alt=&quot;Project Page&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://github.com/Tencent/DSpine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-DSpine-black&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/collections/tencent/dspine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Collection-yellow&quot; alt=&quot;Hugging Face Collection&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/License-Apache%202.0-green&quot; alt=&quot;License: Apache 2.0&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/architecture.png&quot; alt=&quot;DSpine2 Architecture&quot; width=&quot;95%&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<h2>Highlights</h2>
+<p>This repository contains the <strong>DSpine2</strong> parallel speculative draft model (<code>B = 7</code> draft tokens) for <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a>.</p>
 <ul>
-<li><strong>Complementary Linear-Sparse Memory (CLSM)</strong> shares the target’s sparse attention (QSA) KV cache and uses a learned gate to add information from its Gated DeltaNet states.</li>
-<li><strong>Spherical Dynamic Codebook Bridge (SDCB)</strong> passes expected token embeddings between layers using a fixed shortlist and dynamically selected vocabulary clusters.</li>
-<li><strong>Causal Tail Corrector</strong> rescores candidates generated in parallel, one position at a time, using the anchor and earlier proposals.</li>
+<li><strong>Dual-Path Memory.</strong> Reads the target model&#39;s sparse attention cache directly in place while advancing its recurrent GDN linear states across draft positions in parallel. This pairs distant context lookup with query-resolved state without allocating a separate draft KV cache.</li>
+<li><strong>Token Spine.</strong> Passes sparse token expectations in the target&#39;s native embedding space before the upper feed-forward layers, allowing downstream draft positions to condition on earlier lexical choices within a single parallel pass.</li>
+<li><strong>Fused Readout.</strong> Reuses the target&#39;s frozen token embeddings and LM head for parallel candidate shortlisting and lightweight one-hop predecessor refinement inside one static CUDA Graph.</li>
+<li><strong>Performance.</strong>  DSpine2 reaches <strong>4.74</strong> mean accepted length across eight benchmarks, avoids the long-context drop of sliding-window drafters beyond 2K tokens, and delivers up to <strong>3.15×</strong> end-to-end decoding speedup in SGLang.</li>
 </ul>
+<h2>Quick Start</h2>
+<p>Install the <a href="https://github.com/Tencent/DSpine">DSpine</a> plugin on SGLang <code>1.0.0</code>:</p>
+<p>```bash</p>
+<p>git clone https://github.com/Tencent/DSpine.git</p>
+<p>cd DSpine</p>
+<p>python -m pip install -e .</p>
+<p>```</p>
+<p>Start the SGLang server:</p>
+<p>```bash</p>
+<p>sglang serve \</p>
+<p>--model-path Qwen/Qwen4-35B-A3B \</p>
+<p>--speculative-algorithm DSPINE2 \</p>
+<p>--speculative-draft-model-path tencent/Qwen4-35B-A3B-DSpine2 \</p>
+<p>--speculative-draft-model-quantization unquant \</p>
+<p>--speculative-num-draft-tokens 8 \</p>
+<p>--tp-size 1 \</p>
+<p>--mamba-radix-cache-strategy extra_buffer \</p>
+<p>--max-mamba-cache-size 160 \</p>
+<p>--mem-fraction-static 0.88 \</p>
+<p>--context-length 8192 \</p>
+<p>--max-total-tokens 32768 \</p>
+<p>--chunked-prefill-size 4096 \</p>
+<p>--disable-prefill-cuda-graph \</p>
+<p>--no-ple-offload-embedding \</p>
+<p>--max-running-requests 32 \</p>
+<p>--cuda-graph-max-bs-decode 32 \</p>
+<p>--trust-remote-code</p>
+<p>```</p>
 <h2>Results</h2>
-<p>We evaluated all six methods on <strong>3,000 prompts</strong> across <strong>eight task categories</strong>, with context lengths spanning <strong>0–128K tokens</strong>.</p>
-<ul>
-<li><strong>Benchmark suite</strong> — We drew prompts from public test and validation splits of HumanEval, MBPP, LiveCodeBench, LongSWE-Bench, CodeSpan, LongSpec, BFCL-v3, GSM8K, MATH-500, AIME 2024, MMLU-Pro, IFEval, Spider, MT-Bench, and WildBench-v2. We will release the complete evaluation suite and reproduction scripts shortly.</li>
-<li><strong>Evaluation protocol and baselines</strong> — All methods used <code>Qwen/Qwen4-35B-A3B</code> as the target model with identical sampling parameters (<code>temperature=0.6</code>, <code>top_p=0.95</code>, <code>top_k=20</code>) and a maximum context length of <code>128K</code>. For each baseline draft model, we used its official public Hugging Face checkpoint, recommended SGLang configuration, and default speculative block size (<code>Block</code>).</li>
-<li><strong>Metric</strong> — <strong>Mean Accepted Length</strong> measures the average number of tokens accepted per speculative verification step, including the target model’s bonus token.</li>
-</ul>
-<p>DSpine2 averaged <strong>4.02 tokens per verification step</strong> overall and <strong>5.12</strong> for 64K–128K contexts.</p>
-<h3>By task</h3>
-<p>| Method | Block | Code Gen | Code Editing | Tool Calling | Math | Knowledge QA | Long-Doc QA | JSON &amp; SQL | Chat &amp; Writing | Overall |</p>
-<p>| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |</p>
-<p>| Native MTP | 4 | 2.53 | 2.66 | 2.69 | 2.51 | 2.37 | 2.52 | 2.52 | 2.33 | 2.50 |</p>
-<p>| <a href="https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2">DFlash2 (RadixArk)</a> | 8 | 3.49 | 3.41 | 3.18 | 3.32 | 2.86 | 2.81 | 3.10 | 2.63 | 3.07 |</p>
-<p>| <a href="https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2">DFlash2 (incoai)</a> | 8 | 3.58 | 3.53 | 3.26 | 3.34 | 2.87 | 2.89 | 3.21 | 2.67 | 3.14 |</p>
-<p>| <a href="https://huggingface.co/dymoo/Qwen4-35B-A3B-DFlash2">DFlash2 (dymoo)</a> | 16 | 3.70 | 3.67 | 3.46 | 3.46 | 2.93 | 2.93 | 3.31 | 2.67 | 3.22 |</p>
-<p>| <a href="https://huggingface.co/Piggy12/Qwen4-35B-A3B-dmtp">DMTP (Piggy12)</a> | 8 | 3.61 | 4.30 | 4.31 | 3.58 | 3.14 | 3.55 | 3.62 | 2.99 | 3.55 |</p>
-<p>| <strong>DSpine2</strong> | 8 | <strong>4.11</strong> | <strong>4.82</strong> | <strong>4.73</strong> | <strong>4.19</strong> | <strong>3.56</strong> | <strong>3.96</strong> | <strong>4.02</strong> | *</p>]]></content:encoded>
+<h3>Long-Context &amp; Agentic Acceptance (<code>SpecDiag</code>)</h3>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/specdiag.png&quot; alt=&quot;SpecDiag Long-Horizon Diagnostics&quot; width=&quot;95%&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>Mean accepted length across 3,000 long-horizon traje</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
@@ -1263,31 +1335,6 @@
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[智源研究院 BAAI] 开源模型发布：VTLA_model</title>
-      <link>https://huggingface.co/BAAI/VTLA_model</link>
-      <guid isPermaLink="true">https://huggingface.co/BAAI/VTLA_model</guid>
-      <pubDate>Wed, 02 Dec 2026 08:42:22 GMT</pubDate>
-      <description>智源研究院 BAAI 在 Hugging Face 开源发布 VTLA_model。板卡任务验证模型 / Board-Insertion Validation Models 机构 / Institution：北京邮电大学Deeptouch Lab 本仓库为 北京邮电大学Deeptouch Lab 团队与智源（BAAI）联合开展研究的板卡任务验证模型成果。两个模型都是双臂机器人 板卡装配 任务（左臂压住主板，右夹爪夹起小 USB 板插入主板窄接口，两臂回到初始位），基于 Xiaomi-Robotics-1（XR-1，5B）全参数微调。 This repository contains the board-insertion validation models from the joint research of Deeptouch Lab at Beijing University of Posts and Telecommunications and BAAI. Both are bimanual manipulation policies…</description>
-      <content:encoded><![CDATA[<p><strong>智源研究院 BAAI</strong> 在 Hugging Face 发布了开源模型 <code>BAAI/VTLA_model</code>。</p>
-<h2>板卡任务验证模型 / Board-Insertion Validation Models</h2>
-<p><strong>机构 / Institution：北京邮电大学Deeptouch Lab</strong></p>
-<p>本仓库为 北京邮电大学Deeptouch Lab 团队与智源（BAAI）联合开展研究的板卡任务验证模型成果。两个模型都是双臂机器人<strong>板卡装配</strong>任务（左臂压住主板，右夹爪夹起小 USB 板插入主板窄接口，两臂回到初始位），基于 Xiaomi-Robotics-1（XR-1，5B）全参数微调。</p>
-<p>This repository contains the board-insertion validation models from the joint research of Deeptouch Lab at Beijing University of Posts and Telecommunications and BAAI. Both are bimanual manipulation policies fine-tuned from Xiaomi-Robotics-1 (XR-1, 5B).</p>
-<p>| 目录 | 说明 |</p>
-<p>|---|---|</p>
-<p>| [<code>xr1-board-insert-v1/</code>](xr1-board-insert-v1) | 第一阶段模型（step15000）。训练时头部相机的 3D 打印支架是坏件、视角略偏，换上正常支架后真机表现明显变差，保留发布用于复现第一阶段训练和对照评测。 |</p>
-<p>| [<code>xr1-board-insert-v2/</code>](xr1-board-insert-v2) | 推荐使用。在 v1 的基础上，补充换正常支架后的新数据继续微调得到。 |</p>
-<ul>
-<li>v1: the head-camera 3D-printed mount was faulty (slightly tilted) during data collection and training; kept for reproducing the first stage and for comparison.</li>
-<li>v2 (recommended): v1 further fine-tuned with additional data collected after the mount was fixed.</li>
-</ul>
-<p>每个目录自带完整的模型卡（<code>README.md</code>、<code>MODEL_CARD_ZH.md</code>）、权重、训练配置、归一化统计、推理示例与复现材料；许可为 Apache-2.0，并需同时遵守 XR-1 与 Qwen3-VL-4B 的许可。训练数据不随模型发布。</p>
-<p>Each folder is self-contained (weights, configs, normalization stats, inference example, reproduction materials, model cards). License: Apache-2.0, plus the licenses of XR-1 and Qwen3-VL-4B. Training data is not released with the models.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>智源研究院 BAAI</category>
-      <category>Hugging Face</category>
     </item>
   </channel>
 </rss>
