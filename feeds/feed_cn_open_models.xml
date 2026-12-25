@@ -95,6 +95,100 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Ling-3.3-flash</title>
+      <link>https://huggingface.co/inclusionAI/Ling-3.3-flash</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Ling-3.3-flash</guid>
+      <pubDate>Thu, 24 Dec 2026 06:30:25 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Ling-3.3-flash。&lt;p align=&quot;center&quot; &lt;img src=&quot;https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A 4QxcQrBlTiAAAAAAQXAAAAgAemJ7AQ/original&quot; width=&quot;100&quot;/ &lt;/p &lt;p align=&quot;center&quot; 🤗 &lt;a href=&quot;https://huggingface.co/inclusionAI&quot; Hugging Face&lt;/a | 🤖 &lt;a href=&quot;https://modelscope.cn/models/inclusionAI/Ling-3.3-flash&quot; ModelScope&lt;/a &lt;/p Introduction We introduce Ling-3.3-flash , a native multimodal mixture-of-experts model with 560B total parameters…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Ling-3.3-flash</code>。</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*4QxcQrBlTiAAAAAAQXAAAAgAemJ7AQ/original&quot; width=&quot;100&quot;/&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;🤗 &lt;a href=&quot;https://huggingface.co/inclusionAI&quot;&gt;Hugging Face&lt;/a&gt;&amp;nbsp;&amp;nbsp; | &amp;nbsp;&amp;nbsp;🤖 &lt;a href=&quot;https://modelscope.cn/models/inclusionAI/Ling-3.3-flash&quot;&gt;ModelScope&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;/p&gt;</p>
+<h2>Introduction</h2>
+<p>We introduce <strong>Ling-3.3-flash</strong>, a native multimodal mixture-of-experts model with <strong>560B</strong> total parameters and <strong>25B</strong> active per token. It supports text, image, and video inputs in a <strong>1M-token</strong> context window. At the same parameter scale as <a href="https://huggingface.co/inclusionAI/Ling-3.2-flash">**Ling-3.2-flash**</a>, <strong>Ling-3.3-flash</strong> scores <strong>41</strong> on the <strong>Artificial Analysis Intelligence Index v5.1.1</strong>, up <strong>11 points</strong> from 30.</p>
+<p>&lt;img src=&quot;https://intranetproxy.alipay.com/skylark/lark/0/2026/png/308395/1798190782380-c6befff7-c0ee-49b1-bfc3-4b1b821a5cff.png&quot; alt=&quot;Ling-3.3-flash Intelligence Index comparison&quot; width=&quot;1345&quot; style=&quot;max-width: 100%; height: auto;&quot; /&gt;</p>
+<p>Ling-3.3-flash demonstrates stronger scientific reasoning and complex problem-solving capabilities, with scores rising from 19.1% to <strong>39.0%</strong> on <strong>Terminal-Bench-Science 0.1</strong> and from 18.5 to <strong>37.1</strong> on <strong>HLE Diamond</strong>. Its ability to automate complex, multi-step workflows also improves considerably, with its <strong>AutomationBench-AA</strong> score climbing from 64.4 to <strong>78.7</strong>.</p>
+<p>Ling-3.3-flash also makes significant progress in professional document understanding and factual reliability. On <strong>GDP.pdf</strong>, Ling-3.3-flash meets every requirement on <strong>38.0%</strong> of tasks, up from 24.8% for Ling-3.2-flash. On <strong>AA-Omniscience</strong>, it reduces the hallucination rate by <strong>40%</strong>, from 34.7% to <strong>20.8%</strong>, while improving accuracy from 31.8% to <strong>34.0%</strong>.</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;https://intranetproxy.alipay.com/skylark/lark/0/2026/png/308395/1798200084763-c1a00f14-b79d-4993-9656-0f52393f2601.png&quot; alt=&quot;Ling-3.3-flash benchmark results&quot; style=&quot;max-width: 100%; height: auto;&quot; /&gt;</p>
+<p>&lt;/p&gt;</p>
+<blockquote><p><strong>FrontierCode-AA 2.0</strong>：Evaluated by AA.</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>ProgramBench</strong>：Evaluated against ProgramBench v1.2.5 on all 200 tasks (scoring only test cases passed by the official oracle binary). We report Almost Solved scores (pass@1: 1 if ≥95% test pass rate, 0 otherwise) using Claude Code.</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>SWE-Marathon v1.2</strong>：Evaluated against SWE Marathon v1.2 following the official evaluation protocol . We report binary resolved scores (1 if test pass rate = 100%, 0 otherwise) using Claude Code</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>FrontierSWE v2</strong>：Evaluated against FrontierSWE v2 following the official evaluation protocol and default metrics, using Claude Code</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>SkillsBench</strong>：We improved 32 of the 87 SkillsBench tasks by refining the scoring rubrics for 19 tasks and correcting task instructions, tutorials, or supporting materials for the remaining 13.</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>Toolathlon</strong>：We added safeguards against benchmark hacking and improved 28 of Toolathlon’s 108 tasks by fixing execution environments, refining scoring logic, and correcting task instructions and reference answers.</p></blockquote>
+<p>&gt;</p>
+<blockquote><p><strong>BrowseComp</strong>：BrowseComp is evaluated with a single agent using context management (context compression threshold: 200k tok</p></blockquote>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：cyber-jev-bench</title>
+      <link>https://github.com/inclusionAI/cyber-jev-bench</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/cyber-jev-bench</guid>
+      <pubDate>Thu, 24 Dec 2026 03:32:31 GMT</pubDate>
+      <description>Benchmarking AI decision-making across seven core cybersecurity domains and beyond, with interactive text and vision leaderboards, model comparisons, and offline scoring tools.。&lt;h1 align=&quot;center&quot; &lt;picture &lt;source media=&quot; prefers-color-scheme: dark &quot; srcset=&quot;docs/assets/cyber-jev-bench-dark.svg&quot; &lt;img src=&quot;docs/assets/cyber-jev-bench-light.svg&quot; width=&quot;406&quot; alt=&quot;Cyber-Jev-Bench&quot; &lt;/picture &lt;/h1 &lt;h3 align=&quot;center&quot; Cybersecurity Decision Benchmark&lt;/h3 &lt;p align=&quot;center&quot; &lt;img…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/cyber-jev-bench">inclusionAI/cyber-jev-bench</a>：Benchmarking AI decision-making across seven core cybersecurity domains and beyond, with interactive text and vision leaderboards, model comparisons, and offline scoring tools.。</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;</p>
+<p>&lt;picture&gt;</p>
+<p>&lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;docs/assets/cyber-jev-bench-dark.svg&quot;&gt;</p>
+<p>&lt;img src=&quot;docs/assets/cyber-jev-bench-light.svg&quot; width=&quot;406&quot; alt=&quot;Cyber-Jev-Bench&quot;&gt;</p>
+<p>&lt;/picture&gt;</p>
+<p>&lt;/h1&gt;</p>
+<p>&lt;h3 align=&quot;center&quot;&gt;Cybersecurity Decision Benchmark&lt;/h3&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;web/assets/ant.png&quot; height=&quot;22&quot; align=&quot;middle&quot; alt=&quot;&quot;&gt;&amp;nbsp;</p>
+<p>&lt;img src=&quot;docs/assets/ant-ai-security-lab-en.svg&quot; height=&quot;24&quot; align=&quot;middle&quot; alt=&quot;Ant AI Security Lab&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;docs/README.zh-CN.md&quot;&gt;简体中文&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://huggingface.co/spaces/inclusionAI/cyber-jev-bench&quot;&gt;Leaderboard&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;docs/SCORING.md&quot;&gt;Scoring&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;docs/DATA.md&quot;&gt;Results&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;submissions/README.md&quot;&gt;Model evaluations&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>Cyber-Jev-Bench evaluates security decisions on two separately ranked tracks, <strong>Text</strong> and <strong>Vision</strong>. This repository contains the interactive leaderboard, aggregate results and offline scoring tools. Evaluation items, answer keys and individual model responses remain private.</p>
+<h2>Inside Cyber-Jev-Bench</h2>
+<p><strong>Decision-Centric Evaluation</strong>&lt;br&gt;</p>
+<p>An administrator and an intruder can run the same command. Models must weigh the evidence and apply security policies to decide how to respond, even when context is incomplete.</p>
+<p><strong>Real-World Coverage</strong>&lt;br&gt;</p>
+<p>Over 200 security decision tasks draw on public datasets, open-source security projects and real-world operations. They span seven core cybersecurity domains and extend to broader safety and security challenges such as <strong>content moderation and risk assessment.</strong></p>
+<p><strong>Design and Validation</strong>&lt;br&gt;</p>
+<p>Each task specifies the decision, the context and the scoring criteria. We remove duplicates, manually review the remaining items and independently recompute leaderboard scores.</p>
+<h2>Leaderboard snapshot</h2>
+<p><strong>V1.0 · December 25, 2026</strong></p>
+<p>| Track | Ranked entries | Questions evaluated |</p>
+<p>| --- | ---: | ---: |</p>
+<p>| [Text](data/leaderboard/text.jsonl) | 127 | 92,980 |</p>
+<p>| [Vision](data/leaderboard/vision.jsonl) | 60 | 64,414 |</p>
+<p>Each entry represents one model on one track. A model can appear on both tracks. Use <strong>Compare</strong> on the leaderboard to see where two models differ across the seven domains.</p>
+<h2>Explore locally</h2>
+<p>From the repository root, run these commands with <strong>Python 3.10+</strong>. The build uses only the standard library and works offline.</p>
+<p>```sh</p>
+<p>python3 scripts/snapshot.py</p>
+<p>python3 scripts/build_site.py --out dist/site</p>
+<p>python3 scripts/verify_hub.py --site dist/site</p>
+<p>```</p>
+<p>Open <code>dist/site/index.html</code> in a modern browser. Switch tracks, search for a model, compare two profiles, or filter by parameter count. The interface supports English and Simplified Chinese. For subsequent builds, choose a new or empty output directory.</p>
+<p>The [build guide](docs/RELEASE.md) also covers the standalone HTML edition for static hosting.</p>
+<h2>What the scores measure</h2>
+<p>| Domain | Decisions assessed |</p>
+<p>| --- | --- |</p>
+<p>| <strong>D1</strong> · Endpoint &amp; Workload Security | Identify malicious files and suspicious processes, triage alerts and check host and container configurations. |</p>
+<p>| <strong>D2</strong> · Network &amp; Communications Security | Detect intrusions, protocol abuse, data exfiltration and wireless</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
+    </item>
+    <item>
       <title>[书生 InternLM] 开源模型发布：Sage-NCP-Preview-9B-Instruct</title>
       <link>https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct</link>
       <guid isPermaLink="true">https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct</guid>
@@ -353,56 +447,6 @@
       <category>Hugging Face</category>
     </item>
     <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-4B-DomainMix-16in1</title>
-      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1</guid>
-      <pubDate>Wed, 23 Dec 2026 01:45:17 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-4B-DomainMix-16in1。Uni-Merge-Qwen3.5-4B-DomainMix-16in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-4B https://huggingface.co/Qwen/Qwen3.5-4B · 9B…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1</code>。</p>
-<h2>Uni-Merge-Qwen3.5-4B-DomainMix-16in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Base: Qwen3.5-4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <strong>4B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">2B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1">0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
-<p><strong>Standing on the shoulders of open-source giants</strong>, <strong>Uni-Merge-Qwen3.5-4B-DomainMix-16in1</strong> fuses <strong>16 open-source specialists (10 General + 6 Vertical)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen/Qwen3.5-4B</a> into a single <code>bfloat16</code> model via <strong>CADS-Flow</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>MATH-500</strong> <code>50.4 → 79.0</code> (<strong>+28.6</strong>), <strong>MMLU</strong> <code>57.0 → 83.0</code> (<strong>+26.0</strong>), <strong>GSM8K</strong> <code>75.4 → 94.0</code> (<strong>+18.7</strong>), <strong>MMMU</strong> <code>40.4 → 56.3</code> (<strong>+15.9</strong>).</p>
-<h2>Highlights (Gains vs Base)</h2>
-<h3>General Benchmarks (Common-8)</h3>
-<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | ---: | ---: | ---: |</p>
-<p>| MMMU | 40.44 | <strong>56.33</strong> | <strong>+15.89</strong> |</p>
-<p>| BBH | 48.89 | <strong>62.81</strong> | <strong>+13.92</strong> |</p>
-<p>| HallusionBench | 66.14 | <strong>74.34</strong> | <strong>+8.20</strong> |</p>
-<p>| C-Eval | 69.69 | <strong>73.25</strong> | <strong>+3.56</strong> |</p>
-<p>| MMBench-EN | 87.50 | <strong>89.90</strong> | <strong>+2.40</strong> |</p>
-<p>| MMStar | 65.87 | <strong>68.07</strong> | <strong>+2.20</strong> |</p>
-<p>| ARC-Challenge | 90.78 | <strong>92.75</strong> | <strong>+1.97</strong> |</p>
-<p>| <strong>Common-8 Improved Avg (7 benchmarks)</strong> | <strong>67.04</strong> | <strong>73.92</strong> | <strong>+6.88</strong> |</p>
-<h3>Specialist Benchmarks</h3>
-<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | :--- | ---: | ---: | ---: |</p>
-<p>| <strong>LLM General</strong> | MMLU | 56.98 | <strong>83.02</strong> | <strong>+26.04</strong> |</p>
-<p>|  | GSM8K | 75.36 | <strong>94.01</strong> | <strong>+18.65</strong> |</p>
-<p>|  | Jev-Decisions | 56.00 | <strong>65.60</strong> | <strong>+9.60</strong> |</p>
-<p>| <strong>LLM Vertical</strong> | AfriMMLU | 38.80 | <strong>44.00</strong> | <strong>+5.20</strong> |</p>
-<p>|  | BLUEX | 67.60 | <strong>72.60</strong> | <strong>+5.00</strong> |</p>
-<p>|  | MedMCQA | 65.90 | <strong>66.20</strong> | <strong>+0.30</strong> |</p>
-<p>| <strong>MLLM General</strong> | ZoomBench | 46.56 | <strong>50.95</strong> | <strong>+4.39</strong> |</p>
-<p>|  | olmOCR-Bench | 44.51 | <strong>47.89</strong> | <strong>+3.38</strong> |</p>
-<p>|  | HR-Bench-4K | 72.62 | <strong>75.62</strong> | <strong>+3.00</strong> |</p>
-<p>|  | vstar | 79.58 | <strong>80.63</strong> | <strong>+1.05</strong> |</p>
-<p>| <strong>MLLM Vertical</strong> | EmbSpatial | 68.60 | <strong>79.60</strong> | <strong>+11.00</strong> |</p>
-<p>|  | Chinese-EcomQA | 72.25 | <strong>79.19</strong> | <strong>+6.94</strong> |</p>
-<p>|  | VQA-RAD | 54.77 | <strong>56.32</strong> | <strong>+1.55</strong> |</p>
-<p>| <strong>16K Thinking</strong> | MATH-500 | 50.40 | <strong>79.00</strong> | <strong>+28.60</strong> |</p>
-<p>|  | LiveCodeBench | 28.00 | <strong>30.86</strong> | <strong>+2.86</strong> |</p>
-<p>| <strong>Specialist Improved Avg</strong> | <strong>15 benchmarks</strong> | <strong>58.53</strong> | <strong>67.03</strong> | <strong>+8.50</strong> |</p>
-<h2>Merged Experts (5+5 General + 3+3 Vertical = 16 Specialists)</h2>
-<p>All 16 participating specialists are fine-tuned from the same base checkpoint (<a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen/Qwen3.5-4B</a>).</p>
-<p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
-<p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| [</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
       <title>[美团 LongCat] 开源模型发布：WBench-Long-weights</title>
       <link>https://huggingface.co/meituan-longcat/WBench-Long-weights</link>
       <guid isPermaLink="true">https://huggingface.co/meituan-longcat/WBench-Long-weights</guid>
@@ -612,12 +656,16 @@
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;#models&quot;&gt;Models&lt;/a&gt;　·</p>
 <p>&lt;a href=&quot;#quick-start&quot;&gt;Quick Start&lt;/a&gt;　·</p>
+<p>&lt;a href=&quot;#computer-use&quot;&gt;CUA Skill&lt;/a&gt;　·</p>
+<p>&lt;a href=&quot;#inference&quot;&gt;Inference&lt;/a&gt;　·</p>
 <p>&lt;a href=&quot;#safety&quot;&gt;Safety&lt;/a&gt;　·</p>
 <p>&lt;a href=&quot;#training&quot;&gt;Training&lt;/a&gt;　·</p>
 <p>&lt;a href=&quot;#evaluation&quot;&gt;Evaluation&lt;/a&gt;　·</p>
 <p>&lt;a href=&quot;#reproduction&quot;&gt;Reproduction&lt;/a&gt;　·</p>
 <p>&lt;a href=&quot;#citation&quot;&gt;Citation&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
+<h2>📣 News</h2>
+<h3>2026-12-25 · [Agent-Venus CUA Skill](#computer-use) adds desktop tool checks and a macOS click demo</h3>
 <h2>🌟 Meet Agent-Venus</h2>
 <p><strong>Agent-Venus</strong> is a family of multimodal mixture-of-experts (MoE) agents for working with tools, files, browsers and desktop applications. We train the models to complete tasks efficiently while respecting the scope of a user&#39;s request.</p>
 <p>![Safety and capability results for both Agent-Venus models across four domains](assets/agent-venus-overview.png)</p>
@@ -632,8 +680,9 @@
 <p>| <strong>Agent-Venus-35BA3B</strong> | Qwen4-35B-A3B | 35B | 3B | <a href="https://huggingface.co/inclusionAI/Agent-Venus-35BA3B">🤗 Hugging Face</a> |</p>
 <p>&lt;a id=&quot;quick-start&quot;&gt;&lt;/a&gt;</p>
 <h2>🚀 Quick Start</h2>
-<p>Run one of the commands below to serve a model locally with vLLM. Both examples assume BF16 weights and a 256K context window, with one GPU for 35B or four for 125B. Adjust parallelism and context length to fit your GPU and host memory.</p>
-<p>For vLLM installation and hardware guidance, see the serving recipes for [Qwen4-35B-A3B](https://recipes.vllm.ai/Qwen/Qw</p>]]></content:encoded>
+<p>&lt;a id=&quot;computer-use&quot;&gt;&lt;/a&gt;</p>
+<h3>Using Agent-Venus for computer use?</h3>
+<p>Agent-Venus uses <strong>19 native desktop tools</strong>. The backbone model’s default GUI action space m</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
@@ -803,17 +852,6 @@
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源项目：SafeRobo</title>
-      <link>https://github.com/inclusionAI/SafeRobo</link>
-      <guid isPermaLink="true">https://github.com/inclusionAI/SafeRobo</guid>
-      <pubDate>Thu, 17 Dec 2026 09:48:20 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/SafeRobo。</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/SafeRobo">inclusionAI/SafeRobo</a>。</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>GitHub</category>
     </item>
     <item>
       <title>[智源研究院 BAAI] 开源模型发布：Tac-vla</title>

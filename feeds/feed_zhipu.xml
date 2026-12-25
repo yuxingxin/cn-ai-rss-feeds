@@ -242,7 +242,7 @@
 <p><strong>图片参数</strong>：在 <code>messages[].content[]</code> 中添加 <code>type: image_url</code> 内容块，通过 <code>image_url.url</code> 传入图片 URL（推荐）或 Base64 Data URL；多图可添加多个 <code>image_url</code> 。\</p>
 <p><strong>推荐设置</strong>： <code>temperature: 1</code>、<code>top_p: 0.95</code>、<code>reasoning_effort: max</code>；<code>thinking.type</code> 仅支持 <code>enabled</code>，建议设置 <code>thinking.clear_thinking: false</code>。流式调用建议同时开启 <code>stream: true</code> 和 <code>tool_stream: true</code>。</p>
 <h4><strong>GLM Coding Plan</strong></h4>
-<p>已全面放开，您可以在常用工具中使用 GLM-5.3-Flash（套餐当前暂未开放 GLM-5.3-FlashX），相较于 GLM-5.3，可用额度增加至 3 倍。11 月 24 日至 12 月 24 日限时活动期间，调用 GLM-5.3-Flash 按原抵扣系数的 50% 结算，可用额度为原来的 2 倍。\</p>
+<p>已全面放开，您可以在常用工具中使用 GLM-5.3-Flash（套餐当前暂未开放 GLM-5.3-FlashX），相较于 GLM-5.3，可用额度增加至 3 倍。2026 年 11 月 24 日至 2027 年 1 月 31 日活动期间，调用 GLM-5.3-Flash 按原抵扣系数的 50% 结算，可用额度为原来的 2 倍。\</p>
 <p>新版 GLM Coding Plan 采用基于积分的配额系统，额度公开透明。在包括周末全天在内的非高峰时段进行的模型调用仅消耗标准积分的 50%。\</p>
 <p>立即订阅：<a href="https://www.bigmodel.cn/glm-coding">个人版订阅</a>、<a href="https://bigmodel.cn/glm-coding?plantype=team">团队版订阅</a>。</p>
 <h2>能力支持</h2>
@@ -252,7 +252,7 @@
 <li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/function-calling">Function Calling</a>：强大的工具调用能力，支持多种外部工具集成</li>
 <li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/cache">上下文缓存</a>：智能缓存机制，优化长对话性能</li>
 <li><a href="https://docs.bigmodel.cn/cn/guide/capabilities/struct-output">结构化输出</a>：支持 JSON 等结构化格式输出，便于系统集成</li>
-<li>视觉理解：原生多模态输入，支持图片</li>
+<li>视觉理解：原</li>
 </ul>]]></content:encoded>
       <category>智谱 AI</category>
       <category>GLM</category>
