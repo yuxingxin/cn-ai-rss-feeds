@@ -5,8 +5,19 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 22:54:27 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 01:32:28 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen4-35B-A3B-General-10in1</title>
+      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</guid>
+      <pubDate>Sun, 27 Dec 2026 01:32:28 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1。</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</code>。</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</title>
       <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</link>
@@ -309,61 +320,6 @@
 <p>The example reads the bundled system prompt, generates one response, chec</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>书生 InternLM</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：MergeBench-VL</title>
-      <link>https://huggingface.co/inclusionAI/MergeBench-VL</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/MergeBench-VL</guid>
-      <pubDate>Wed, 23 Dec 2026 06:55:50 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 MergeBench-VL。MergeBench-VL MergeBench-VL is a benchmark for evaluating multimodal model merging across diverse capabilities. We release 12 task-specific expert checkpoints fine-tuned from two multimodal foundation models, Qwen3.5-9B and Gemma-4-12B-IT, covering six domains: Grounding, Chart, VQA, OCR, GUI, and Embodied. Repository structure text MergeBench-VL/ ├── meta.yaml Checkpoint paths, calibration files, and results ├── experts/…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/MergeBench-VL</code>。</p>
-<h2>MergeBench-VL</h2>
-<p><strong>MergeBench-VL</strong> is a benchmark for evaluating multimodal model merging across diverse capabilities. We release 12 task-specific expert checkpoints fine-tuned from two multimodal foundation models, Qwen3.5-9B and Gemma-4-12B-IT, covering six domains: Grounding, Chart, VQA, OCR, GUI, and Embodied.</p>
-<h2>Repository structure</h2>
-<p>```text</p>
-<p>MergeBench-VL/</p>
-<p>├── meta.yaml                        # Checkpoint paths, calibration files, and results</p>
-<p>├── experts/                         # One checkpoint per model family and domain</p>
-<p>│   ├── Qwen3.5-9B/&lt;domain&gt;/</p>
-<p>│   └── Gemma-4-12B-IT/&lt;domain&gt;/</p>
-<p>├── results/                         # Base and expert scores across 25 benchmarks</p>
-<p>│   ├── README.md</p>
-<p>│   ├── Qwen3.5-9B.csv</p>
-<p>│   └── Gemma-4-12B-IT.csv</p>
-<p>└── validation_dataset/              # Calibration data for model merging</p>
-<p>├── README.md</p>
-<p>├── 1k/                          # 1,024 samples per domain missed by the Qwen base</p>
-<p>│                                # and answered correctly by the Qwen expert</p>
-<p>├── 3k/                          # 3,000 random training samples per domain</p>
-<p>├── qwen_expert_responses_256/   # Qwen expert responses to 256 prompts from each 1k set</p>
-<p>└── image.zip                    # Shared images for all three subsets</p>
-<p>```</p>
-<p>Use <code>grounding</code>, <code>chart</code>, <code>vqa</code>, <code>ocr</code>, <code>gui</code>, or <code>embodied</code> for <code>&lt;domain&gt;</code>. Each calibration subset uses the same names for its JSONL files, such as <code>1k/chart.jsonl</code>.</p>
-<p><a href="https://huggingface.co/inclusionAI/MergeBench-VL/tree/main/experts">Browse checkpoints</a> · <a href="https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/results/README.md">Compare results</a> · <a href="https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/validation_dataset/README.md">View calibration data and setup instructions</a></p>
-<h2>Download</h2>
-<p>Install the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a> with <code>python -m pip install -U huggingface_hub</code>. Both examples save files under <code>./MergeBench-VL/</code> and include <a href="https://huggingface.co/inclusionAI/MergeBench-VL/blob/main/meta.yaml">meta.yaml</a>, the repository index. Add <code>--dry-run</code> to either <code>hf download</code> command to preview the files and download size.</p>
-<h3>Download one expert</h3>
-<p>Each expert is a standalone model. This example downloads the Qwen3.5-9B Grounding expert (about 18.84 GB).</p>
-<p>```bash</p>
-<p>hf download inclusionAI/MergeBench-VL \</p>
-<p>--include &quot;meta.yaml&quot; \</p>
-<p>--include &quot;experts/Qwen3.5-9B/grounding/*&quot; \</p>
-<p>--local-dir ./MergeBench-VL</p>
-<p>```</p>
-<p>Load the model from <code>./MergeBench-VL/experts/Qwen3.5-9B/grounding/</code>. To choose another expert, change the family and domain in the second <code>--include</code> pattern, for example to <code>&quot;experts/Gemma-4-12B-IT/chart/*&quot;</code>.</p>
-<h3>Download the calibration data</h3>
-<p>This downloads all 18 JSONL files, their README, and the shared image archive (about 6.92 GB in total). Extract the archive directly into <code>validation_dataset/</code> so the relative paths in each record&#39;s <code>images</code> field resolve correctly.</p>
-<p>```bash</p>
-<p>hf download inclusionAI/MergeBench-VL \</p>
-<p>--include &quot;meta.yaml&quot; \</p>
-<p>--include &quot;validation_dataset/*&quot; \</p>
-<p>--local-dir ./MergeBench-VL</p>
-<p>python -m zipfile -e ./MergeBench-VL/validation_dataset/image.zip ./MergeBench-VL/validation_dataset/</p>
-<p>```</p>
-<h2>In-domain perfor</h2>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
     </item>
     <item>
