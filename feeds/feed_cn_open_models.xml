@@ -230,18 +230,18 @@
 <p>&lt;img src=&quot;web/assets/ant.png&quot; height=&quot;28&quot; align=&quot;middle&quot; alt=&quot;&quot;&gt;&amp;nbsp;&lt;img src=&quot;docs/assets/ant-ai-security-lab-en.svg&quot; height=&quot;30&quot; align=&quot;middle&quot; alt=&quot;Ant AI Security Lab&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;strong&gt;&lt;a href=&quot;https://huggingface.co/spaces/inclusionAI/cyber-jev-bench&quot;&gt;Leaderboard&lt;/a&gt;&lt;/strong&gt; &amp;nbsp;·&amp;nbsp;</p>
-<p>&lt;a href=&quot;#quick-start&quot;&gt;Quick Start&lt;/a&gt; &amp;nbsp;·&amp;nbsp;</p>
-<p>&lt;a href=&quot;docs/README.zh-CN.md&quot;&gt;简体中文&lt;/a&gt;</p>
+<p>&lt;strong&gt;&lt;a href=&quot;https://huggingface.co/spaces/inclusionAI/cyber-jev-bench&quot;&gt;Leaderboard&lt;/a&gt;&lt;/strong&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;strong&gt;&lt;a href=&quot;submissions/README.md&quot;&gt;Submit&amp;nbsp;a&amp;nbsp;Model&lt;/a&gt;&lt;/strong&gt;</p>
+<p>&amp;nbsp;&amp;nbsp;</p>
+<p>&lt;a href=&quot;#quick-start&quot;&gt;Quick&amp;nbsp;Start&lt;/a&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;a href=&quot;docs/README.zh-CN.md&quot;&gt;简&amp;NoBreak;体&amp;NoBreak;中&amp;NoBreak;文&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;This repository includes the interactive leaderboards, aggregate results and offline scoring tools.&lt;br&gt;Evaluation items, answer keys and individual predictions remain private.&lt;/p&gt;</p>
 <p>&lt;h2 align=&quot;center&quot;&gt;Leaderboard Snapshot&lt;/h2&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;V1.0&lt;/strong&gt; · December 25, 2026 · &lt;a href=&quot;docs/DATA.md&quot;&gt;Data guide&lt;/a&gt;&lt;/p&gt;</p>
 <p>&lt;div align=&quot;center&quot;&gt;</p>
 <p>| Track | Ranked models | Questions evaluated |</p>
-<p>| :--- | ---: | ---: |</p>
-<p>| [<strong>Text</strong>](data/leaderboard/text.jsonl) | 127 | 92,980 |</p>
-<p>| [<strong>Vision</strong>](data/leaderboard/vision.jsonl) | 60 | 64,414 |</p>
+<p>| :---: | :---: | :---: |</p>
+<p>| <strong>Text</strong> | 127 | 92,980 |</p>
+<p>| <strong>Vision</strong> | 60 | 64,414 |</p>
 <p>&lt;/div&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;Text&lt;/strong&gt; and &lt;strong&gt;Vision&lt;/strong&gt; are ranked separately. A model can appear on both tracks.&lt;br&gt;Filter by model size or select &lt;strong&gt;Compare&lt;/strong&gt; to see score differences across all seven domains.&lt;/p&gt;</p>
 <h2>Inside Cyber-Jev-Bench</h2>
@@ -255,7 +255,7 @@
 <p>| Domain | Decisions assessed |</p>
 <p>| :--- | :--- |</p>
 <p>| <strong>D1</strong> · Endpoint &amp; Workload Security | Identify malicious files and suspicious processes, triage alerts and check host and container configurations. |</p>
-<p>| <strong>D2</strong> · Network &amp; Communications Security | Detect intrusions, protocol abuse, data exfiltration and wir</p>]]></content:encoded>
+<p>| <strong>D2</strong> · Network &amp; Commun</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
