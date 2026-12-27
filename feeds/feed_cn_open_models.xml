@@ -12,8 +12,38 @@
       <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</guid>
       <pubDate>Sun, 27 Dec 2026 01:32:28 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1。</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</code>。</p>]]></content:encoded>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1。Uni-Merge-Qwen4-35B-A3B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen4-35B-A3B https://huggingface.co/Qwen/Qwen4-35B-A3B · GGUF…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</code>。</p>
+<h2>Uni-Merge-Qwen4-35B-A3B-General-10in1</h2>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Base: Qwen4-35B-A3B</a> · [GGUF (<code>gguf/</code>)](gguf/) · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen4-35B-A3B-General-10in1</strong> fuses <strong>10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM &amp; MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> into a single Sparse-MoE <code>bfloat16</code> checkpoint via <strong>CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging)</strong> — zero retraining, zero inference overhead. Both full-precision <strong>BF16</strong> weights (repository root) and official <strong><code>imatrix</code> GGUF (<code>Q8_0</code>, <code>Q4_K_M</code>, <code>mmproj-F16.gguf</code>)</strong> weights ([<code>gguf/</code>](gguf/)) are included in this repository. Headline gains over Base: <strong>SecEval</strong> <code>60.6 → 78.0</code> (<strong>+17.4</strong>), <strong>C-Eval</strong> <code>59.8 → 76.1</code> (<strong>+16.3</strong>), <strong>CTI-MCQ</strong> <code>63.0 → 74.4</code> (<strong>+11.4</strong>), <strong>IFEval</strong> <code>76.3 → 81.7</code> (<strong>+5.4</strong>), <strong>MATH-500</strong> <code>79.6 → 83.0</code> (<strong>+3.4</strong>), <strong>HumanEval+</strong> <code>87.8 → 90.9</code> (<strong>+3.1</strong>), <strong>LiveCodeBench</strong> <code>48.0 → 50.9</code> (<strong>+2.9</strong>), <strong>BFCL-v3 Multi-Turn</strong> <code>35.1 → 37.8</code> (<strong>+2.6</strong>), <strong>BFCL-v3</strong> <code>84.3 → 86.3</code> (<strong>+2.0</strong>).</p>
+<h2>Highlights (Gains vs Base)</h2>
+<h3>General Benchmarks</h3>
+<p>| Benchmark | Modality | Base | UniMerge | Δ vs Base |</p>
+<p>| :--- | :---: | ---: | ---: | ---: |</p>
+<p>| C-Eval | Text | 59.81 | <strong>76.08</strong> | <strong>+16.27</strong> |</p>
+<p>| IFEval | Text | 76.34 | <strong>81.70</strong> | <strong>+5.36</strong> |</p>
+<p>| MMMU | Vision | 76.78 | <strong>77.78</strong> | <strong>+1.00</strong> |</p>
+<p>| MMBench-EN | Vision | 91.40 | <strong>92.00</strong> | <strong>+0.60</strong> |</p>
+<p>| MMStar | Vision | 79.60 | <strong>80.13</strong> | <strong>+0.53</strong> |</p>
+<p>| HaluEval | Text | 75.33 | <strong>75.50</strong> | <strong>+0.17</strong> |</p>
+<p>| <strong>General Improved Avg (6 benchmarks)</strong> | <strong>All</strong> | <strong>76.54</strong> | <strong>80.53</strong> | <strong>+3.99</strong> |</p>
+<p>| <strong>General Overall Avg (All 9 benchmarks)</strong> | <strong>All</strong> | <strong>77.75</strong> | <strong>79.98</strong> | <strong>+2.24</strong> |</p>
+<h3>Specialist Benchmarks</h3>
+<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
+<p>| :--- | :--- | ---: | ---: | ---: |</p>
+<p>| <strong>Security</strong> | SecEval | 60.60 | <strong>78.00</strong> | <strong>+17.40</strong> |</p>
+<p>|  | CTI-MCQ | 63.00 | <strong>74.40</strong> | <strong>+11.40</strong> |</p>
+<p>| <strong>Math &amp; Reasoning</strong> | MATH-500 | 79.60 | <strong>83.00</strong> | <strong>+3.40</strong> |</p>
+<p>| <strong>Coding</strong> | HumanEval+ | 87.80 | <strong>90.85</strong> | <strong>+3.05</strong> |</p>
+<p>|  | LiveCodeBench | 48.00 | <strong>50.86</strong> | <strong>+2.86</strong> |</p>
+<p>| <strong>Agent &amp; Tool Use</strong> | BFCL-v3 Multi-Turn *(800 eps)* | 35.13 | <strong>37.75</strong> | <strong>+2.63</strong> |</p>
+<p>|  | BFCL-v3 *(AST Acc)* | 84.27 | <strong>86.29</strong> | <strong>+2.02</strong> |</p>
+<p>| <strong>Video &amp; Writing</strong> | TVGBench-Halo *(OOD Video)* | 34.63 | <strong>36.22</strong> | <strong>+1.59</strong> |</p>
+<p>|  | StyleTune-100 *(Anti-Slop)* | 99.34 | <strong>99.78</strong> | <strong>+0.44</strong> |</p>
+<p>| <strong>Specialist Improved Avg (9 benchmarks)</strong> | — | <strong>65.82</strong> | <strong>70.79</strong> | <strong>+4.98</strong> |</p>
+<p>| <strong>All-19 Core Benchmark Overall Avg</strong> | — | <strong>75.13</strong> | <strong>77.64</strong> | <strong>+2.51</strong> |</p>
+<blockquote><p>*Note*: Core benchmarks are evaluated under unified BF16 serving (<code>max_tokens=8192</code> with thinking enabled where applicable); <code>BFCL-v3 Multi-Turn</code> averages across all 4 multi-turn</p></blockquote>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -712,7 +742,7 @@
 <p>&lt;a href=&quot;#methods&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&amp;logo=pytorch&amp;logoColor=white&quot; alt=&quot;Merge Toolkit · 17 Baselines&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://arxiv.org/abs/2612.38977&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Paper-arXiv%3A2612.38977-b91c1c?style=flat-square&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;CalibFlow Technical Report · arXiv:2612.38977&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/inclusionAI/MergeBench-VL&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&amp;logo=huggingface&amp;logoColor=white&quot; alt=&quot;Benchmark · MergeBench-VL&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/uni-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/HuggingFace-8%20Checkpoints-fbbf24?style=flat-square&amp;logo=huggingface&amp;logoColor=111827&quot; alt=&quot;HuggingFace Collection&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/uni-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/HuggingFace-9%20Models%20(%2BGGUF)-fbbf24?style=flat-square&amp;logo=huggingface&amp;logoColor=111827&quot; alt=&quot;HuggingFace Collection&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;#agent-auto-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square&quot; alt=&quot;Agent · Auto-Merge Skill&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;mailto:yanhong.sjtu@gmail.com&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Contact-yanhong.sjtu%40gmail.com-0d9488?style=flat-square&amp;logo=gmail&amp;logoColor=white&quot; alt=&quot;Contact · Yan Hong&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
@@ -731,7 +761,7 @@
 <blockquote><p>Follow the latest <strong>open-weight models</strong>, <strong>in-house merging algorithms</strong>, <strong>merging benchmarks</strong>, and <strong>toolkit releases</strong> — synced with our <a href="https://www.inclusion-ai.org/Uni-merge/#releases">Project Page</a>.</p></blockquote>
 <h3><code>2026-12</code></h3>
 <ul>
-<li><strong>📦 Models</strong> — Released <strong>[Domain-Mix 16-in-1](#domain-mix-16in1)</strong> (<code>0.8B/2B/4B/9B</code>, e.g., 9B <code>MATH-500</code> <code>51.2→81.0</code> <strong>+29.8</strong>, <code>GSM8K</code> <code>69.8→95.4</code> <strong>+25.6</strong>, <code>EmbSpatial</code> <code>70.4→81.6</code> <strong>+11.2</strong>, <code>ScreenSpot-Pro</code> <code>41.8→46.9</code> <strong>+5.1</strong>; <strong>0.8B</strong> <code>MMLU</code> <code>3.9→52.8</code> <strong>+49.0</strong>, <code>GSM8K</code> <code>0.0→49.0</code> <strong>+49.0</strong>, <code>MATH-500</code> <code>0.0→30.6</code> <strong>+30.6</strong>) &amp; <strong>[General-10in1](#general-10in1)</strong> (<code>0.8B/2B/4B/9B</code>, e.g., 9B <code>MATH-500</code> <code>51.2→87.4</code> <strong>+36.2</strong>, <code>LiveCodeBench</code> <code>26.9→48.6</code> **+2</li>
+<li><strong>📦 Models</strong> — Released <strong>[Uni-Merge-Qwen4-35B-A3B-General-10in1](#qwen4-moe-10in1)</strong> (our first <strong>256-expert Sparse-MoE Full + LoRA Hybrid</strong> 10-in-1 VLM, 100% Apache-2.0: <code>All-19</code> <code>75.13→77.64</code> <strong>+2.51</strong>, <code>SecEval</code> <strong>+17.40</strong>, <code>C-Eval</code> <strong>+16.27</strong>, <code>CTI-MCQ</code> <strong>+11.40</strong>, <code>IFEval</code> <strong>+5.36</strong>, <code>MATH-500</code> <strong>+3.40</strong>, <code>HumanEval+</code> <strong>+3.05</strong>, <code>LiveCodeBench</code> <strong>+2.86</strong>, <code>BFCL-MT</code> <strong>+2.63</strong>, <code>BFCL-v3</code> <strong>+2.02</strong>, <code>TVGBench-Halo</code> <strong>+1.59</strong>) with **in-repo official `im</li>
 </ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
