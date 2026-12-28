@@ -59,6 +59,18 @@
       <category>研究博客</category>
     </item>
     <item>
+      <title>Kimi 开放平台：Kimi K3.2 Flash 模型上线</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=202612-2b1ee7a7</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=202612-2b1ee7a7</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate>
+      <description>Kimi 首个 Flash 模型 kimi k3.2 flash 发布，支持 100 万 tokens 上下文窗口与原生图片、视频输入，主打速度、成本和性能平衡。 详见 Kimi K3.2 Flash 模型介绍 与 模型推理价格说明。</description>
+      <content:encoded><![CDATA[<h3>Kimi K3.2 Flash 模型上线</h3>
+<p>Kimi 首个 Flash 模型 <code>kimi-k3.2-flash</code> 发布，支持 100 万 tokens 上下文窗口与原生图片、视频输入，主打速度、成本和性能平衡。</p>
+<p>详见 <a href="https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart.md">Kimi K3.2 Flash 模型介绍</a> 与 <a href="https://platform.kimi.com/docs/pricing/chat.md">模型推理价格说明</a>。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
       <title>Kimi 开放平台：托管智能体新增 GitHub 仓库资源</title>
       <link>https://platform.kimi.com/docs/changelog?entry=202611-942e4554</link>
       <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=202611-942e4554</guid>

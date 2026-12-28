@@ -5,45 +5,164 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 01:32:28 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 06:04:19 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：DT-OCR-1.0</title>
+      <link>https://huggingface.co/inclusionAI/DT-OCR-1.0</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/DT-OCR-1.0</guid>
+      <pubDate>Mon, 28 Dec 2026 06:04:19 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 DT-OCR-1.0。DT-OCR-1.0 GitHub https://github.com/ant-research/DT-OCR · Hugging Face https://huggingface.co/inclusionAI/DT-OCR-1.0 · Technical Report Coming Soon A lightweight 0.8B document OCR model for text, tables, and formulas. DT-OCR-1.0 is developed by Ant Digital Technologies and fine-tuned from Qwen3.5 to recognize printed text, transcribe mathematical formulas into LaTeX, and reconstruct complex table structures. - Direct…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/DT-OCR-1.0</code>。</p>
+<h2>DT-OCR-1.0</h2>
+<p><a href="https://github.com/ant-research/DT-OCR">GitHub</a> · <a href="https://huggingface.co/inclusionAI/DT-OCR-1.0">Hugging Face</a> · Technical Report *(Coming Soon)*</p>
+<p><strong>A lightweight 0.8B document OCR model for text, tables, and formulas.</strong> DT-OCR-1.0 is developed by <strong>Ant Digital Technologies</strong> and fine-tuned from <strong>Qwen3.5</strong> to recognize printed text, transcribe mathematical formulas into LaTeX, and reconstruct complex table structures.</p>
+<ul>
+<li><strong>Direct element-level recognition:</strong> Run this 0.8B checkpoint directly on cropped <code>text</code>, <code>table</code>, or <code>formula</code> images using <strong>Hugging Face <code>transformers</code></strong> or <strong>vLLM</strong>.</li>
+<li><strong>Full-page document parsing:</strong> Pair this checkpoint with <strong>PP-DocLayoutV4</strong> in the companion <a href="https://github.com/ant-research/DT-OCR">GitHub repository</a> to detect page regions and reading order, recognize each block, and export <strong>Markdown</strong> (HTML tables and LaTeX formulas) and structured <strong>JSON</strong>.</li>
+</ul>
+<h2>Benchmark Results</h2>
+<h3>OmniDocBench v1.6</h3>
+<p>DT-OCR-1.0 achieves <strong>97.83</strong> overall on OmniDocBench v1.6 (1,651 pages), ranking <strong>first</strong> in the comparison.</p>
+<p>| Model | Overall ↑ | Text Edit ↓ | Formula CDM ↑ | Table TEDS ↑ | Table TEDS-S ↑ |</p>
+<p>|:---|---:|---:|---:|---:|---:|</p>
+<p>| DT-OCR-1.0 | 97.83 | 0.0251 | 98.90 | 97.11 | 98.75 |</p>
+<p>![OmniDocBench v1.6 comparison](docs/assets/omnidocbench-v1.6-comparison.png)</p>
+<blockquote><p>Text Edit is normalized edit distance (lower is better; equivalent to a 97.49 text score in the chart); all other metrics are higher-is-better.</p></blockquote>
+<h3>Real5-OmniDocBench</h3>
+<p>DT-OCR-1.0 achieves <strong>94.07</strong> overall on Real5-OmniDocBench, ranking <strong>second</strong> among the 18 compared models.</p>
+<p>| Model | Overall ↑ | Text ↑ | Formula CDM ↑ | Table TEDS ↑ | Table TEDS-S ↑ |</p>
+<p>|:---|---:|---:|---:|---:|---:|</p>
+<p>| DT-OCR-1.0 | 94.07 | 96.18 | 91.20 | 94.81 | 97.14 |</p>
+<p>![Real5-OmniDocBench comparison](docs/assets/real5-omnidocbench-comparison.png)</p>
+<blockquote><p>DT-OCR-1.0 and PaddleOCR-VL-1.8 were evaluated under our evaluation setup; scores for the other 16 models come from the Real5-OmniDocBench results in the <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8">PaddleOCR-VL-1.8 model card</a>.</p></blockquote>
+<h3>Throughput and Accuracy</h3>
+<p>DT-OCR-1.0 achieves a <strong>95.95</strong> two-benchmark mean score (OmniDocBench v1.6 and Real5-OmniDocBench) at <strong>4.09 pages/s</strong> (concurrency 160), leading all compared models in both accuracy and throughput. With <strong>HPS</strong> (PaddleX&#39;s High Stability Serving framework), DT-OCR-1.0 further reaches <strong>6.77 pages/s</strong> at a <strong>95.94</strong> mean score. Throughput is measured on a single A800 GPU using synchronous inference (rather than asynchronous inference).</p>
+<p>![Throughput and accuracy comparison](docs/assets/throughput-comparison.png)</p>
+<h2>Usage</h2>
+<h3>Supported Element Tasks &amp; Prompts</h3>
+<p>When calling the recognition model directly via <code>transformers</code> or <code>vLLM</code>, use one of the following task prompts:</p>
+<p>| Task | Prompt | Raw Output Format |</p>
+<p>|---|---|---|</p>
+<p>| <code>text</code> | <code>Extract the text in the image.</code> | Plain / Markdown text |</p>
+<p>| <code>table</code> | <code>Parse the table in the image into OTSL.</code> | OTSL table markup (convertible to HTML via the <code>dtocr</code> toolkit) |</p>
+<p>| <code>formula</code> | <code>Identify the formula in the image and represent it using LATEX format.</code> | LaTeX formula |</p>
+<h3>1. Element-Level Inference with `trans</h3>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Duo-1.2-distill</title>
+      <link>https://huggingface.co/inclusionAI/Duo-1.2-distill</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Duo-1.2-distill</guid>
+      <pubDate>Sun, 27 Dec 2026 10:53:56 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill A Reciprocal World Model for Full-Duplex Interaction ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/ ! Models https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555 https://huggingface.…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Duo-1.2-distill</code>。</p>
+<p>&lt;div align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; /&gt;</p>
+<h2>Duo-1.2-distill</h2>
+<p><strong>A Reciprocal World Model for Full-Duplex Interaction</strong></p>
+<p><a href="https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555">![Homepage</a>](https://duo-v1.github.io/)</p>
+<p><a href="https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555">![Models</a>](https://huggingface.co/collections/inclusionAI/duo-v1)</p>
+<p><a href="https://img.shields.io/badge/-Code-181717?logo=github&amp;logoColor=white&amp;labelColor=555">![Code</a>](https://github.com/inclusionAI/Duo)</p>
+<p><a href="https://img.shields.io/badge/-TechReport-526A78?logo=readthedocs&amp;logoColor=white&amp;labelColor=555">![Technical Report</a>](https://github.com/inclusionAI/Duo/blob/main/assets/Duo_Technical_Report.pdf)</p>
+<p>&lt;/div&gt;</p>
+<h2>Model Overview</h2>
+<p>Duo is a full-duplex multimodal world model for real-time audio-visual interaction. This repository contains the four-step distilled Realization weights for Duo 1.2.</p>
+<p>| Field | Value |</p>
+<p>| --- | --- |</p>
+<p>| Version | Duo 1.2 |</p>
+<p>| Variant | Four-step distilled Realization |</p>
+<p>| Package | Realization overlay |</p>
+<p>| Realization format | PyTorch Distributed Checkpoint (DCP) |</p>
+<p>| Base dependency | <code>inclusionAI/Duo-1.2-causal-base</code> |</p>
+<p>| Default sampler | Euler, 4 steps, flow shift 5.0 |</p>
+<h2>Usage</h2>
+<p>Download both packages into separate directories for vLLM-Omni. The base provides Intent v2.1.3 and the shared components.</p>
+<p>```bash</p>
+<p>hf download inclusionAI/Duo-1.2-causal-base --local-dir weights/Duo-1.2-causal-base</p>
+<p>hf download inclusionAI/Duo-1.2-distill --local-dir weights/Duo-1.2-distill</p>
+<p>```</p>
+<p>The shared Intent, codecs, speech models, and Realization backbone are supplied by the causal-base bundle. Runtime integrations can use <code>realization/complete.json</code> to identify the distilled model family.</p>
+<p>Use <code>--model-root weights/Duo-1.2-causal-base</code> and <code>--realization-dcp weights/Duo-1.2-distill</code> with the Duo runtime preparation script.</p>
+<p>For code, configuration, and runtime-specific integration instructions, see <a href="https://github.com/inclusionAI/Duo">inclusionAI/Duo</a>.</p>
+<h2>License</h2>
+<p>These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Duo-1.2-distill-quant</title>
+      <link>https://huggingface.co/inclusionAI/Duo-1.2-distill-quant</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Duo-1.2-distill-quant</guid>
+      <pubDate>Sun, 27 Dec 2026 10:48:33 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill-quant。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill-quant A Reciprocal World Model for Full-Duplex Interaction ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/ ! Models https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555 https://huggingface.…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Duo-1.2-distill-quant</code>。</p>
+<p>&lt;div align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; /&gt;</p>
+<h2>Duo-1.2-distill-quant</h2>
+<p><strong>A Reciprocal World Model for Full-Duplex Interaction</strong></p>
+<p><a href="https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555">![Homepage</a>](https://duo-v1.github.io/)</p>
+<p><a href="https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555">![Models</a>](https://huggingface.co/collections/inclusionAI/duo-v1)</p>
+<p><a href="https://img.shields.io/badge/-Code-181717?logo=github&amp;logoColor=white&amp;labelColor=555">![Code</a>](https://github.com/inclusionAI/Duo)</p>
+<p><a href="https://img.shields.io/badge/-TechReport-526A78?logo=readthedocs&amp;logoColor=white&amp;labelColor=555">![Technical Report</a>](https://github.com/inclusionAI/Duo/blob/main/assets/Duo_Technical_Report.pdf)</p>
+<p>&lt;/div&gt;</p>
+<h2>Model Overview</h2>
+<p>Duo is a full-duplex multimodal world model for real-time audio-visual interaction. This repository contains the FP8-quantized four-step distilled Realization weights for Duo 1.2.</p>
+<p>| Field | Value |</p>
+<p>| --- | --- |</p>
+<p>| Version | Duo 1.2 |</p>
+<p>| Variant | FP8-quantized four-step distilled Realization |</p>
+<p>| Package | Realization overlay |</p>
+<p>| Realization format | ModelOpt FP8, per-channel scaling |</p>
+<p>| Base dependency | <code>inclusionAI/Duo-1.2-causal-base</code> |</p>
+<p>| Default sampler | Euler, 4 steps, flow shift 5.0 |</p>
+<h2>Usage</h2>
+<p>Download both packages into separate directories for vLLM-Omni. The base provides Intent v2.1.3 and the shared components.</p>
+<p>```bash</p>
+<p>hf download inclusionAI/Duo-1.2-causal-base --local-dir weights/Duo-1.2-causal-base</p>
+<p>hf download inclusionAI/Duo-1.2-distill-quant --local-dir weights/Duo-1.2-distill-quant</p>
+<p>```</p>
+<p>The shared Intent, codecs, speech models, and Realization backbone are supplied by the causal-base bundle. The consuming runtime must support the packaged ModelOpt FP8 format or an equivalent conversion path.</p>
+<p>Use <code>--model-root weights/Duo-1.2-causal-base</code> and <code>--fp8-transformer weights/Duo-1.2-distill-quant</code> with the Duo runtime preparation script.</p>
+<p>For code, configuration, and runtime-specific integration instructions, see <a href="https://github.com/inclusionAI/Duo">inclusionAI/Duo</a>.</p>
+<h2>License</h2>
+<p>These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen4-35B-A3B-General-10in1</title>
       <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</guid>
       <pubDate>Sun, 27 Dec 2026 01:32:28 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1。Uni-Merge-Qwen4-35B-A3B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen4-35B-A3B https://huggingface.co/Qwen/Qwen4-35B-A3B · GGUF…</description>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1。Uni-Merge-Qwen4-35B-A3B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen4-35B-A3B https://huggingface.co/Qwen/Qwen4-35B-A3B · 🟢 &lt;span…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</code>。</p>
 <h2>Uni-Merge-Qwen4-35B-A3B-General-10in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Base: Qwen4-35B-A3B</a> · [GGUF (<code>gguf/</code>)](gguf/) · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Base: Qwen4-35B-A3B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">🟢 &lt;span style=&quot;color:#059669;&quot;&gt;&lt;strong&gt;GGUF⚡️&lt;/strong&gt;&lt;/span&gt; (`gguf/`)</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><a href="https://img.shields.io/badge/GGUF%E2%9A%A1%EF%B8%8F_INCLUDED-Q8__0_%7C_Q4__K__M_%7C_mmproj--F16_in_gguf%2F-059669?style=for-the-badge">![Official GGUF Included</a>](https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf)</p>
+<blockquote><p><strong>🟢 &lt;span style=&quot;color:#059669;&quot;&gt;Official GGUF⚡️ Included&lt;/span&gt; (<a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">`gguf/`</a>):</strong> Both full-precision <strong>BF16</strong> weights (root) and official <strong><code>imatrix</code> &lt;span style=&quot;color:#059669;&quot;&gt;GGUF⚡️&lt;/span&gt;</strong> builds (<strong><code>Q8_0</code></strong>, <strong><code>Q4_K_M</code></strong>, plus lossless <strong><code>mmproj-F16.gguf</code></strong>) are available in this repo — open <strong><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">`gguf/`</a></strong> to download directly for <code>llama.cpp</code>, Ollama, or LM Studio.</p></blockquote>
 <p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen4-35B-A3B-General-10in1</strong> fuses <strong>10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM &amp; MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> into a single Sparse-MoE <code>bfloat16</code> checkpoint via <strong>CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging)</strong> — zero retraining, zero inference overhead. Both full-precision <strong>BF16</strong> weights (repository root) and official <strong><code>imatrix</code> GGUF (<code>Q8_0</code>, <code>Q4_K_M</code>, <code>mmproj-F16.gguf</code>)</strong> weights ([<code>gguf/</code>](gguf/)) are included in this repository. Headline gains over Base: <strong>SecEval</strong> <code>60.6 → 78.0</code> (<strong>+17.4</strong>), <strong>C-Eval</strong> <code>59.8 → 76.1</code> (<strong>+16.3</strong>), <strong>CTI-MCQ</strong> <code>63.0 → 74.4</code> (<strong>+11.4</strong>), <strong>IFEval</strong> <code>76.3 → 81.7</code> (<strong>+5.4</strong>), <strong>MATH-500</strong> <code>79.6 → 83.0</code> (<strong>+3.4</strong>), <strong>HumanEval+</strong> <code>87.8 → 90.9</code> (<strong>+3.1</strong>), <strong>LiveCodeBench</strong> <code>48.0 → 50.9</code> (<strong>+2.9</strong>), <strong>BFCL-v3 Multi-Turn</strong> <code>35.1 → 37.8</code> (<strong>+2.6</strong>), <strong>BFCL-v3</strong> <code>84.3 → 86.3</code> (<strong>+2.0</strong>).</p>
 <h2>Highlights (Gains vs Base)</h2>
-<h3>General Benchmarks</h3>
-<p>| Benchmark | Modality | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | :---: | ---: | ---: | ---: |</p>
-<p>| C-Eval | Text | 59.81 | <strong>76.08</strong> | <strong>+16.27</strong> |</p>
-<p>| IFEval | Text | 76.34 | <strong>81.70</strong> | <strong>+5.36</strong> |</p>
-<p>| MMMU | Vision | 76.78 | <strong>77.78</strong> | <strong>+1.00</strong> |</p>
-<p>| MMBench-EN | Vision | 91.40 | <strong>92.00</strong> | <strong>+0.60</strong> |</p>
-<p>| MMStar | Vision | 79.60 | <strong>80.13</strong> | <strong>+0.53</strong> |</p>
-<p>| HaluEval | Text | 75.33 | <strong>75.50</strong> | <strong>+0.17</strong> |</p>
-<p>| <strong>General Improved Avg (6 benchmarks)</strong> | <strong>All</strong> | <strong>76.54</strong> | <strong>80.53</strong> | <strong>+3.99</strong> |</p>
-<p>| <strong>General Overall Avg (All 9 benchmarks)</strong> | <strong>All</strong> | <strong>77.75</strong> | <strong>79.98</strong> | <strong>+2.24</strong> |</p>
+<h3>General Benchmarks (General-9)</h3>
+<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
+<p>| :--- | ---: | ---: | ---: |</p>
+<p>| C-Eval | 59.81 | <strong>76.08</strong> | <strong>+16.27</strong> |</p>
+<p>| IFEval | 76.34 | <strong>81.70</strong> | <strong>+5.36</strong> |</p>
+<p>| MMMU | 76.78 | <strong>77.78</strong> | <strong>+1.00</strong> |</p>
+<p>| MMBench-EN | 91.40 | <strong>92.00</strong> | <strong>+0.60</strong> |</p>
+<p>| MMStar | 79.60 | <strong>80.13</strong> | <strong>+0.53</strong> |</p>
+<p>| HaluEval | 75.33 | <strong>75.50</strong> | <strong>+0.17</strong> |</p>
+<p>| <strong>General Improved Avg (6 benchmarks)</strong> | <strong>76.54</strong> | <strong>80.53</strong> | <strong>+3.99</strong> |</p>
 <h3>Specialist Benchmarks</h3>
 <p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
 <p>| :--- | :--- | ---: | ---: | ---: |</p>
 <p>| <strong>Security</strong> | SecEval | 60.60 | <strong>78.00</strong> | <strong>+17.40</strong> |</p>
-<p>|  | CTI-MCQ | 63.00 | <strong>74.40</strong> | <strong>+11.40</strong> |</p>
-<p>| <strong>Math &amp; Reasoning</strong> | MATH-500 | 79.60 | <strong>83.00</strong> | <strong>+3.40</strong> |</p>
-<p>| <strong>Coding</strong> | HumanEval+ | 87.80 | <strong>90.85</strong> | <strong>+3.05</strong> |</p>
-<p>|  | LiveCodeBench | 48.00 | <strong>50.86</strong> | <strong>+2.86</strong> |</p>
-<p>| <strong>Agent &amp; Tool Use</strong> | BFCL-v3 Multi-Turn *(800 eps)* | 35.13 | <strong>37.75</strong> | <strong>+2.63</strong> |</p>
-<p>|  | BFCL-v3 *(AST Acc)* | 84.27 | <strong>86.29</strong> | <strong>+2.02</strong> |</p>
-<p>| <strong>Video &amp; Writing</strong> | TVGBench-Halo *(OOD Video)* | 34.63 | <strong>36.22</strong> | <strong>+1.59</strong> |</p>
-<p>|  | StyleTune-100 *(Anti-Slop)* | 99.34 | <strong>99.78</strong> | <strong>+0.44</strong> |</p>
-<p>| <strong>Specialist Improved Avg (9 benchmarks)</strong> | — | <strong>65.82</strong> | <strong>70.79</strong> | <strong>+4.98</strong> |</p>
-<p>| <strong>All-19 Core Benchmark Overall Avg</strong> | — | <strong>75.13</strong> | <strong>77.64</strong> | <strong>+2.51</strong> |</p>
-<blockquote><p>*Note*: Core benchmarks are evaluated under unified BF16 serving (<code>max_tokens=8192</code> with thinking enabled where applicable); <code>BFCL-v3 Multi-Turn</code> averages across all 4 multi-turn</p></blockquote>]]></content:encoded>
+<p>| <strong>Security</strong> | CTI-MCQ | 63.00 | <strong>74.40</strong> | <strong>+11.40</strong> |</p>
+<p>| <strong>Math &amp; Reasoning</strong> | MATH-50</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -57,6 +176,8 @@
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</code>。</p>
 <h2>Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</h2>
 <p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Base: Qwen3.5-0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1">4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">2B</a> · <strong>0.8B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><a href="https://img.shields.io/badge/GGUF%E2%9A%A1%EF%B8%8F_INCLUDED-Q8__0_%7C_Q4__K__M_%7C_mmproj--F16_in_gguf%2F-059669?style=for-the-badge">![Official GGUF Included</a>](https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/tree/main/gguf)</p>
+<blockquote><p><strong>🟢 &lt;span style=&quot;color:#059669;&quot;&gt;Official GGUF⚡️ Included&lt;/span&gt; (<a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/tree/main/gguf">`gguf/`</a>):</strong> Both full-precision <strong>BF16</strong> weights (root) and official <strong><code>imatrix</code> &lt;span style=&quot;color:#059669;&quot;&gt;GGUF⚡️&lt;/span&gt;</strong> builds (<strong><code>Q8_0</code></strong>, <strong><code>Q4_K_M</code></strong>, plus lossless <strong><code>mmproj-F16.gguf</code></strong>) are available in this repo — open <strong><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/tree/main/gguf">`gguf/`</a></strong> to download directly for <code>llama.cpp</code>, Ollama, or LM Studio.</p></blockquote>
 <p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</strong> fuses <strong>16 Apache-2.0 open-source specialists (10 General + 6 Vertical across LLM &amp; MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> into a single <code>1.75 GB</code> <code>bfloat16</code> checkpoint via <strong>ModuleFit (hierarchical FP64 activation fitting)</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>MMLU</strong> <code>3.9 → 52.8</code> (<strong>+49.0</strong>), <strong>GSM8K</strong> <code>0.0 → 49.0</code> (<strong>+49.0</strong>), <strong>MATH-500 (16K)</strong> <code>0.0 → 30.6</code> (<strong>+30.6</strong>), <strong>ARC-Challenge</strong> <code>43.4 → 66.3</code> (<strong>+22.9</strong>), <strong>MMBench-EN</strong> <code>62.7 → 80.2</code> (<strong>+17.5</strong>), <strong>MMMU</strong> <code>22.3 → 37.8</code> (<strong>+15.5</strong>), <strong>EmbSpatial</strong> <code>57.9 → 65.5</code> (<strong>+7.6</strong>), <strong>AfriMMLU</strong> <code>24.4 → 29.6</code> (<strong>+5.2</strong>), <strong>ThaiOCRBench</strong> <code>24.0 → 28.9</code> (<strong>+4.9</strong>).</p>
 <h2>Highlights (Gains vs Base)</h2>
 <h3>General Benchmarks (Common-8)</h3>
@@ -75,136 +196,7 @@
 <p>| :--- | :--- | ---: | ---: | ---: |</p>
 <p>| <strong>LLM General</strong> | GSM8K | 0.00 | <strong>48.98</strong> | <strong>+48.98</strong> |</p>
 <p>|  | MMLU | 3.86 | <strong>52.84</strong> | <strong>+48.98</strong> |</p>
-<p>| <strong>LLM Vertical</strong> | AfriMMLU | 24.40 | <strong>29.60</strong> | <strong>+5.20</strong> |</p>
-<p>|  | MedQA | 38.65 | <strong>41.95</strong> | <strong>+3.30</strong> |</p>
-<p>|  | MedMCQA | 38.30 | <strong>40.20</strong> | <strong>+1.90</strong> |</p>
-<p>| <strong>MLLM General</strong> | Jev-Decisions | 35.00 | <strong>37.20</strong> | <strong>+2.20</strong> |</p>
-<p>|  | ScreenSpot-Pro | 17.58 | <strong>18.72</strong> | <strong>+1.14</strong> |</p>
-<p>| <strong>MLLM Vertical</strong> | EmbSpatial | 57.90 | <strong>65.50</strong> | <strong>+7.60</strong> |</p>
-<p>|  | ThaiOCRBench | 24.03 | <strong>28.90</strong> | <strong>+4.87</strong> |</p>
-<p>|  | Chinese-EcomQA | 67.05 | <strong>69.36</strong> | <strong>+2.31</strong> |</p>
-<p>| <strong>16K Thinking</strong> | MATH-500 | 0.00 | <strong>30.60</strong> | <strong>+30.60</strong> |</p>
-<p>|  | LiveCodeBench | 0.00 | <strong>6.29</strong> | <strong>+6.29</strong> |</p>
-<p>|  | GPQA-Diamond | 0.00 | <strong>4.04</strong> | <strong>+4.04</strong> |</p>
-<p>| <strong>Specialist Improved Avg</strong> | <strong>13 benchmarks</strong> | <strong>23.60</strong> | <strong>36.48</strong> | <strong>+12.88</strong> |</p>
-<blockquote><p>*Note*: Under the unified default thinking protocol (same as 2B/4B/9B), <code>Qwen3.5-0.8B</code> Base loops without closing <code>&lt;/think&gt;</code> on thinking b</p></blockquote>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-0.8B-General-10in1</title>
-      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1</guid>
-      <pubDate>Thu, 24 Dec 2026 15:00:26 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-0.8B-General-10in1。Uni-Merge-Qwen3.5-0.8B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-0.8B https://huggingface.co/Qwen/Qwen3.5-0.8B · 9B…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1</code>。</p>
-<h2>Uni-Merge-Qwen3.5-0.8B-General-10in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Base: Qwen3.5-0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1">4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1">2B</a> · <strong>0.8B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1">Domain-Mix 16-in-1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
-<p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen3.5-0.8B-General-10in1</strong> fuses <strong>10 Apache-2.0 open-source general specialists (5 LLM + 5 MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> into a single <code>1.75 GB</code> <code>bfloat16</code> checkpoint via <strong>CalibFlow (<code>λ_gen = 1.0</code>, 2-pass smooth-tanh IRLS)</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>GSM8K</strong> <code>0.0 → 46.1</code> (<strong>+46.1</strong>), <strong>MMLU</strong> <code>3.9 → 37.5</code> (<strong>+33.6</strong>), <strong>ARC-Challenge</strong> <code>43.4 → 72.3</code> (<strong>+28.8</strong>), <strong>Jev-Decisions</strong> <code>35.0 → 60.0</code> (<strong>+25.0</strong>), <strong>GPQA-Diamond</strong> <code>0.0 → 20.2</code> (<strong>+20.2</strong>), <strong>MMBench-EN</strong> <code>62.7 → 81.5</code> (<strong>+18.8</strong>), <strong>MMMU</strong> <code>22.3 → 38.7</code> (<strong>+16.3</strong>).</p>
-<h2>Highlights (Gains vs Base)</h2>
-<h3>General Benchmarks (Common-8)</h3>
-<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | ---: | ---: | ---: |</p>
-<p>| ARC-Challenge | 43.43 | <strong>72.27</strong> | <strong>+28.84</strong> |</p>
-<p>| MMBench-EN | 62.70 | <strong>81.50</strong> | <strong>+18.80</strong> |</p>
-<p>| MMMU | 22.33 | <strong>38.67</strong> | <strong>+16.34</strong> |</p>
-<p>| C-Eval | 42.35 | <strong>50.74</strong> | <strong>+8.39</strong> |</p>
-<p>| BBH | 31.26 | <strong>38.96</strong> | <strong>+7.70</strong> |</p>
-<p>| <strong>Common-8 Improved Avg (5 benchmarks)</strong> | <strong>40.41</strong> | <strong>56.43</strong> | <strong>+16.01</strong> |</p>
-<h3>Specialist Benchmarks</h3>
-<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | :--- | ---: | ---: | ---: |</p>
-<p>| <strong>LLM General</strong> | GSM8K | 0.00 | <strong>46.10</strong> | <strong>+46.10</strong> |</p>
-<p>|  | MMLU | 3.86 | <strong>37.47</strong> | <strong>+33.61</strong> |</p>
-<p>| <strong>MLLM General</strong> | Jev-Decisions | 35.00 | <strong>60.00</strong> | <strong>+25.00</strong> |</p>
-<p>|  | HR-Bench-4K | 60.88 | <strong>64.50</strong> | <strong>+3.62</strong> |</p>
-<p>|  | vstar | 70.68 | <strong>72.25</strong> | <strong>+1.57</strong> |</p>
-<p>|  | ZoomBench | 39.10 | <strong>40.52</strong> | <strong>+1.42</strong> |</p>
-<p>| <strong>16K Thinking</strong> | GPQA-Diamond | 0.00 | <strong>20.20</strong> | <strong>+20.20</strong> |</p>
-<p>|  | MATH-500 | 0.00 | <strong>12.00</strong> | <strong>+12.00</strong> |</p>
-<p>|  | LiveCodeBench | 0.00 | <strong>1.14</strong> | <strong>+1.14</strong> |</p>
-<p>| <strong>Specialist Improved Avg</strong> | <strong>9 benchmarks</strong> | <strong>23.28</strong> | <strong>39.35</strong> | <strong>+16.07</strong> |</p>
-<blockquote><p>*Note*: Under the unified default thinking protocol (same as 2B/4B/9B), <code>Qwen3.5-0.8B</code> Base loops without closing <code>&lt;/think&gt;</code> on thinking benchmarks; merging restores <code>&lt;/think&gt;</code> closure to 89.2% on GSM8K.</p></blockquote>
-<h2>Merged Experts (5 General LLM + 5 General MLLM)</h2>
-<p>All 10 participating specialists are fine-tuned from <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> and released under <strong>Apache-2.0</strong>.</p>
-<p>| Expert (HF Repo) | Base | Category | Modality | Domain | Evaluation Benchmarks |</p>
-<p>| :--- | :--- | :---: | :---: | :--- | :--- |</p>
-<p>| [occ-ai/Qwen3.5-0.8B-</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Ling-3.3-flash</title>
-      <link>https://huggingface.co/inclusionAI/Ling-3.3-flash</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Ling-3.3-flash</guid>
-      <pubDate>Thu, 24 Dec 2026 06:30:25 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Ling-3.3-flash。&lt;p align=&quot;center&quot; &lt;img src=&quot;https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A 4QxcQrBlTiAAAAAAQXAAAAgAemJ7AQ/original&quot; width=&quot;100&quot;/ &lt;/p &lt;p align=&quot;center&quot; 🤗 &lt;a href=&quot;https://huggingface.co/inclusionAI&quot; Hugging Face&lt;/a | 🤖 &lt;a href=&quot;https://modelscope.cn/models/inclusionAI/Ling-3.3-flash&quot; ModelScope&lt;/a &lt;/p Introduction We introduce Ling-3.3-flash , a native multimodal mixture-of-experts model with 560B total parameters…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Ling-3.3-flash</code>。</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*4QxcQrBlTiAAAAAAQXAAAAgAemJ7AQ/original&quot; width=&quot;100&quot;/&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;🤗 &lt;a href=&quot;https://huggingface.co/inclusionAI&quot;&gt;Hugging Face&lt;/a&gt;&amp;nbsp;&amp;nbsp; | &amp;nbsp;&amp;nbsp;🤖 &lt;a href=&quot;https://modelscope.cn/models/inclusionAI/Ling-3.3-flash&quot;&gt;ModelScope&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;/p&gt;</p>
-<h2>Introduction</h2>
-<p>We introduce <strong>Ling-3.3-flash</strong>, a native multimodal mixture-of-experts model with <strong>560B</strong> total parameters and <strong>25B</strong> active per token. It supports text, image, and video inputs in a <strong>1M-token</strong> context window. At the same parameter scale as <a href="https://huggingface.co/inclusionAI/Ling-3.2-flash">**Ling-3.2-flash**</a>, <strong>Ling-3.3-flash</strong> scores <strong>41</strong> on the <strong>Artificial Analysis Intelligence Index v5.1.1</strong>, up <strong>11 points</strong> from 30.</p>
-<p>&lt;img src=&quot;https://intranetproxy.alipay.com/skylark/lark/0/2026/png/308395/1798190782380-c6befff7-c0ee-49b1-bfc3-4b1b821a5cff.png&quot; alt=&quot;Ling-3.3-flash Intelligence Index comparison&quot; width=&quot;1345&quot; style=&quot;max-width: 100%; height: auto;&quot; /&gt;</p>
-<p>Ling-3.3-flash demonstrates stronger scientific reasoning and complex problem-solving capabilities, with scores rising from 19.1% to <strong>39.0%</strong> on <strong>Terminal-Bench-Science 0.1</strong> and from 18.5 to <strong>37.1</strong> on <strong>HLE Diamond</strong>. Its ability to automate complex, multi-step workflows also improves considerably, with its <strong>AutomationBench-AA</strong> score climbing from 64.4 to <strong>78.7</strong>.</p>
-<p>Ling-3.3-flash also makes significant progress in professional document understanding and factual reliability. On <strong>GDP.pdf</strong>, Ling-3.3-flash meets every requirement on <strong>38.0%</strong> of tasks, up from 24.8% for Ling-3.2-flash. On <strong>AA-Omniscience</strong>, it reduces the hallucination rate by <strong>40%</strong>, from 34.7% to <strong>20.8%</strong>, while improving accuracy from 31.8% to <strong>34.0%</strong>.</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;https://cdn-uploads.huggingface.co/production/uploads/65d6aba7dee9f442f8ea7ded/N2klVniZjhw4hYyYGe42S.png&quot; alt=&quot;Ling-3.3-flash benchmark results&quot; style=&quot;max-width: 100%; height: auto;&quot; /&gt;</p>
-<p>&lt;/p&gt;</p>
-<blockquote><p><strong>FrontierCode-AA 2.0</strong>：Evaluated by AA.</p></blockquote>
-<p>&gt;</p>
-<blockquote><p><strong>ProgramBench</strong>：Evaluated against ProgramBench v1.2.5 on all 200 tasks (scoring only test cases passed by the official oracle binary). We report Almost Solved scores (pass@1: 1 if ≥95% test pass rate, 0 otherwise) using Claude Code.</p></blockquote>
-<p>&gt;</p>
-<blockquote><p><strong>SWE-Marathon v1.2</strong>：Evaluated against SWE Marathon v1.2 following the official evaluation protocol . We report binary resolved scores (1 if test pass rate = 100%, 0 otherwise) using Claude Code</p></blockquote>
-<p>&gt;</p>
-<blockquote><p><strong>FrontierSWE v2</strong>：Evaluated against FrontierSWE v2 following the official evaluation protocol and default metrics, using Claude Code</p></blockquote>
-<p>&gt;</p>
-<blockquote><p><strong>SkillsBench</strong>：We improved 32 of the 87 SkillsBench tasks by refining the scoring rubrics for 19 tasks and correcting task instructions, tutorials, or supporting materials for the remaining 13.</p></blockquote>
-<p>&gt;</p>
-<blockquote><p><strong>Toolathlon</strong>：We added safeguards against benchmark hacking and improved 28 of Toolathlon’s 108 tasks by fixing execution environments, refining scoring logic, and correcting task instructions and reference answers.</p></blockquote>
-<p>&gt;</p>
-<blockquote><p><strong>BrowseComp</strong>：BrowseComp is evaluated with a single agent using context management (context compression threshold: 200k tokens), and accu</p></blockquote>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Ling-3.3-flash-dspark</title>
-      <link>https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark</guid>
-      <pubDate>Thu, 24 Dec 2026 06:17:30 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Ling-3.3-flash-dspark。Ling-3.3-flash-dspark Model Overview Ling-3.3-flash-dspark-bf16 is a draft model for speculative decoding with Ling-3.3-flash https://huggingface.co/inclusionAI/Ling-3.3-flash on text-only and vision-language tasks. It proposes up to five tokens in parallel for verification. Three MoE Transformer layers process hidden states from the target’s last three CSA layers. Each uses sliding window attention SWA over up to…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Ling-3.3-flash-dspark</code>。</p>
-<h2>Ling-3.3-flash-dspark</h2>
-<h2>Model Overview</h2>
-<p><strong>Ling-3.3-flash-dspark-bf16</strong> is a draft model for speculative decoding with <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Ling-3.3-flash</a> on text-only and vision-language tasks. It proposes up to five tokens in parallel for verification.</p>
-<p>Three MoE Transformer layers process hidden states from the target’s last three CSA layers. Each uses sliding window attention (SWA) over up to 2,048 preceding tokens and activates 4 of 128 routed experts per token. A low-rank Markov head models token dependencies within each block, and a confidence head estimates per-token acceptance probabilities for adaptive verification. Excluding the shared token embeddings and LM head, the model has approximately <strong>6.43B total parameters</strong> and <strong>0.58B active parameters per token</strong>.</p>
-<p>We trained the draft model on a mix of text-only and vision-language data using <strong>FP8 mixed precision</strong> and <strong>512K-token sequences</strong>. The released <strong>BF16</strong> weights can be quantized to FP8 for inference.</p>
-<h2>Acceptance Length</h2>
-<p>We evaluated the draft model using <strong>5 speculative tokens</strong> per round, <code>temperature=1.0</code>, <code>top_p=0.95</code>, and <code>top_k=20</code>.</p>
-<p>| Group | Benchmark | Acceptance Length (5 draft tokens) |</p>
-<p>| :--- | :--- | ---: |</p>
-<p>| NLP | GSM8K | 4.616 |</p>
-<p>|  | MATH-500 | 4.624 |</p>
-<p>|  | AIME 2025 | 4.332 |</p>
-<p>|  | HumanEval | 4.671 |</p>
-<p>|  | MBPP | 4.608 |</p>
-<p>|  | LiveCodeBench | 4.129 |</p>
-<p>|  | MT-Bench | 3.334 |</p>
-<p>|  | Alpaca | 3.103 |</p>
-<p>|  | Arena-Hard-v2 | 3.306 |</p>
-<p>| VL | MMMU-Pro | 3.563 |</p>
-<p>|  | MathVision | 3.704 |</p>
-<p>|  | CharXiv | 4.289 |</p>
-<p>| Long context | AA-LCR | 4.346 |</p>
-<p>|  | HLE-NLP | 3.676 |</p>
-<p>|  | HLE-VL | 3.469 |</p>
-<p>Acceptance length (AL) measures the average number of tokens generated per verification round, including the bonus token, aggregated across all requests for each benchmark (Token Micro).</p>
-<h2>Serving with SGLang</h2>
-<p>For full instructions on serving with DSpark, see the <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash#quickstart">Ling-3.3-flash Quickstart</a>.</p>]]></content:encoded>
+<p>| <strong>LLM Vertical</strong> | AfriMMLU | 24.4</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -633,7 +625,10 @@
 <p>&lt;a href=&quot;#citation&quot;&gt;Citation&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
 <h2>📣 News</h2>
-<h3>2026-12-25 · [Agent-Venus CUA Skill](#computer-use) adds desktop tool checks and a macOS click demo</h3>
+<ul>
+<li><strong>2026-12-28</strong> · Watch the [voice control demo](assets/llada-live-cua.mp4) with <a href="https://github.com/inclusionAI/LLaDA3.0-Live">LLaDA3.0-Live</a> and Agent-Venus-35BA3B.</li>
+<li><strong>2026-12-25</strong> · The [CUA Skill](#computer-use) now includes desktop tool checks and a macOS click demo.</li>
+</ul>
 <h2>🌟 Meet Agent-Venus</h2>
 <p><strong>Agent-Venus</strong> is a family of multimodal mixture-of-experts (MoE) agents for working with tools, files, browsers and desktop applications. We train the models to complete tasks efficiently while respecting the scope of a user&#39;s request.</p>
 <p>![Safety and capability results for both Agent-Venus models across four domains](assets/agent-venus-overview.png)</p>
@@ -647,10 +642,7 @@
 <p>| <strong>Agent-Venus-125BA6B</strong> | Qwen3.8-Flash-Next | 125B | 6B | <a href="https://huggingface.co/inclusionAI/Agent-Venus-125BA6B">🤗 Hugging Face</a> |</p>
 <p>| <strong>Agent-Venus-35BA3B</strong> | Qwen4-35B-A3B | 35B | 3B | <a href="https://huggingface.co/inclusionAI/Agent-Venus-35BA3B">🤗 Hugging Face</a> |</p>
 <p>&lt;a id=&quot;quick-start&quot;&gt;&lt;/a&gt;</p>
-<h2>🚀 Quick Start</h2>
-<p>&lt;a id=&quot;computer-use&quot;&gt;&lt;/a&gt;</p>
-<h3>Using Agent-Venus for computer use?</h3>
-<p>Agent-Venus uses <strong>19 native desktop tools</strong>. The backbone model’s default GUI action space m</p>]]></content:encoded>
+<h2>🚀 Qu</h2>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
