@@ -5,8 +5,47 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 06:04:19 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 14:18:33 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LLaDA3.0-Live</title>
+      <link>https://huggingface.co/inclusionAI/LLaDA3.0-Live</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/LLaDA3.0-Live</guid>
+      <pubDate>Mon, 28 Dec 2026 14:18:33 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 LLaDA3.0-Live。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot; &lt;/p &lt;h1 align=&quot;center&quot; LLaDA3.0-Live&lt;br Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot; &lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv 2612.44721 &quot; &lt;/a…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/LLaDA3.0-Live</code>。</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;LLaDA3.0-Live&lt;br&gt;Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv (2612.44721)&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Blog-00857C.svg?logo=readme&amp;amp;logoColor=white&quot; alt=&quot;Blog&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live&quot; title=&quot;Hugging Face weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-LLaDA3.0--Live-yellow&quot; alt=&quot;Hugging Face weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live&quot; title=&quot;ModelScope weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-LLaDA3.0--Live-624aff&quot; alt=&quot;ModelScope weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;br&gt;</p>
+<p>&lt;a href=&quot;https://github.com/inclusionAI/LLaDA3.0-Live&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-LLaDA3.0--Live-24292f.svg?logo=github&amp;amp;logoColor=white&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-Transformers-1677ff&quot; alt=&quot;Quick Start&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://github.com/inclusionAI/LLaDA3.0-Live/tree/HEAD/docs/cookbook&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Inference-Cookbook-7254d8&quot; alt=&quot;Inference Cookbook&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#bibtex&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Cite-BibTeX-b5212f&quot; alt=&quot;BibTeX&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;strong&gt;Inclusion AI&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;AntAfu&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;Venus Team&lt;/strong&gt;&lt;br&gt;</p>
+<p>Ant Group</p>
+<p>&lt;/p&gt;</p>
+<p><strong>LLaDA3.0-Live</strong> is an open-source, full-duplex speech-to-speech model for Chinese and English. It listens while it speaks, so it can keep talking through a brief “mm-hmm” or pause when you interrupt. If an agent is searching in the background, you can say “Actually, check Friday instead” to update the request by voice.</p>
+<h2>✨ Highlights</h2>
+<ul>
+<li>🎙️ <strong>Full-duplex conversation.</strong> LLaDA3.0-Live scored <strong>94.3/100</strong> on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark. On Full-Duplex-Bench v1.5, it stopped speaking <strong>600 ms</strong> after an interruption began and replied <strong>990 ms</strong> after it ended, on average.</li>
+<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](#full-duplex-benchmarks) with each of three backends.</li>
+<li>⚡ <strong>Self-speculative decoding.</strong> The Thinker drafts tokens with block diffusion and verifies them autoregressively on the same backbone. The self-speculative variant averaged <strong>2.63 tokens per forward pass</strong>.</li>
+<li>🔊 <strong>Expressive speech.</strong> The Talker streams <strong>24 kHz</strong> audio with control over pitch, speaking rate, loudness, emotion, dialect, and nonverbal sounds. It produced its first frame about <strong>10 ms</strong> after synthesis began.</li>
+</ul>
+<p>![LLaDA3.0-Live and seven baselines on audio, reasoning, recognition,</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：DT-OCR-1.0</title>
       <link>https://huggingface.co/inclusionAI/DT-OCR-1.0</link>
@@ -57,16 +96,17 @@
       <link>https://huggingface.co/inclusionAI/Duo-1.2-distill</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/Duo-1.2-distill</guid>
       <pubDate>Sun, 27 Dec 2026 10:53:56 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill A Reciprocal World Model for Full-Duplex Interaction ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/ ! Models https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555 https://huggingface.…</description>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill A Reciprocal World Model for Full-Duplex Interaction ! arXiv https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555 https://arxiv.org/abs/2611.15131 ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/ ! Models…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Duo-1.2-distill</code>。</p>
 <p>&lt;div align=&quot;center&quot;&gt;</p>
 <p>&lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; /&gt;</p>
 <h2>Duo-1.2-distill</h2>
 <p><strong>A Reciprocal World Model for Full-Duplex Interaction</strong></p>
+<p><a href="https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555">![arXiv</a>](https://arxiv.org/abs/2611.15131)</p>
 <p><a href="https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555">![Homepage</a>](https://duo-v1.github.io/)</p>
 <p><a href="https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555">![Models</a>](https://huggingface.co/collections/inclusionAI/duo-v1)</p>
+<p><a href="https://img.shields.io/badge/-ModelScope-624AFF?logo=modelscope&amp;logoColor=white&amp;labelColor=555">![ModelScope</a>](https://www.modelscope.cn/collections/inclusionAI/Duo-v1)</p>
 <p><a href="https://img.shields.io/badge/-Code-181717?logo=github&amp;logoColor=white&amp;labelColor=555">![Code</a>](https://github.com/inclusionAI/Duo)</p>
-<p><a href="https://img.shields.io/badge/-TechReport-526A78?logo=readthedocs&amp;logoColor=white&amp;labelColor=555">![Technical Report</a>](https://github.com/inclusionAI/Duo/blob/main/assets/Duo_Technical_Report.pdf)</p>
 <p>&lt;/div&gt;</p>
 <h2>Model Overview</h2>
 <p>Duo is a full-duplex multimodal world model for real-time audio-visual interaction. This repository contains the four-step distilled Realization weights for Duo 1.2.</p>
@@ -98,16 +138,17 @@
       <link>https://huggingface.co/inclusionAI/Duo-1.2-distill-quant</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/Duo-1.2-distill-quant</guid>
       <pubDate>Sun, 27 Dec 2026 10:48:33 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill-quant。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill-quant A Reciprocal World Model for Full-Duplex Interaction ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/ ! Models https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555 https://huggingface.…</description>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill-quant。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill-quant A Reciprocal World Model for Full-Duplex Interaction ! arXiv https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555 https://arxiv.org/abs/2611.15131 ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Duo-1.2-distill-quant</code>。</p>
 <p>&lt;div align=&quot;center&quot;&gt;</p>
 <p>&lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; /&gt;</p>
 <h2>Duo-1.2-distill-quant</h2>
 <p><strong>A Reciprocal World Model for Full-Duplex Interaction</strong></p>
+<p><a href="https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555">![arXiv</a>](https://arxiv.org/abs/2611.15131)</p>
 <p><a href="https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555">![Homepage</a>](https://duo-v1.github.io/)</p>
 <p><a href="https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555">![Models</a>](https://huggingface.co/collections/inclusionAI/duo-v1)</p>
+<p><a href="https://img.shields.io/badge/-ModelScope-624AFF?logo=modelscope&amp;logoColor=white&amp;labelColor=555">![ModelScope</a>](https://www.modelscope.cn/collections/inclusionAI/Duo-v1)</p>
 <p><a href="https://img.shields.io/badge/-Code-181717?logo=github&amp;logoColor=white&amp;labelColor=555">![Code</a>](https://github.com/inclusionAI/Duo)</p>
-<p><a href="https://img.shields.io/badge/-TechReport-526A78?logo=readthedocs&amp;logoColor=white&amp;labelColor=555">![Technical Report</a>](https://github.com/inclusionAI/Duo/blob/main/assets/Duo_Technical_Report.pdf)</p>
 <p>&lt;/div&gt;</p>
 <h2>Model Overview</h2>
 <p>Duo is a full-duplex multimodal world model for real-time audio-visual interaction. This repository contains the FP8-quantized four-step distilled Realization weights for Duo 1.2.</p>
@@ -163,40 +204,6 @@
 <p>| <strong>Security</strong> | SecEval | 60.60 | <strong>78.00</strong> | <strong>+17.40</strong> |</p>
 <p>| <strong>Security</strong> | CTI-MCQ | 63.00 | <strong>74.40</strong> | <strong>+11.40</strong> |</p>
 <p>| <strong>Math &amp; Reasoning</strong> | MATH-50</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</title>
-      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</guid>
-      <pubDate>Thu, 24 Dec 2026 22:54:27 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1。Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-0.8B https://huggingface.co/Qwen/Qwen3.5-0.8B · 9B…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</code>。</p>
-<h2>Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Base: Qwen3.5-0.8B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1">9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1">4B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1">2B</a> · <strong>0.8B</strong> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1">General-10in1</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
-<p><a href="https://img.shields.io/badge/GGUF%E2%9A%A1%EF%B8%8F_INCLUDED-Q8__0_%7C_Q4__K__M_%7C_mmproj--F16_in_gguf%2F-059669?style=for-the-badge">![Official GGUF Included</a>](https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/tree/main/gguf)</p>
-<blockquote><p><strong>🟢 &lt;span style=&quot;color:#059669;&quot;&gt;Official GGUF⚡️ Included&lt;/span&gt; (<a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/tree/main/gguf">`gguf/`</a>):</strong> Both full-precision <strong>BF16</strong> weights (root) and official <strong><code>imatrix</code> &lt;span style=&quot;color:#059669;&quot;&gt;GGUF⚡️&lt;/span&gt;</strong> builds (<strong><code>Q8_0</code></strong>, <strong><code>Q4_K_M</code></strong>, plus lossless <strong><code>mmproj-F16.gguf</code></strong>) are available in this repo — open <strong><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/tree/main/gguf">`gguf/`</a></strong> to download directly for <code>llama.cpp</code>, Ollama, or LM Studio.</p></blockquote>
-<p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1</strong> fuses <strong>16 Apache-2.0 open-source specialists (10 General + 6 Vertical across LLM &amp; MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B">Qwen/Qwen3.5-0.8B</a> into a single <code>1.75 GB</code> <code>bfloat16</code> checkpoint via <strong>ModuleFit (hierarchical FP64 activation fitting)</strong> — zero retraining, zero inference overhead. Headline gains over Base: <strong>MMLU</strong> <code>3.9 → 52.8</code> (<strong>+49.0</strong>), <strong>GSM8K</strong> <code>0.0 → 49.0</code> (<strong>+49.0</strong>), <strong>MATH-500 (16K)</strong> <code>0.0 → 30.6</code> (<strong>+30.6</strong>), <strong>ARC-Challenge</strong> <code>43.4 → 66.3</code> (<strong>+22.9</strong>), <strong>MMBench-EN</strong> <code>62.7 → 80.2</code> (<strong>+17.5</strong>), <strong>MMMU</strong> <code>22.3 → 37.8</code> (<strong>+15.5</strong>), <strong>EmbSpatial</strong> <code>57.9 → 65.5</code> (<strong>+7.6</strong>), <strong>AfriMMLU</strong> <code>24.4 → 29.6</code> (<strong>+5.2</strong>), <strong>ThaiOCRBench</strong> <code>24.0 → 28.9</code> (<strong>+4.9</strong>).</p>
-<h2>Highlights (Gains vs Base)</h2>
-<h3>General Benchmarks (Common-8)</h3>
-<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | ---: | ---: | ---: |</p>
-<p>| ARC-Challenge | 43.43 | <strong>66.30</strong> | <strong>+22.87</strong> |</p>
-<p>| MMBench-EN | 62.70 | <strong>80.20</strong> | <strong>+17.50</strong> |</p>
-<p>| MMMU | 22.33 | <strong>37.78</strong> | <strong>+15.45</strong> |</p>
-<p>| BBH | 31.26 | <strong>38.37</strong> | <strong>+7.11</strong> |</p>
-<p>| IFEval | 52.50 | <strong>57.30</strong> | <strong>+4.80</strong> |</p>
-<p>| C-Eval | 42.35 | <strong>46.73</strong> | <strong>+4.38</strong> |</p>
-<p>| MMStar | 50.20 | <strong>51.93</strong> | <strong>+1.73</strong> |</p>
-<p>| <strong>Common-8 Improved Avg (7 benchmarks)</strong> | <strong>43.54</strong> | <strong>54.09</strong> | <strong>+10.55</strong> |</p>
-<h3>Specialist Benchmarks</h3>
-<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | :--- | ---: | ---: | ---: |</p>
-<p>| <strong>LLM General</strong> | GSM8K | 0.00 | <strong>48.98</strong> | <strong>+48.98</strong> |</p>
-<p>|  | MMLU | 3.86 | <strong>52.84</strong> | <strong>+48.98</strong> |</p>
-<p>| <strong>LLM Vertical</strong> | AfriMMLU | 24.4</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -343,6 +350,45 @@
       <category>国内开源模型</category>
       <category>书生 InternLM</category>
       <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：LLaDA3.0-Live</title>
+      <link>https://github.com/inclusionAI/LLaDA3.0-Live</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/LLaDA3.0-Live</guid>
+      <pubDate>Wed, 23 Dec 2026 07:10:29 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/LLaDA3.0-Live。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot; &lt;/p &lt;h1 align=&quot;center&quot; LLaDA3.0-Live&lt;br Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot; &lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv 2612.44721 &quot; &lt;/a…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/LLaDA3.0-Live">inclusionAI/LLaDA3.0-Live</a>。</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;LLaDA3.0-Live&lt;br&gt;Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv (2612.44721)&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Blog-00857C.svg?logo=readme&amp;amp;logoColor=white&quot; alt=&quot;Blog&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live&quot; title=&quot;Hugging Face weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-LLaDA3.0--Live-yellow&quot; alt=&quot;Hugging Face weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live&quot; title=&quot;ModelScope weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-LLaDA3.0--Live-624aff&quot; alt=&quot;ModelScope weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;br&gt;</p>
+<p>&lt;a href=&quot;#web-demo-on-one-gpu&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-Web%20Demo-1677ff&quot; alt=&quot;Quick start with the web demo&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;sglang/docs/cookbook/llada_live.md&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/SGLang-Serving-7254d8&quot; alt=&quot;SGLang serving guide&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#bibtex&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Cite-BibTeX-b5212f&quot; alt=&quot;BibTeX&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;strong&gt;Inclusion AI&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;AntAfu&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;Venus Team&lt;/strong&gt;&lt;br&gt;</p>
+<p>Ant Group</p>
+<p>&lt;/p&gt;</p>
+<p><strong>LLaDA3.0-Live</strong> is an open-source, full-duplex speech-to-speech model for Chinese and English. It listens while it speaks, so it can keep talking through a brief “mm-hmm” or pause when you interrupt. If an agent is searching in the background, you can say “Actually, check Friday instead” to update the request by voice.</p>
+<h2>✨ Highlights</h2>
+<ul>
+<li>🎙️ <strong>Full-duplex conversation.</strong> LLaDA3.0-Live scored <strong>94.3/100</strong> on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark. On Full-Duplex-Bench v1.5, it stopped speaking <strong>600 ms</strong> after an interruption began and replied <strong>990 ms</strong> after it ended, on average.</li>
+<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](assets/duplex-benchmarks.png) with each of three backends.</li>
+<li>⚡ <strong>Self-speculative decoding.</strong> The Thinker drafts tokens with block diffusion and verifies them autoregressively on the same backbone. The self-speculative variant averaged <strong>2.63 tokens per forward pass</strong>.</li>
+<li>🔊 <strong>Expressive speech.</strong> The Talker streams <strong>24 kHz</strong> audio with control over pitch, speaking rate, loudness, emotion, dialect, and nonverbal sounds. It produced its first frame about <strong>10 ms</strong> after synthesis began.</li>
+</ul>
+<p>![LLaDA3.0-Live and seven baselines on audio, reasoning, recognition, conversation, delegation, and synthesis benchmarks.](assets/figure-1-benchmarks.png)</p>
+<p>*Figure 1. General capabilities (left) and full-duplex interaction (right). Dark blue bars show LLaD</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
     </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：Ling-Harness</title>
@@ -711,55 +757,6 @@
       <category>GitHub</category>
     </item>
     <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源项目：Uni-merge</title>
-      <link>https://github.com/inclusionAI/Uni-merge</link>
-      <guid isPermaLink="true">https://github.com/inclusionAI/Uni-merge</guid>
-      <pubDate>Tue, 22 Dec 2026 03:21:34 GMT</pubDate>
-      <description>Uni-merge: Open-source training-free model merging toolkit for LLMs &amp; MLLMs, combining mainstream baselines with our continuously updated in-house merging algorithms (CADS-Flow, CalibFlow, and more).。&lt;div align=&quot;center&quot; &lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot; &lt;img src=&quot;docs/assets/unimerge-banner.png&quot; alt=&quot;Uni-merge: Fuse the Best Open LLMs &amp; MLLMs. Zero Retraining.&quot; width=&quot;100%&quot; &lt;/a &lt;br &lt;h1 Uni-merge&lt;/h1 &lt;p &lt;strong Standing on the Shoulders of Open Giants —…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Uni-merge">inclusionAI/Uni-merge</a>：Uni-merge: Open-source training-free model merging toolkit for LLMs &amp; MLLMs, combining mainstream baselines with our continuously updated in-house merging algorithms (CADS-Flow, CalibFlow, and more).。</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot;&gt;</p>
-<p>&lt;img src=&quot;docs/assets/unimerge-banner.png&quot; alt=&quot;Uni-merge: Fuse the Best Open LLMs &amp; MLLMs. Zero Retraining.&quot; width=&quot;100%&quot;&gt;</p>
-<p>&lt;/a&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;h1&gt;Uni-merge&lt;/h1&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;strong&gt;Standing on the Shoulders of Open Giants — Unified Training-Free Model Merging for LLMs and MLLMs&lt;/strong&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;strong&gt;🌐 English&lt;/strong&gt; &amp;nbsp;|&amp;nbsp; &lt;a href=&quot;README_ZH.md&quot;&gt;简体中文&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;a href=&quot;https://www.inclusion-ai.org/Uni-merge/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project%20Page-Live%20Hub-0d9488?style=flat-square&amp;logo=googlechrome&amp;logoColor=white&quot; alt=&quot;Project Page&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;#methods&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&amp;logo=pytorch&amp;logoColor=white&quot; alt=&quot;Merge Toolkit · 17 Baselines&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/abs/2612.38977&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Paper-arXiv%3A2612.38977-b91c1c?style=flat-square&amp;logo=arxiv&amp;logoColor=white&quot; alt=&quot;CalibFlow Technical Report · arXiv:2612.38977&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/MergeBench-VL&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&amp;logo=huggingface&amp;logoColor=white&quot; alt=&quot;Benchmark · MergeBench-VL&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/uni-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/HuggingFace-9%20Models%20(%2BGGUF)-fbbf24?style=flat-square&amp;logo=huggingface&amp;logoColor=111827&quot; alt=&quot;HuggingFace Collection&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;#agent-auto-merge&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square&quot; alt=&quot;Agent · Auto-Merge Skill&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;mailto:yanhong.sjtu@gmail.com&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Contact-yanhong.sjtu%40gmail.com-0d9488?style=flat-square&amp;logo=gmail&amp;logoColor=white&quot; alt=&quot;Contact · Yan Hong&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;a href=&quot;#news&quot;&gt;&lt;strong&gt;🔥 News&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#models&quot;&gt;&lt;strong&gt;📦 Models&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#methods&quot;&gt;&lt;strong&gt;🧰 Merge Toolkit&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#research-benchmark&quot;&gt;&lt;strong&gt;📚 Research &amp;amp; Benchmark&lt;/strong&gt;&lt;/a&gt; ·</p>
-<p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;strong&gt;⚡ Quick Start&lt;/strong&gt;&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>---</p>
-<p><strong>Standing on the shoulders of open-source giants</strong>, <strong>Uni-merge</strong> is an open-source, training-free model merging toolkit that fuses top general and vertical <strong>LLM &amp; MLLM</strong> specialists into one stronger, deployable model — <strong>zero retraining, zero inference overhead</strong>.</p>
-<p>&lt;a id=&quot;news&quot;&gt;&lt;/a&gt;</p>
-<h2>🔥 News &amp; Releases</h2>
-<blockquote><p>Follow the latest <strong>open-weight models</strong>, <strong>in-house merging algorithms</strong>, <strong>merging benchmarks</strong>, and <strong>toolkit releases</strong> — synced with our <a href="https://www.inclusion-ai.org/Uni-merge/#releases">Project Page</a>.</p></blockquote>
-<h3><code>2026-12</code></h3>
-<ul>
-<li><strong>📦 Models</strong> — Released <strong>[Uni-Merge-Qwen4-35B-A3B-General-10in1](#qwen4-moe-10in1)</strong> (our first <strong>256-expert Sparse-MoE Full + LoRA Hybrid</strong> 10-in-1 VLM, 100% Apache-2.0: <code>All-19</code> <code>75.13→77.64</code> <strong>+2.51</strong>, <code>SecEval</code> <strong>+17.40</strong>, <code>C-Eval</code> <strong>+16.27</strong>, <code>CTI-MCQ</code> <strong>+11.40</strong>, <code>IFEval</code> <strong>+5.36</strong>, <code>MATH-500</code> <strong>+3.40</strong>, <code>HumanEval+</code> <strong>+3.05</strong>, <code>LiveCodeBench</code> <strong>+2.86</strong>, <code>BFCL-MT</code> <strong>+2.63</strong>, <code>BFCL-v3</code> <strong>+2.02</strong>, <code>TVGBench-Halo</code> <strong>+1.59</strong>) with **in-repo official `im</li>
-</ul>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>GitHub</category>
-    </item>
-    <item>
       <title>[智源研究院 BAAI] 开源模型发布：Innata-0-Hand</title>
       <link>https://huggingface.co/BAAI/Innata-0-Hand</link>
       <guid isPermaLink="true">https://huggingface.co/BAAI/Innata-0-Hand</guid>
@@ -779,14 +776,14 @@
       <link>https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8</link>
       <guid isPermaLink="true">https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8</guid>
       <pubDate>Fri, 18 Dec 2026 07:36:57 GMT</pubDate>
-      <description>腾讯混元 在 Hugging Face 开源发布 DeepSeek-V4.1-Flash-1214-DSpine2-b8。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot; &lt;/p &lt;h2 align=&quot;center&quot; DSpine2 for DeepSeek-V4.1-Flash-1214&lt;/h2 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot; &lt;/a &lt;a href=&quot;https://dspine-project.github.io&quot;…</description>
+      <description>腾讯混元 在 Hugging Face 开源发布 DeepSeek-V4.1-Flash-1214-DSpine2-b8。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot; &lt;/p &lt;h2 align=&quot;center&quot; DSpine2 for DeepSeek-V4.1-Flash-1214&lt;/h2 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/pdf/2612.42290&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot; &lt;/a &lt;a href=&quot;https://dspine-project.github.io&quot; &lt;img src=&quot;https://img.shields.…</description>
       <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8</code>。</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;h2 align=&quot;center&quot;&gt;DSpine2 for DeepSeek-V4.1-Flash-1214&lt;/h2&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/pdf/2612.42290&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://dspine-project.github.io&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project-Page-blue&quot; alt=&quot;Project Page&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://github.com/Tencent/DSpine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-DSpine-black&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/collections/tencent/dspine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Collection-yellow&quot; alt=&quot;Hugging Face Collection&quot;&gt;&lt;/a&gt;</p>
@@ -831,7 +828,7 @@
 <p>&lt;img src=&quot;assets/specdiag_dsv41.png&quot; alt=&quot;SpecDiag Evaluation on DeepSeek-V4.1-Flash-1214&quot; width=&quot;95%&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>Mean accepted length across text and multimodal tasks (<code>T = 0.6, top_p = 0.95, top_k = 20</code>, where <code>B</code> denotes proposed draft tokens per step excluding the anchor):</p>
-<p>| Drafter | <code>B</code> | Code &amp; SWE | Agent &amp; Struct.</p>]]></content:encoded>
+<p>| Drafter | <code>B</code> | Code &amp; SWE | Agent &amp; Struct. | Math &amp; STEM | RAG &amp; Chat | Multimoda</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
@@ -841,14 +838,14 @@
       <link>https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</link>
       <guid isPermaLink="true">https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8</guid>
       <pubDate>Thu, 17 Dec 2026 11:44:28 GMT</pubDate>
-      <description>腾讯混元 在 Hugging Face 开源发布 Qwen4-35B-A3B-DSpine2-b8。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot; &lt;/p &lt;h2 align=&quot;center&quot; DSpine2 for Qwen4-35B-A3B&lt;/h2 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot; &lt;/a &lt;a href=&quot;https://dspine-project.github.io&quot; &lt;img src=&quot;https://img.…</description>
+      <description>腾讯混元 在 Hugging Face 开源发布 Qwen4-35B-A3B-DSpine2-b8。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot; &lt;/p &lt;h2 align=&quot;center&quot; DSpine2 for Qwen4-35B-A3B&lt;/h2 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/pdf/2612.42290&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot; &lt;/a &lt;a href=&quot;https://dspine-project.github.io&quot; &lt;img src=&quot;https://img.shields.io/badge/Project-Page-blue&quot;…</description>
       <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/Qwen4-35B-A3B-DSpine2-b8</code>。</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;img src=&quot;assets/logo.svg&quot; alt=&quot;DSpine&quot; width=&quot;142&quot; height=&quot;45&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;h2 align=&quot;center&quot;&gt;DSpine2 for Qwen4-35B-A3B&lt;/h2&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://raw.githubusercontent.com/Tencent/DSpine/main/asset/dspine2.pdf&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/pdf/2612.42290&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%93%84%20Technical%20Report-DSpine2-b31b1b.svg&quot; alt=&quot;DSpine2 Technical Report&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://dspine-project.github.io&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Project-Page-blue&quot; alt=&quot;Project Page&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://github.com/Tencent/DSpine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-DSpine-black&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/collections/tencent/dspine&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Collection-yellow&quot; alt=&quot;Hugging Face Collection&quot;&gt;&lt;/a&gt;</p>
@@ -898,7 +895,8 @@
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;img src=&quot;assets/specdiag.png&quot; alt=&quot;SpecDiag Long-Horizon Diagnostics&quot; width=&quot;95%&quot;&gt;</p>
 <p>&lt;/p&gt;</p>
-<p>Mean accepted length across 3,000 long-horizon traje</p>]]></content:encoded>
+<p>Mean accepted length across 3,000 long-horizon trajectories in SGLang:</p>
+<p>| Model | Code &amp; SW</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
