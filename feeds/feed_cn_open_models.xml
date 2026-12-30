@@ -50,13 +50,14 @@
 <p>| <strong>Long Context</strong>      |                                 |                                 |</p>
 <p>| LongBench             | 5.05                            | 3.70                            |</p>
 <p>| GraphWalks            | 5.16                            | 5.01                            |</p>
-<h2>Usage with vLLM</h2>
+<h2>Usage with SGLang-Omni</h2>
 <p>```bash</p>
-<p>python -m vllm.entrypoints.openai.api_server \</p>
-<p>--model openbmb/MiniCPM-o-5_5 \</p>
-<p>--served-model-name MiniCPM-o-5_5 \</p>
-<p>--trust-remote-code \</p>
-<p>--</p>]]></content:encoded>
+<p>sgl-omni serve \</p>
+<p>--port 8000 \</p>
+<p>--model-path openbmb/MiniCPM-o-5_5 \</p>
+<p>--model-name MiniCPM-o-5_5 \</p>
+<p>--text-only \</p>
+<p>--thinker.factory.m</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>面壁智能 OpenBMB</category>
       <category>Hugging Face</category>
@@ -275,7 +276,7 @@
       <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1。Uni-Merge-Qwen4-35B-A3B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen4-35B-A3B https://huggingface.co/Qwen/Qwen4-35B-A3B · 🟢 &lt;span…</description>
       <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</code>。</p>
 <h2>Uni-Merge-Qwen4-35B-A3B-General-10in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Base: Qwen4-35B-A3B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">🟢 &lt;span style=&quot;color:#059669;&quot;&gt;&lt;strong&gt;GGUF⚡️&lt;/strong&gt;&lt;/span&gt; (`gguf/`)</a> · [✉️ Contact](mailto:yanhong.sjtu@gmail.com)</p>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Base: Qwen4-35B-A3B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">🟢 &lt;span style=&quot;color:#059669;&quot;&gt;&lt;strong&gt;GGUF⚡️&lt;/strong&gt;&lt;/span&gt; (`gguf/`)</a> · [✉️ Contact](mailto:yelan.lj@antgroup.com,yanhong.sjtu@gmail.com)</p>
 <p><a href="https://img.shields.io/badge/GGUF%E2%9A%A1%EF%B8%8F_INCLUDED-Q8__0_%7C_Q4__K__M_%7C_mmproj--F16_in_gguf%2F-059669?style=for-the-badge">![Official GGUF Included</a>](https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf)</p>
 <blockquote><p><strong>🟢 &lt;span style=&quot;color:#059669;&quot;&gt;Official GGUF⚡️ Included&lt;/span&gt; (<a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">`gguf/`</a>):</strong> Both full-precision <strong>BF16</strong> weights (root) and official <strong><code>imatrix</code> &lt;span style=&quot;color:#059669;&quot;&gt;GGUF⚡️&lt;/span&gt;</strong> builds (<strong><code>Q8_0</code></strong>, <strong><code>Q4_K_M</code></strong>, plus lossless <strong><code>mmproj-F16.gguf</code></strong>) are available in this repo — open <strong><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">`gguf/`</a></strong> to download directly for <code>llama.cpp</code>, Ollama, or LM Studio.</p></blockquote>
 <p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen4-35B-A3B-General-10in1</strong> fuses <strong>10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM &amp; MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> into a single Sparse-MoE <code>bfloat16</code> checkpoint via <strong>CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging)</strong> — zero retraining, zero inference overhead. Both full-precision <strong>BF16</strong> weights (repository root) and official <strong><code>imatrix</code> GGUF (<code>Q8_0</code>, <code>Q4_K_M</code>, <code>mmproj-F16.gguf</code>)</strong> weights ([<code>gguf/</code>](gguf/)) are included in this repository. Headline gains over Base: <strong>SecEval</strong> <code>60.6 → 78.0</code> (<strong>+17.4</strong>), <strong>C-Eval</strong> <code>59.8 → 76.1</code> (<strong>+16.3</strong>), <strong>CTI-MCQ</strong> <code>63.0 → 74.4</code> (<strong>+11.4</strong>), <strong>IFEval</strong> <code>76.3 → 81.7</code> (<strong>+5.4</strong>), <strong>MATH-500</strong> <code>79.6 → 83.0</code> (<strong>+3.4</strong>), <strong>HumanEval+</strong> <code>87.8 → 90.9</code> (<strong>+3.1</strong>), <strong>LiveCodeBench</strong> <code>48.0 → 50.9</code> (<strong>+2.9</strong>), <strong>BFCL-v3 Multi-Turn</strong> <code>35.1 → 37.8</code> (<strong>+2.6</strong>), <strong>BFCL-v3</strong> <code>84.3 → 86.3</code> (<strong>+2.0</strong>).</p>
@@ -295,7 +296,7 @@
 <p>| :--- | :--- | ---: | ---: | ---: |</p>
 <p>| <strong>Security</strong> | SecEval | 60.60 | <strong>78.00</strong> | <strong>+17.40</strong> |</p>
 <p>| <strong>Security</strong> | CTI-MCQ | 63.00 | <strong>74.40</strong> | <strong>+11.40</strong> |</p>
-<p>| <strong>Math &amp; Reasoning</strong> | MATH-50</p>]]></content:encoded>
+<p>| **Math &amp;</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -1106,9 +1107,15 @@
 <p>&lt;a href=&quot;https://openbmb.cn/en/application/cpm-o-desktop&quot;&gt;Official website&lt;/a&gt;</p>
 <p>&lt;p&gt;&lt;b&gt;A desktop agent harness for MiniCPM-o 5.5, a full-duplex, omni-modal model.&lt;/b&gt;&lt;/p&gt;</p>
 <p><a href="https://img.shields.io/badge/Download%20installer-2ea44f?style=flat-square&amp;logo=github&amp;logoColor=white">![Download installer</a>](https://github.com/OpenBMB/CPM-o-Desktop/releases)</p>
-<p>[Introduction](#introduction) · [Capabilities](#capabilities) · [Demo &amp; Metric](#demo--metric) · [Quick start](#quick-start) · [FAQ](#faq) · [Community](#community) · [Citation](#citation) · [License](#license)</p>
+<p>[News](#news) · [Introduction](#introduction) · [Capabilities](#capabilities) · [Demo &amp; Metric](#demo--metric) · [Quick start](#quick-start) · [Developer guide](docs/index.md) · [FAQ](#faq) · [Community](#community) · [Citation](#citation) · [License](#license)</p>
 <p>English · [简体中文](README.zh-CN.md)</p>
 <p>&lt;/div&gt;</p>
+<h2>News</h2>
+<ul>
+<li><strong>2026-12-30</strong> · 💻 [Run MiniCPM-o 5.5 Q4_K_M locally](docs/local-o55.md) with one click on Apple Silicon Macs (32 GB of unified memory recommended).</li>
+<li><strong>2026-12-30</strong> · 🎙️ [LivePilot](docs/livepilot-cua.md) brings Skydive-style full-duplex computer use (CUA) to macOS.</li>
+<li><strong>2026-12-29</strong> · 🤗 MiniCPM-o 5.5 weights are now open source on <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5">Hugging Face</a> and <a href="https://modelscope.cn/models/OpenBMB/MiniCPM-o-5_5">ModelScope</a>.</li>
+</ul>
 <h2>Introduction</h2>
 <p><strong>CPM-o Desktop</strong> is an open-source agent harness for MiniCPM-o 5.5. It includes a local runtime and a desktop client. Agents can process audio, video, text and events together. They keep listening and responding to interruptions and follow-up questions even as they carry out multi-step tasks, call tools or coordinate with sub-agents.</p>
 <p>Developers can connect their own model endpoints, add tools through plugins and MCP, and use the built-in task manager, memory retrieval and permission controls. The desktop client shows conversations, task progress and tool calls so you can trace and debug a request from the first user input to the final reply.</p>
@@ -1124,10 +1131,7 @@
 <h2>Capabilities</h2>
 <p>| Capability | What you can do |</p>
 <p>| --- | --- |</p>
-<p>| Full-duplex conversation | Share your camera or screen, talk over the assistant, or switch to text in the same session. Use [local speech recognition](docs/asr.md) for transcripts. |</p>
-<p>| Task management | Add instructions to a running task, start an unrelated task in parallel, inspect tool calls or stop a task. Answer questions by voice or on screen. |</p>
-<p>| Tools and plugins | Add a Cordis plugin, connect an MCP server or register a tool at runtime under <code>tools/dynamic/</code>. Review new tools before enabling them. |</p>
-<p>| Local agents | Connect Codex, Claude Code and other CLI agents o</p>]]></content:encoded>
+<p>| Full-duplex conversation | Share your camera or</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>面壁智能 OpenBMB</category>
       <category>GitHub</category>
