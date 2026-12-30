@@ -586,6 +586,46 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[腾讯混元] 开源模型发布：Joi-C1-Avatar</title>
+      <link>https://huggingface.co/tencent/Joi-C1-Avatar</link>
+      <guid isPermaLink="true">https://huggingface.co/tencent/Joi-C1-Avatar</guid>
+      <pubDate>Tue, 22 Dec 2026 14:03:38 GMT</pubDate>
+      <description>腾讯混元 在 Hugging Face 开源发布 Joi-C1-Avatar。&lt;p align=&quot;center&quot; &lt;a href=&quot;https://joi.qq.com/&quot; &lt;img src=&quot;./joi-avatar.webp&quot; width=&quot;100%&quot; alt=&quot;Joi C1-Avatar — digital human and voice waveform&quot; &lt;/a &lt;/p &lt;h1 align=&quot;center&quot; Joi C1-Avatar: Real-Time Streaming Avatars on a Single Consumer GPU&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://joi.qq.com/&quot; Project page&lt;/a · &lt;a href=&quot;https://joi.qq.com/ demos&quot; Video gallery&lt;/a · &lt;a href=&quot;https://github.com/Tencent/Joi-C1-Avatar&quot; Inference code&lt;/a · &lt;a…</description>
+      <content:encoded><![CDATA[<p><strong>腾讯混元</strong> 在 Hugging Face 发布了开源模型 <code>tencent/Joi-C1-Avatar</code>。</p>
+<p>&lt;p align=&quot;center&quot;&gt;&lt;a href=&quot;https://joi.qq.com/&quot;&gt;&lt;img src=&quot;./joi-avatar.webp&quot; width=&quot;100%&quot; alt=&quot;Joi C1-Avatar — digital human and voice waveform&quot;&gt;&lt;/a&gt;&lt;/p&gt;</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;Joi C1-Avatar: Real-Time Streaming Avatars on a Single Consumer GPU&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://joi.qq.com/&quot;&gt;Project page&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://joi.qq.com/#demos&quot;&gt;Video gallery&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://github.com/Tencent/Joi-C1-Avatar&quot;&gt;Inference code&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://arxiv.org/abs/2612.35768&quot;&gt;arXiv:2612.35768&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;./manifest.json&quot;&gt;SHA-256 manifest&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;./LICENSE&quot;&gt;License&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>This repository hosts the <strong>Joi C1-Avatar Turbo</strong> inference weights for consumer GPUs (<strong>RTX 4090 24 GB</strong> and <strong>RTX 50-series ≥ 16 GB VRAM</strong>). The release provides the Turbo 44-layer H3 LipSync backbone (<code>weights/turbo/avatar.pt</code>, W4A8; automatically converted on-the-fly to NVFP4 on RTX 50-series ≤ 16 GB GPUs and on RTX 5090 / 5090 D <code>recavsr720</code>), Joi&#39;s H3-fine-tuned TAEH3 lightweight video decoder (<code>weights/taeh3.safetensors</code>), and optional RTX 5090 / 5090 D 720p ReCaVSR-5B fine-tuned super-resolution weights (<code>weights/recavsr_720p/</code>, Apache License 2.0). Powered by MiniMax H3, it supports real-time lip-synced streaming and long-horizon live sessions from a single portrait, speech, and optional motion prompts.</p>
+<ul>
+<li><strong>⚡ Single-GPU Real-Time Streaming</strong> — Runs real-time streaming on a single consumer GPU with low-latency startup and live speech/prompt updates.</li>
+<li><strong>♾️ Long-Horizon Stability Without Drift</strong> — Causal KV-cache anchoring with periodic clean-KV refresh keeps identity, gaze, lighting, and clothing coherent across minutes-long continuous streams.</li>
+<li><strong>🎬 Expressive Lip-Sync &amp; Multi-Style Fidelity</strong> — Tight lip sync for speech and singing, natural gestures and micro-expressions across photorealistic portraits, 3D/anime avatars, and stylized pets.</li>
+</ul>
+<h2>Real-time inference performance</h2>
+<p>| Model | GPU configuration | Resolution | Generation speed | Availability |</p>
+<p>| --- | --- | --- | --- | --- |</p>
+<p>| <strong>Joi C1-Avatar Turbo</strong> | 1 × RTX 4090 / 50-series (≥ 16 GB) | <strong>360p → 540p</strong> | Real-time (<strong>29 fps</strong>) | Open-source (this repo) |</p>
+<p>| <strong>Joi C1-Avatar</strong> (Standard) | 1 × H800 / H100 / H200 | <strong>360p → 720p</strong> (requires Joi-Refiner) | Real-time (<strong>25 fps</strong>) | Coming soon |</p>
+<p>| <strong>Joi C1-Avatar Pro</strong> | Cloud service | High-definition | Real-time | Coming soon |</p>
+<p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;▶ Project clips&lt;/strong&gt;　&lt;a href=&quot;https://joi.qq.com/assets/demos/joi_se151_stage_w4a8_1080p.mp4&quot;&gt;Stage performance&lt;/a&gt; · &lt;a href=&quot;https://joi.qq.com/assets/demos/joi_avatar1_q_w4a8_v2.mp4&quot;&gt;3D character&lt;/a&gt; · &lt;a href=&quot;https://joi.qq.com/assets/demos/joi_se149_museum_w4a8_1080p.mp4&quot;&gt;Museum guide&lt;/a&gt; · &lt;a href=&quot;https://joi.qq.com/assets/demos/joi_se150_anime_w4a8_1080p.mp4&quot;&gt;Anime workshop&lt;/a&gt;&lt;/p&gt;</p>
+<h2>Repositories and weights</h2>
+<p><strong>This repository provides Joi C1-Avatar Turbo for RTX 4090 (24 GB) and RTX 50-series GPUs (≥ 16 GB VRAM).</strong></p>
+<p>This repository hosts <code>weights/turbo/avatar.pt</code>, Joi&#39;s H3-fine-tuned <code>weights/taeh3.safetensors</code>, and optional Apache-2.0 720p super-resolution weights under <code>weights/recavsr_720p/</code>.</p>
+<p>| Source | What you need |</p>
+<p>| --- | --- |</p>
+<p>| [Tencent/Joi-C1-Avatar](h</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>腾讯混元</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
       <title>[书生 InternLM] 开源模型发布：Sage-NCP-Preview-9B-Pretrain-step536000</title>
       <link>https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000</link>
       <guid isPermaLink="true">https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000</guid>
@@ -1301,47 +1341,6 @@
 <h2>Introduction</h2>
 <p>LongCat-AudioDiT2 builds on <a href="https://github.com/meituan-longcat/LongCat-AudioDiT">LongCat-AudioDiT</a> by introducing a block-autoregressive variant and a unified post-training framework for both autoregressive (AR) and non-autoregressive (NAR) diffusion TTS. The framework combines few-step distillation with reinforcement learning.</p>
 <p>We release Hugging Face-compatible weights and a unified inference API. Negative-aware Fine-Tuning (NFT) uses speech rewards to improve generation. Distribution Matching Distillation (DMD) distills a teacher into a few-</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>美团 LongCat</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[美团 LongCat] 开源模型发布：LongCat-AudioDiT2-NAR-3.5B</title>
-      <link>https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B</link>
-      <guid isPermaLink="true">https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B</guid>
-      <pubDate>Wed, 09 Dec 2026 12:01:46 GMT</pubDate>
-      <description>美团 LongCat 在 Hugging Face 开源发布 LongCat-AudioDiT2-NAR-3.5B。LongCat-AudioDiT2 Unified Post-Training for Autoregressive and Non-Autoregressive Diffusion TTS This repository contains the non-autoregressive NAR 3.5B LongCat-AudioDiT2 model. Each subfolder contains a complete checkpoint for a different inference schedule. - nft/ https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/tree/main/nft is the reward-fine-tuned model. It uses 16 denoising steps with APG.…</description>
-      <content:encoded><![CDATA[<p><strong>美团 LongCat</strong> 在 Hugging Face 发布了开源模型 <code>meituan-longcat/LongCat-AudioDiT2-NAR-3.5B</code>。</p>
-<h2>LongCat-AudioDiT2</h2>
-<p><strong>Unified Post-Training for Autoregressive and Non-Autoregressive Diffusion TTS</strong></p>
-<p><strong>This repository contains the non-autoregressive (NAR) 3.5B LongCat-AudioDiT2 model.</strong></p>
-<p>Each subfolder contains a complete checkpoint for a different inference schedule.</p>
-<ul>
-<li><a href="https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/tree/main/nft">`nft/`</a> is the reward-fine-tuned model. It uses 16 denoising steps with APG. Select it with <code>--subfolder nft</code>.</li>
-<li><a href="https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/tree/main/dmdr">`dmdr/`</a> is the distilled model. It uses 2 denoising steps for faster inference. Select it with <code>--subfolder dmdr</code>.</li>
-</ul>
-<p>We also provide training code. See the <a href="https://github.com/meituan-longcat/LongCat-AudioDiT2">GitHub repository</a> for PEFT LoRA training instructions.</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/resolve/main/assets/LongCat-AudioDiT.svg&quot; width=&quot;45%&quot; alt=&quot;LongCat-AudioDiT2 logo&quot; /&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>&lt;hr /&gt;</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/abs/2612.16022&quot;&gt;&lt;img alt=&quot;Paper&quot; src=&quot;https://img.shields.io/badge/arXiv-2612.16022-b31b1b&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://github.com/meituan-longcat/LongCat-AudioDiT2&quot;&gt;&lt;img alt=&quot;GitHub&quot; src=&quot;https://img.shields.io/badge/GitHub-LongCatAudioDiT2-a4b5d5?logo=github&amp;amp;logoColor=white&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/main/README_zh.md&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/README-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0075ca&quot; alt=&quot;简体中文&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B&quot;&gt;&lt;img alt=&quot;Hugging Face NAR 3.5B&quot; src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-NAR%203.5B-ffc107&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-AR-2.5B&quot;&gt;&lt;img alt=&quot;Hugging Face AR 2.5B&quot; src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-AR%202.5B-ffc107&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;/div&gt;</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/main/assets/wechat_official_accounts.jpg&quot;&gt;&lt;img alt=&quot;WeChat&quot; src=&quot;https://img.shields.io/badge/WeChat-LongCat-brightgreen?logo=wechat&amp;amp;logoColor=white&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://x.com/Meituan_LongCat&quot;&gt;&lt;img alt=&quot;Twitter (X)&quot; src=&quot;https://img.shields.io/badge/Twitter-LongCat-555555?logo=x&amp;amp;logoColor=white&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/main/LICENSE&quot;&gt;&lt;img alt=&quot;MIT License&quot; src=&quot;https://img.shields.io/badge/License-MIT-f5de53&quot; /&gt;&lt;/a&gt;</p>
-<p>&lt;/div&gt;</p>
-<h2>Introduction</h2>
-<p>LongCat-AudioDiT2 builds on <a href="https://github.com/meituan-longcat/LongCat-AudioDiT">LongCat-AudioDiT</a> by introducing a block-autoregressive variant and a unified post-training framework for both autoregressive (AR) and non-autoregressive (NAR) diffusion TTS. The framework combines few-step distillation with reinforcement learning.</p>
-<p>We release Hugging Face-compatible weights and a unified inference API. Negative-aware Fine-Tuning (NFT) uses speech rewards to improve generation. Distribution Matching Distillation (DMD) distills a teacher into a few-step generator.</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>美团 LongCat</category>
       <category>Hugging Face</category>
