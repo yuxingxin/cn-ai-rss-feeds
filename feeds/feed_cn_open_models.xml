@@ -5,8 +5,92 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 10:15:28 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:16:34 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LLaDA3.0-Air-Preview</title>
+      <link>https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview</guid>
+      <pubDate>Wed, 30 Dec 2026 08:16:34 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 LLaDA3.0-Air-Preview。&lt;p align=&quot;center&quot; &lt;img src=&quot;./assets/teams.png&quot; width=&quot;416&quot; alt=&quot;Ant Group, Inclusion AI and LLaDA&quot; &lt;/p &lt;h1 align=&quot;center&quot; LLaDA3.0-Air-Preview&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://www.inclusion-ai.org/LLaDA3.0/&quot; &lt;img src=&quot;https://img.shields.io/badge/Tech%20Blog-00857C.svg?logo=readme&amp;logoColor=white&quot; alt=&quot;Tech Blog&quot; &lt;/a &lt;a href=&quot; quick-start&quot; &lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-SGLang-1677ff&quot;…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/LLaDA3.0-Air-Preview</code>。</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;./assets/teams.png&quot; width=&quot;416&quot; alt=&quot;Ant Group, Inclusion AI and LLaDA&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;LLaDA3.0-Air-Preview&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://www.inclusion-ai.org/LLaDA3.0/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Tech%20Blog-00857C.svg?logo=readme&amp;amp;logoColor=white&quot; alt=&quot;Tech Blog&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-SGLang-1677ff&quot; alt=&quot;Quick Start with SGLang&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#citation&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Cite-BibTeX-b5212f&quot; alt=&quot;Cite with BibTeX&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;br&gt;</p>
+<p>&lt;a href=&quot;#architecture&quot;&gt;Architecture&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;#evaluation&quot;&gt;Evaluation&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://huggingface.co/collections/inclusionAI/llada30&quot;&gt;LLaDA3.0 family&lt;/a&gt; ·</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live&quot;&gt;LLaDA3.0-Live&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p><strong>LLaDA3.0-Air-Preview</strong> is a vision-language model with over 100 billion parameters. Its <strong>self-speculative decoding (Self-Spec)</strong> uses block diffusion (BD) to draft tokens in parallel and a single autoregressive (AR) pass to verify them. No separate draft model is required.</p>
+<ul>
+<li><strong>Speed</strong> — Compared with AR on the same model, Self-Spec delivered [end-to-end speedups](#self-spec-speedups) of <strong>3.27×</strong> on general tasks, <strong>2.44×</strong> per model step on agentic tasks, and <strong>2.58×</strong> on vision-language tasks.</li>
+<li><strong>Reasoning</strong> — 93.33 on AIME 2026 and 86.11 on GPQA Diamond.</li>
+<li><strong>Vision and tool use</strong> — 90.82 on OmniDocBench 1.5 and 73.03 on Terminal-Bench 2.1.</li>
+</ul>
+<h2>Architecture</h2>
+<p>LLaDA3.0-Air-Preview is built on <a href="https://huggingface.co/inclusionAI/Ling-3.2-air">Ling-3.2-Air</a>, a <strong>124B-A5.5B MoE model with hybrid attention (KDA + Gated MLA)</strong>. We continued training the model by jointly optimizing next-token prediction and masked block reconstruction.</p>
+<p>![LLaDA3.0-Air-Preview architecture with BiKDA, joint AR and BD training, and a decoding round from parallel drafting through optional correction to causal AR verification.](./assets/architecture.png)</p>
+<p>The diagram shows top-1 verification. The sampling preset uses rejection sampling.</p>
+<ul>
+<li><strong>BiKDA</strong> lets tokens use context in both directions within a block while preserving causal order across blocks.</li>
+<li><strong>SOLDIFF</strong> learns which masked tokens to reveal first during training.</li>
+<li>The <strong>correction head</strong> uses earlier draft tokens to rescore later candidates without another backbone pass.</li>
+</ul>
+<h2>Evaluation</h2>
+<h3>Benchmark results</h3>
+<p>We evaluated LLaDA3.0-Air-Preview on 19 benchmarks across reasoning, coding, tool use and vision.</p>
+<p>![Scores for LLaDA3.0-Air-Preview and four comparison models on eight general, six agentic, and five vision-language benchmarks.](./assets/benchmarks.png)</p>
+<p>We used step-level scoring for SciCode, the Claude Code harness for SWE-bench Pro and AA-partial scoring for AutomationBench v1.0.6. GDPval-AA v2.1 uses its own scale. Settings vary across models.</p>
+<p>&lt;details&gt;</p>
+<p>&lt;summary&gt;&lt;strong&gt;LLaDA3.0-Air-Preview scores in text form&lt;/strong&gt;&lt;/summary&gt;</p>
+<p>| Workload | Benchmark | Score |</p>
+<p>| --- | --- | ---: |</p>
+<p>| General | LiveCodeBench v6 | 79.52 |</p>
+<p>| General | GPQA Diamond | 86.11 |</p>
+<p>| General | AIME 2026 | 93.33 |</p>
+<p>| General | OlympiadBench | 87.41 |</p>
+<p>| General | Multi-IF | 81.32 |</p>
+<p>| General |</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-9B-Embodied-9in1</title>
+      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1</guid>
+      <pubDate>Wed, 30 Dec 2026 06:45:55 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.5-9B-Embodied-9in1。Uni-Merge-Qwen3.5-9B-Embodied-9in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.5-9B https://huggingface.co/Qwen/Qwen3.5-9B · 🟢 &lt;span…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1</code>。</p>
+<h2>Uni-Merge-Qwen3.5-9B-Embodied-9in1</h2>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Base: Qwen3.5-9B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/tree/main/gguf">🟢 &lt;span style=&quot;color:#059669;&quot;&gt;&lt;strong&gt;GGUF⚡️&lt;/strong&gt;&lt;/span&gt; (`gguf/`)</a> · [✉️ Contact](mailto:yelan.lj@antgroup.com,yanhong.sjtu@gmail.com)</p>
+<p><a href="https://img.shields.io/badge/GGUF%E2%9A%A1%EF%B8%8F_INCLUDED-Q8__0_%7C_Q4__K__M_%7C_mmproj--F16_in_gguf%2F-059669?style=for-the-badge">![Official GGUF Included</a>](https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/tree/main/gguf)</p>
+<blockquote><p><strong>🟢 &lt;span style=&quot;color:#059669;&quot;&gt;Official GGUF⚡️ Included&lt;/span&gt; (<a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/tree/main/gguf">`gguf/`</a>):</strong> Both full-precision <strong>BF16</strong> weights (root) and official <strong><code>imatrix</code> &lt;span style=&quot;color:#059669;&quot;&gt;GGUF⚡️&lt;/span&gt;</strong> builds (<strong><code>Q8_0</code></strong>, <strong><code>Q4_K_M</code></strong>, plus lossless <strong><code>mmproj-F16.gguf</code></strong>) are available in this repo — open <strong><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/tree/main/gguf">`gguf/`</a></strong> to download directly for <code>llama.cpp</code>, Ollama, or LM Studio.</p></blockquote>
+<p><strong>Standing on the shoulders of open-source giants</strong>, <strong>Uni-Merge-Qwen3.5-9B-Embodied-9in1</strong> fuses <strong>9 screened open-source multimodal perception specialists (4 Core Embodied + 5 External Perception; 8 Full BF16 + 1 PEFT LoRA)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen/Qwen3.5-9B</a> into a single <code>bfloat16</code> model via <strong>CalibFlow (<code>λ_gen=1.0</code>, <code>with-vision</code>, <code>exclude_text_only</code>)</strong> — zero retraining, zero inference overhead. Across all 18 unified benchmarks, it lifts overall accuracy from <code>65.90% → 71.92%</code> (<strong>+6.03 pp</strong>) with <strong>102.87%</strong> general benchmark retention. Headline gains over Base: <strong>RefSpatial-Bench</strong> <code>47.3 → 66.4</code> (<strong>+19.1</strong>), <strong>MMSI-Bench</strong> <code>25.9 → 43.1</code> (<strong>+17.2</strong>), <strong>RoboSpatial-Home</strong> <code>53.8 → 66.1</code> (<strong>+12.2</strong>), <strong>EmbSpatial</strong> <code>70.5 → 81.3</code> (<strong>+10.8</strong>), <strong>ScreenSpot-Pro</strong> <code>41.4 → 49.7</code> (<strong>+8.3</strong>), <strong>BLINK</strong> <code>62.9 → 69.2</code> (<strong>+6.3</strong>).</p>
+<p>![Embodied Perception Overview](assets/overview.png)</p>
+<h2>Highlights (Gains vs Base)</h2>
+<h3>Embodied &amp; Spatial Perception Benchmarks (with Anti-Shortcut <code>MM-Gain</code> = Full − Blind)</h3>
+<p>| Benchmark | Base | UniMerge | Δ vs Base | Visual Gain <code>MM-Gain</code> (Base → Merged) |</p>
+<p>| :--- | ---: | ---: | ---: | :---: |</p>
+<p>| CV-Bench (D1/D4 2D+3D) | 87.26 | <strong>89.65</strong> | <strong>+2.39</strong> | <code>+32.75 → +38.40</code> (<strong>+5.65</strong>) |</p>
+<p>| BLINK (14-Task Visual) | 62.91 | <strong>69.23</strong> | <strong>+6.32</strong> | <code>+25.25 → +30.51</code> (<strong>+5.26</strong>) |</p>
+<p>| RoboSpatial-Home (D3 Affordance) | 53.84 | <strong>66.06</strong> | <strong>+12.22</strong> | — |</p>
+<p>| RefSpatial-Bench (D3 Referring) | 47.29 | <strong>66.43</strong> | <strong>+19.14</strong> | — |</p>
+<p>| MMSI-Bench (D2 Multi-View) | 25.90 | <strong>43.10</strong> | <strong>+17.20</strong> | <code>-4.90 → +11.10</code> (<strong>+16.00</strong>) |</p>
+<p>| EmbSpatial (D1 Egocentric 3D) | 70.50 | <strong>81.30</strong> | <strong>+10.80</strong> | — |</p>
+<p>| <strong>Embodied 6-Bench Avg</strong> | <strong>57.95</strong> | <strong>69.30</strong> | <strong>+11.35</strong> | — |</p>
+<p>*Note: `MM-Gain = Full − Bl</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[面壁智能 OpenBMB] 开源模型发布：MiniCPM-o-5_5-VL-only-DSpark</title>
       <link>https://huggingface.co/openbmb/MiniCPM-o-5_5-VL-only-DSpark</link>
@@ -63,6 +147,42 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：LLaDA3.0</title>
+      <link>https://github.com/inclusionAI/LLaDA3.0</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/LLaDA3.0</guid>
+      <pubDate>Tue, 29 Dec 2026 07:29:00 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/LLaDA3.0。README的意义 README 文件通常是项目的第一个入口点。你应该通过 README 明确地告诉大家，为什么他们应该使用你的项目，以及安装和使用的方法。 如果在仅仅看文档而不看代码的情况下就可以使用你的项目，该文档就完成了。 这个非常重要，因为这将使项目的文档接口与其内部实现分开，只要接口保持不变，就可以自由更改项目的内部结构。 文档，而不是代码定义了项目的使用方式。 一个规范的README文档能减少用户检索信息的时间。 标准 README 一个标准的README文件应当至少包含以下的内容： - 项目背景：说明创建本项目的背景与动机，创建本项目试图解决的问题 - 安装方法：说明如何快速上手使用该项目 - 使用方法：列出本项目能够提供的功能以及使用这些功能的方法 - 文档：现阶段antcode鼓励用户使用语雀组织项目文档，在README上应当放入项目的语雀文档链接 附加内容 视项目的实际情况，同样也应该包含以下内容： -…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/LLaDA3.0">inclusionAI/LLaDA3.0</a>。</p>
+<h2>README的意义</h2>
+<p>README 文件通常是项目的第一个入口点。你应该通过 README 明确地告诉大家，为什么他们应该使用你的项目，以及安装和使用的方法。</p>
+<p>如果在仅仅看文档而不看代码的情况下就可以使用你的项目，该文档就完成了。 这个非常重要，因为这将使项目的文档接口与其内部实现分开，只要接口保持不变，就可以自由更改项目的内部结构。</p>
+<p><strong>文档，而不是代码定义了项目的使用方式。</strong></p>
+<p>一个规范的README文档能减少用户检索信息的时间。</p>
+<h2>标准 README</h2>
+<p>一个标准的README文件应当至少包含以下的内容：</p>
+<ul>
+<li>项目背景：说明创建本项目的背景与动机，创建本项目试图解决的问题</li>
+<li>安装方法：说明如何快速上手使用该项目</li>
+<li>使用方法：列出本项目能够提供的功能以及使用这些功能的方法</li>
+<li>文档：现阶段antcode鼓励用户使用语雀组织项目文档，在README上应当放入项目的语雀文档链接</li>
+</ul>
+<h2>附加内容</h2>
+<p>视项目的实际情况，同样也应该包含以下内容：</p>
+<ul>
+<li>项目特性：说明本项目相较于其他同类项目所具有的特性</li>
+<li>兼容环境：说明本项目能够在什么平台上运行</li>
+<li>使用示例：展示一些使用本项目的小demo</li>
+<li>主要项目负责人：使用“@”标注出本项目的主要负责人，方便项目的用户沟通</li>
+<li>参与贡献的方式：规定好其他用户参与本项目并贡献代码的方式</li>
+<li>项目的参与者：列出项目主要的参与人</li>
+<li>已知用户：列出已经在生产环境中使用了本项目的全部或部分组件的公司或组织</li>
+<li>赞助者：列出为本项目提供赞助的用户</li>
+</ul>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
+    </item>
+    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LLaDA3.0-Live</title>
       <link>https://huggingface.co/inclusionAI/LLaDA3.0-Live</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/LLaDA3.0-Live</guid>
@@ -100,6 +220,85 @@
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：GroovaMusic</title>
+      <link>https://github.com/inclusionAI/GroovaMusic</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/GroovaMusic</guid>
+      <pubDate>Mon, 28 Dec 2026 07:33:12 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/GroovaMusic。&lt;h1 align=&quot;center&quot; &lt;img src=&quot;./assets/logo.png&quot; width=&quot;52&quot; align=&quot;absmiddle&quot; alt=&quot;&quot; GroovaMusic &lt;/h1 &lt;p align=&quot;center&quot; &lt;strong An End-to-End Music Generation Agent&lt;br Built Around a Stable Autoregressive Model with Continuous Representations&lt;/strong &lt;/p &lt;p align=&quot;center&quot; &lt;a href=&quot;https://huggingface.co/inclusionAI/GroovaMusic&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-FFD21E&quot; alt=&quot;Hugging Face…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/GroovaMusic">inclusionAI/GroovaMusic</a>。</p>
+<p>&lt;h1 align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;./assets/logo.png&quot; width=&quot;52&quot; align=&quot;absmiddle&quot; alt=&quot;&quot;&gt;</p>
+<p>GroovaMusic</p>
+<p>&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;strong&gt;An End-to-End Music Generation&amp;nbsp;Agent&lt;br&gt;</p>
+<p>Built Around a Stable Autoregressive&amp;nbsp;Model with&amp;nbsp;Continuous&amp;nbsp;Representations&lt;/strong&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/GroovaMusic&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-FFD21E&quot; alt=&quot;Hugging Face model&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://www.inclusion-ai.org/GroovaMusic/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Web%20Demo-Listen-2ea44f&quot; alt=&quot;Web demo&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<h2>🎧 Overview</h2>
+<p>&lt;div align=&quot;justify&quot;&gt;</p>
+<p>GroovaMusic is an end-to-end music generation agent that transforms multimodal user requests (text, images, or both) into coherent, full-length songs. It comprises two components, Composer and Producer, which respectively translate user intent into structured musical conditions and synthesize high-fidelity audio from these conditions.</p>
+<p>We release the inference code and pretrained weights for <strong>Producer</strong>, an autoregressive model that operates on continuous music representations to generate complete 48 kHz stereo songs from style prompts and structured lyrics.</p>
+<p>&lt;/div&gt;</p>
+<p>[![GroovaMusic compared with other music generation systems on objective metrics (left) and subjective ratings (right)](./assets/groova.png)](./assets/groova.pdf)</p>
+<h2>🚀 Quick Start</h2>
+<h3>📦 Installation</h3>
+<p>&lt;div align=&quot;justify&quot;&gt;</p>
+<p>Use a CUDA-enabled NVIDIA GPU with PyTorch 2.9.1 and a matching FlashAttention 2</p>
+<p>build. For faster inference, use <code>--backend sglang</code>.</p>
+<p>&lt;/div&gt;</p>
+<p>```bash</p>
+<p>pip install -r requirements.txt</p>
+<p>```</p>
+<p>&lt;a id=&quot;producer-checkpoint&quot;&gt;&lt;/a&gt;</p>
+<h3>📥 Model Checkpoints</h3>
+<p>&lt;div align=&quot;justify&quot;&gt;</p>
+<p>The Producer checkpoint will be available on Hugging Face. Set <code>MODEL_DIR</code></p>
+<p>to the parent directory of <code>groova/</code> and <code>msvae/</code>.</p>
+<p>&lt;/div&gt;</p>
+<p>```text</p>
+<p>checkpoint/</p>
+<p>|-- groova/</p>
+<p>|   |-- config.json</p>
+<p>|   |-- model.safetensors</p>
+<p>|   |-- tokenizer.json</p>
+<p>|   `-- tokenizer_config.json</p>
+<p>`-- msvae/</p>
+<p>|-- bigvgan_v2_48khz_25hz_base_vae64.json</p>
+<p>`-- model.safetensors</p>
+<p>```</p>
+<h3>🎙️ Music Generation</h3>
+<p>&lt;div align=&quot;justify&quot;&gt;</p>
+<p>Run the included [example](./examples/example.json) to generate a Mandarin</p>
+<p>folk ballad. The command saves a single 48 kHz stereo WAV file at</p>
+<p><code>outputs/demo/song.wav</code>.</p>
+<p>&lt;/div&gt;</p>
+<p>```bash</p>
+<p>export MODEL_DIR=/path/to/checkpoint</p>
+<p>python infer.py --model-dir &quot;$MODEL_DIR&quot; --output-dir outputs/demo</p>
+<p>```</p>
+<p>| Argument | Default | Description |</p>
+<p>| --- | --- | --- |</p>
+<p>| <code>--model-dir</code> | Required | Path to the checkpoint directory. |</p>
+<p>| <code>--input</code> | <code>examples/example.json</code> | JSON file with <code>style_prompt</code> and <code>lyrics</code> strings. |</p>
+<p>| <code>--output-dir</code> | <code>outputs</code> | Directory where the command writes <code>song.wav</code>. |</p>
+<p>| <code>--backend</code> | <code>native</code> | Use native PyTorch or select SGLang with <code>--backend sglang</code>. |</p>
+<p>| <code>--cot</code> | Off | Generate an internal ABC score before synthesizing audio. |</p>
+<p>| <code>--streaming</code> | Off | Decode audio in chunks and append each chunk to the same WAV file. |</p>
+<h2>🏗️ Model Architecture</h2>
+<p>&lt;div align=&quot;justify&quot;&gt;</p>
+<p>In the full GroovaMusic agent, Composer prepares the style prompt and</p>
+<p>structured lyrics for Producer. With this release, you supply both directly.</p>
+<p>&lt;/div&gt;</p>
+<p>![</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
     </item>
     <item>
       <title>[面壁智能 OpenBMB] 开源模型发布：MiniCPM-o-5_5</title>
@@ -222,81 +421,6 @@
 <p>For code, configuration, and runtime-specific integration instructions, see <a href="https://github.com/inclusionAI/Duo">inclusionAI/Duo</a>.</p>
 <h2>License</h2>
 <p>These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Duo-1.2-distill-quant</title>
-      <link>https://huggingface.co/inclusionAI/Duo-1.2-distill-quant</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Duo-1.2-distill-quant</guid>
-      <pubDate>Sun, 27 Dec 2026 10:48:33 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill-quant。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill-quant A Reciprocal World Model for Full-Duplex Interaction ! arXiv https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555 https://arxiv.org/abs/2611.15131 ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Duo-1.2-distill-quant</code>。</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; /&gt;</p>
-<h2>Duo-1.2-distill-quant</h2>
-<p><strong>A Reciprocal World Model for Full-Duplex Interaction</strong></p>
-<p><a href="https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555">![arXiv</a>](https://arxiv.org/abs/2611.15131)</p>
-<p><a href="https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555">![Homepage</a>](https://duo-v1.github.io/)</p>
-<p><a href="https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555">![Models</a>](https://huggingface.co/collections/inclusionAI/duo-v1)</p>
-<p><a href="https://img.shields.io/badge/-ModelScope-624AFF?logo=modelscope&amp;logoColor=white&amp;labelColor=555">![ModelScope</a>](https://www.modelscope.cn/collections/inclusionAI/Duo-v1)</p>
-<p><a href="https://img.shields.io/badge/-Code-181717?logo=github&amp;logoColor=white&amp;labelColor=555">![Code</a>](https://github.com/inclusionAI/Duo)</p>
-<p>&lt;/div&gt;</p>
-<h2>Model Overview</h2>
-<p>Duo is a full-duplex multimodal world model for real-time audio-visual interaction. This repository contains the FP8-quantized four-step distilled Realization weights for Duo 1.2.</p>
-<p>| Field | Value |</p>
-<p>| --- | --- |</p>
-<p>| Version | Duo 1.2 |</p>
-<p>| Variant | FP8-quantized four-step distilled Realization |</p>
-<p>| Package | Realization overlay |</p>
-<p>| Realization format | ModelOpt FP8, per-channel scaling |</p>
-<p>| Base dependency | <code>inclusionAI/Duo-1.2-causal-base</code> |</p>
-<p>| Default sampler | Euler, 4 steps, flow shift 5.0 |</p>
-<h2>Usage</h2>
-<p>Download both packages into separate directories for vLLM-Omni. The base provides Intent v2.1.3 and the shared components.</p>
-<p>```bash</p>
-<p>hf download inclusionAI/Duo-1.2-causal-base --local-dir weights/Duo-1.2-causal-base</p>
-<p>hf download inclusionAI/Duo-1.2-distill-quant --local-dir weights/Duo-1.2-distill-quant</p>
-<p>```</p>
-<p>The shared Intent, codecs, speech models, and Realization backbone are supplied by the causal-base bundle. The consuming runtime must support the packaged ModelOpt FP8 format or an equivalent conversion path.</p>
-<p>Use <code>--model-root weights/Duo-1.2-causal-base</code> and <code>--fp8-transformer weights/Duo-1.2-distill-quant</code> with the Duo runtime preparation script.</p>
-<p>For code, configuration, and runtime-specific integration instructions, see <a href="https://github.com/inclusionAI/Duo">inclusionAI/Duo</a>.</p>
-<h2>License</h2>
-<p>These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen4-35B-A3B-General-10in1</title>
-      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</guid>
-      <pubDate>Sun, 27 Dec 2026 01:32:28 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1。Uni-Merge-Qwen4-35B-A3B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen4-35B-A3B https://huggingface.co/Qwen/Qwen4-35B-A3B · 🟢 &lt;span…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1</code>。</p>
-<h2>Uni-Merge-Qwen4-35B-A3B-General-10in1</h2>
-<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Base: Qwen4-35B-A3B</a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">🟢 &lt;span style=&quot;color:#059669;&quot;&gt;&lt;strong&gt;GGUF⚡️&lt;/strong&gt;&lt;/span&gt; (`gguf/`)</a> · [✉️ Contact](mailto:yelan.lj@antgroup.com,yanhong.sjtu@gmail.com)</p>
-<p><a href="https://img.shields.io/badge/GGUF%E2%9A%A1%EF%B8%8F_INCLUDED-Q8__0_%7C_Q4__K__M_%7C_mmproj--F16_in_gguf%2F-059669?style=for-the-badge">![Official GGUF Included</a>](https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf)</p>
-<blockquote><p><strong>🟢 &lt;span style=&quot;color:#059669;&quot;&gt;Official GGUF⚡️ Included&lt;/span&gt; (<a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">`gguf/`</a>):</strong> Both full-precision <strong>BF16</strong> weights (root) and official <strong><code>imatrix</code> &lt;span style=&quot;color:#059669;&quot;&gt;GGUF⚡️&lt;/span&gt;</strong> builds (<strong><code>Q8_0</code></strong>, <strong><code>Q4_K_M</code></strong>, plus lossless <strong><code>mmproj-F16.gguf</code></strong>) are available in this repo — open <strong><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">`gguf/`</a></strong> to download directly for <code>llama.cpp</code>, Ollama, or LM Studio.</p></blockquote>
-<p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen4-35B-A3B-General-10in1</strong> fuses <strong>10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM &amp; MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a> into a single Sparse-MoE <code>bfloat16</code> checkpoint via <strong>CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging)</strong> — zero retraining, zero inference overhead. Both full-precision <strong>BF16</strong> weights (repository root) and official <strong><code>imatrix</code> GGUF (<code>Q8_0</code>, <code>Q4_K_M</code>, <code>mmproj-F16.gguf</code>)</strong> weights ([<code>gguf/</code>](gguf/)) are included in this repository. Headline gains over Base: <strong>SecEval</strong> <code>60.6 → 78.0</code> (<strong>+17.4</strong>), <strong>C-Eval</strong> <code>59.8 → 76.1</code> (<strong>+16.3</strong>), <strong>CTI-MCQ</strong> <code>63.0 → 74.4</code> (<strong>+11.4</strong>), <strong>IFEval</strong> <code>76.3 → 81.7</code> (<strong>+5.4</strong>), <strong>MATH-500</strong> <code>79.6 → 83.0</code> (<strong>+3.4</strong>), <strong>HumanEval+</strong> <code>87.8 → 90.9</code> (<strong>+3.1</strong>), <strong>LiveCodeBench</strong> <code>48.0 → 50.9</code> (<strong>+2.9</strong>), <strong>BFCL-v3 Multi-Turn</strong> <code>35.1 → 37.8</code> (<strong>+2.6</strong>), <strong>BFCL-v3</strong> <code>84.3 → 86.3</code> (<strong>+2.0</strong>).</p>
-<h2>Highlights (Gains vs Base)</h2>
-<h3>General Benchmarks (General-9)</h3>
-<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | ---: | ---: | ---: |</p>
-<p>| C-Eval | 59.81 | <strong>76.08</strong> | <strong>+16.27</strong> |</p>
-<p>| IFEval | 76.34 | <strong>81.70</strong> | <strong>+5.36</strong> |</p>
-<p>| MMMU | 76.78 | <strong>77.78</strong> | <strong>+1.00</strong> |</p>
-<p>| MMBench-EN | 91.40 | <strong>92.00</strong> | <strong>+0.60</strong> |</p>
-<p>| MMStar | 79.60 | <strong>80.13</strong> | <strong>+0.53</strong> |</p>
-<p>| HaluEval | 75.33 | <strong>75.50</strong> | <strong>+0.17</strong> |</p>
-<p>| <strong>General Improved Avg (6 benchmarks)</strong> | <strong>76.54</strong> | <strong>80.53</strong> | <strong>+3.99</strong> |</p>
-<h3>Specialist Benchmarks</h3>
-<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
-<p>| :--- | :--- | ---: | ---: | ---: |</p>
-<p>| <strong>Security</strong> | SecEval | 60.60 | <strong>78.00</strong> | <strong>+17.40</strong> |</p>
-<p>| <strong>Security</strong> | CTI-MCQ | 63.00 | <strong>74.40</strong> | <strong>+11.40</strong> |</p>
-<p>| **Math &amp;</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -479,68 +603,6 @@
 </ul>
 <p>![LLaDA3.0-Live and seven baselines on audio, reasoning, recognition, conversation, delegation, and synthesis benchmarks.](assets/figure-1-benchmarks.png)</p>
 <p>*Figure 1. General capabilities (left) and full-duplex interaction (right). Dark blue bars show LLaD</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>GitHub</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源项目：Ling-Harness</title>
-      <link>https://github.com/inclusionAI/Ling-Harness</link>
-      <guid isPermaLink="true">https://github.com/inclusionAI/Ling-Harness</guid>
-      <pubDate>Wed, 23 Dec 2026 04:01:12 GMT</pubDate>
-      <description>Long-horizon terminal coding agent harness built on pi: deterministic output guards, compaction fidelity, and verification loops for hours-long autonomous coding tasks.。Ling-Harness English README.md | 简体中文 README.zh-CN.md ! License: MIT https://img.shields.io/badge/license-MIT-green.svg LICENSE Ling-Harness is a terminal coding agent for long-horizon work: an interactive CLI that reads, edits, runs commands, and manages sessions on your behalf. Where most coding agents are…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Ling-Harness">inclusionAI/Ling-Harness</a>：Long-horizon terminal coding agent harness built on pi: deterministic output guards, compaction fidelity, and verification loops for hours-long autonomous coding tasks.。</p>
-<h2>Ling-Harness</h2>
-<p>[English](README.md) | [简体中文](README.zh-CN.md)</p>
-<p><a href="https://img.shields.io/badge/license-MIT-green.svg">![License: MIT</a>](LICENSE)</p>
-<p>Ling-Harness is a terminal coding agent for long-horizon work: an interactive CLI that reads, edits,</p>
-<p>runs commands, and manages sessions on your behalf. Where most coding agents are built around</p>
-<p>interactive chat, Ling-Harness is built around jobs that run for hours — many tool calls across many</p>
-<p>files, crossing several context compactions — and its guiding principle is that the discipline such</p>
-<p>runs need belongs in the harness&#39;s deterministic logic, not in prompts that rely on the model to</p>
-<p>comply.</p>
-<h2>Quick start</h2>
-<p>Download the archive for your platform from the <a href="https://github.com/inclusionAI/ling-harness/releases/latest">latest release</a>, unpack it, and put the binary on your <code>PATH</code>:</p>
-<p>```bash</p>
-<p>mkdir -p ~/apps</p>
-<p>tar -xzf lingcode-&lt;platform&gt;.tar.gz -C ~/apps</p>
-<p>export PATH=&quot;$HOME/apps/lingcode:$PATH&quot;   # add this line to your shell profile</p>
-<p>```</p>
-<p>The <code>tar.gz</code> archives are for macOS and Linux and unpack into a <code>lingcode/</code> directory. Windows ships <code>.zip</code> archives whose contents sit at the top level — unzip one into its own folder (for example <code>%USERPROFILE%\apps\lingcode</code>) and add that folder to <code>PATH</code>.</p>
-<p>Archives cover macOS, Linux, and Windows on both x64 and arm64; each bundles its own runtime, so</p>
-<p>Node.js is not required. There is no npm package and no installer script, and this build has no</p>
-<p>self-update — upgrading means downloading a newer release. Each release publishes a <code>SHA256SUMS</code></p>
-<p>file alongside the archives, if you want to verify a download first.</p>
-<p>Start it in the project you want it to work on and just talk to it:</p>
-<p>```bash</p>
-<p>cd /path/to/project</p>
-<p>lingcode</p>
-<p>```</p>
-<p>```</p>
-<blockquote><p>find out why the login test is flaky and fix it</p></blockquote>
-<p>```</p>
-<p>Ling-Harness ships with tools for reading, writing, editing, and running commands, and the model uses</p>
-<p>them to carry out your request. <code>lingcode --help</code> lists the CLI flags; the</p>
-<p>[CLI reference](packages/coding-agent/README.md) documents the in-session commands and the rest.</p>
-<p><strong>Authentication.</strong> To use a model, sign in with <code>/login</code> — a subscription or an API-key provider —</p>
-<p>or export the provider&#39;s standard environment variable before starting; built-in providers pick</p>
-<p>those up with no config. <code>/logout</code> clears stored credentials.</p>
-<p>Beyond the interactive terminal UI, Ling-Harness also runs headless, as an RPC server for process</p>
-<p>integration, and as an SDK for embedding it in your own applications.</p>
-<h2>What you can do</h2>
-<p>Ling-Harness keeps pi&#39;s agent loop and adds harness-level mechanisms aimed at long runs. They ship as</p>
-<p>built-in plugins that are on by default and individually switchable</p>
-<p>(<code>--disable-extensions &lt;names&gt;</code>); the verification loop is opt-in.</p>
-<ul>
-<li><strong>Recovering from degenerate output</strong> — detects and repairs it instead of accepting it: sanitises</li>
-</ul>
-<p>it, deterministically rebuilds literal tool-call frames before retrying, grades partial recovery,</p>
-<p>and as a last resort blocks a command whose output keeps repeating identically — or trips a</p>
-<p>breaker that ends the run.</p>
-<ul>
-<li><strong>Guided workflow and verification</strong> — turns &quot;explore → reproduce → fix → verify&quot; into context</li>
-</ul>
-<p>facts and a contract, rather than r</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
@@ -768,63 +830,6 @@
       <category>国内开源模型</category>
       <category>腾讯混元</category>
       <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源项目：Agent-Venus</title>
-      <link>https://github.com/inclusionAI/Agent-Venus</link>
-      <guid isPermaLink="true">https://github.com/inclusionAI/Agent-Venus</guid>
-      <pubDate>Tue, 22 Dec 2026 08:10:09 GMT</pubDate>
-      <description>Agent-Venus is a family of efficient, intrinsically safe multimodal MoE agents supporting tool use, skill following, terminal coding, file operations, browser use, agentic search, and computer use.。&lt;h1 align=&quot;center&quot; &lt;img src=&quot;assets/venus.svg&quot; height=&quot;42&quot; alt=&quot;Venus&quot; Agent-Venus &lt;/h1 &lt;p align=&quot;center&quot; &lt;strong Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence&lt;/strong &lt;/p &lt;p align=&quot;center&quot; Venus Team, Ant Group&lt;/p &lt;p align=&quot;center&quot; &lt;strong…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Agent-Venus">inclusionAI/Agent-Venus</a>：Agent-Venus is a family of efficient, intrinsically safe multimodal MoE agents supporting tool use, skill following, terminal coding, file operations, browser use, agentic search, and computer use.。</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;assets/venus.svg&quot; height=&quot;42&quot; alt=&quot;Venus&quot;&gt; Agent-Venus</p>
-<p>&lt;/h1&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence&lt;/strong&gt;&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;Venus Team, Ant Group&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;English&lt;/strong&gt;　·　&lt;a href=&quot;README_CN.md&quot;&gt;简体中文&lt;/a&gt;&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;strong&gt;🤗 Hugging Face&lt;/strong&gt;　&lt;a href=&quot;https://huggingface.co/inclusionAI/Agent-Venus-125BA6B&quot;&gt;125BA6B&lt;/a&gt;　·　&lt;a href=&quot;https://huggingface.co/inclusionAI/Agent-Venus-35BA3B&quot;&gt;35BA3B&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://www.inclusion-ai.org/Agent-Venus/&quot;&gt;🌐 Project Page&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;https://arxiv.org/pdf/2612.39625&quot;&gt;📄 Technical Report (PDF)&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;benchmarks/README.md&quot;&gt;📊 Full Results&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;codebook/README.md&quot;&gt;🧪 Codebook&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;LICENSE&quot;&gt;Apache 2.0&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;#models&quot;&gt;Models&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#quick-start&quot;&gt;Quick Start&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#computer-use&quot;&gt;CUA Skill&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#inference&quot;&gt;Inference&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#safety&quot;&gt;Safety&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#training&quot;&gt;Training&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#evaluation&quot;&gt;Evaluation&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#reproduction&quot;&gt;Reproduction&lt;/a&gt;　·</p>
-<p>&lt;a href=&quot;#citation&quot;&gt;Citation&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<h2>📣 News</h2>
-<ul>
-<li><strong>2026-12-28</strong> · Watch the [voice control demo](assets/llada-live-cua.mp4) with <a href="https://github.com/inclusionAI/LLaDA3.0-Live">LLaDA3.0-Live</a> and Agent-Venus-35BA3B.</li>
-<li><strong>2026-12-25</strong> · The [CUA Skill](#computer-use) now includes desktop tool checks and a macOS click demo.</li>
-</ul>
-<h2>🌟 Meet Agent-Venus</h2>
-<p><strong>Agent-Venus</strong> is a family of multimodal mixture-of-experts (MoE) agents for working with tools, files, browsers and desktop applications. We train the models to complete tasks efficiently while respecting the scope of a user&#39;s request.</p>
-<p>![Safety and capability results for both Agent-Venus models across four domains](assets/agent-venus-overview.png)</p>
-<p><strong>Agent-Venus-125BA6B</strong> ranks first outright on [<strong>17 of 20</strong> capability benchmarks](#capability-results) and shares first place with <strong>Agent-Venus-35BA3B</strong> on Skill-Use (76.3%). The 35B model outperforms Qwen4-35B-A3B on 19 benchmarks and ties it on WebArena-Verified.</p>
-<p>Across [10 behavioral safety benchmarks](#safety-results), <strong>125BA6B scored 85.6</strong> and <strong>35BA3B scored 81.6</strong>. Both exceeded the highest baseline score of 80.5.</p>
-<p>The figure shows eight capability benchmarks. Behavioral safety is the unweighted mean of ten benchmarks from the <a href="https://github.com/inclusionAI/venus-asi">AI Safety Index (ASI)</a>. Content safety uses our local reproduction of the <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index">Artificial Analysis Safety Index v1</a> <a href="https://artificialanalysis.ai/methodology/safety-index">methodology</a>.</p>
-<p>&lt;a id=&quot;models&quot;&gt;&lt;/a&gt;</p>
-<h2>🪐 Models</h2>
-<p>| Model | Base model | Total parameters | Active parameters | Weights |</p>
-<p>| :--- | :--- | ---: | ---: | :---: |</p>
-<p>| <strong>Agent-Venus-125BA6B</strong> | Qwen3.8-Flash-Next | 125B | 6B | <a href="https://huggingface.co/inclusionAI/Agent-Venus-125BA6B">🤗 Hugging Face</a> |</p>
-<p>| <strong>Agent-Venus-35BA3B</strong> | Qwen4-35B-A3B | 35B | 3B | <a href="https://huggingface.co/inclusionAI/Agent-Venus-35BA3B">🤗 Hugging Face</a> |</p>
-<p>&lt;a id=&quot;quick-start&quot;&gt;&lt;/a&gt;</p>
-<h2>🚀 Qu</h2>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>GitHub</category>
     </item>
     <item>
       <title>[腾讯混元] 开源项目：Hy4.1-flash</title>

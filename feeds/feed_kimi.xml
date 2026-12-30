@@ -576,7 +576,7 @@
 <p>We completed full evaluation workflow validation on Two NVIDIA H20 8-GPU servers, with sequential execution taking approximately 15 hours. To improve evaluation efficiency, scripts have been optimized for long-running inference scenarios, including streaming inference, automatic retry, and checkpoint resumption mechanisms.</p>
 <h3>An Open Invitation</h3>
 <p>Weights are open. The knowledge to run them correctly must be too.</p>
-<p>We are expanding vendor coverage and seeking lighter agentic tests. Contact Us: contact-kvv@kimi.com</p>]]></content:encoded>
+<p>We are expanding vendor coverage and seeking lighter agentic tests. Contact Us: [email protected]</p>]]></content:encoded>
       <category>Kimi</category>
       <category>研究博客</category>
     </item>
