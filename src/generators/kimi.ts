@@ -41,13 +41,17 @@ function extractJsonLdDate(html: string): Date | null {
           continue;
         }
         const rec = node as Record<string, unknown>;
-        for (const key of ["datePublished", "dateModified"]) {
-          const val = rec[key];
-          if (typeof val === "string" && val.trim()) {
-            const parsedDate = parseFlexibleDate(val);
-            if (parsedDate) return parsedDate;
-          }
+        const pubDate = typeof rec.datePublished === "string" && rec.datePublished.trim()
+          ? parseFlexibleDate(rec.datePublished)
+          : null;
+        const modDate = typeof rec.dateModified === "string" && rec.dateModified.trim()
+          ? parseFlexibleDate(rec.dateModified)
+          : null;
+        if (pubDate && modDate && pubDate.getTime() > modDate.getTime()) {
+          return modDate;
         }
+        if (pubDate) return pubDate;
+        if (modDate) return modDate;
         if (rec["@graph"]) stack.push(rec["@graph"]);
       }
     } catch {
@@ -181,8 +185,28 @@ export function parseKimiChangelogMarkdown(markdown: string): FeedItem[] {
   return items;
 }
 
+export function extractKimiBlogIndexDates(html: string): Map<string, Date> {
+  const normalized = html.replace(/\\"/g, "\"");
+  const dates = new Map<string, Date>();
+  const hrefBeforeDate = /"href"\s*:\s*"(?:\/en)?\/blog\/([a-z0-9][a-z0-9-]+)"[^{}]*?"date"\s*:\s*"(\d{4}-\d{2}-\d{2})"/gi;
+  const dateBeforeHref = /"date"\s*:\s*"(\d{4}-\d{2}-\d{2})"[^{}]*?"href"\s*:\s*"(?:\/en)?\/blog\/([a-z0-9][a-z0-9-]+)"/gi;
+
+  for (const match of normalized.matchAll(hrefBeforeDate)) {
+    const slug = match[1]!.toLowerCase();
+    const parsed = parseFlexibleDate(match[2]!);
+    if (parsed && !dates.has(slug)) dates.set(slug, parsed);
+  }
+  for (const match of normalized.matchAll(dateBeforeHref)) {
+    const slug = match[2]!.toLowerCase();
+    const parsed = parseFlexibleDate(match[1]!);
+    if (parsed && !dates.has(slug)) dates.set(slug, parsed);
+  }
+  return dates;
+}
+
 async function fetchKimiBlogItems(): Promise<FeedItem[]> {
   const html = await fetchText(BLOG_INDEX_URL);
+  const indexDates = extractKimiBlogIndexDates(html);
   const mainMatch = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(html);
   const scope = mainMatch?.[1] ?? html;
 
@@ -203,7 +227,7 @@ async function fetchKimiBlogItems(): Promise<FeedItem[]> {
     }
     if (!page.ok) return null;
 
-    const publishedAt = extractJsonLdDate(page.text) ?? extractBodyDate(page.text);
+    const publishedAt = indexDates.get(slug) ?? extractJsonLdDate(page.text) ?? extractBodyDate(page.text);
     if (!publishedAt) return null;
 
     const h1 = (/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(page.text)?.[1] ?? "");

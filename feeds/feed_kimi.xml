@@ -5,131 +5,8 @@
     <link>https://www.kimi.com/blog/</link>
     <description>月之暗面（Moonshot AI / Kimi）研究博客、K 系列模型发布与开放平台更新日志。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:50:18 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_kimi.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Kimi K2-Instruct-0905</title>
-      <link>https://www.kimi.com/en/blog/kimi-k2-instruct-0905</link>
-      <guid isPermaLink="true">https://www.kimi.com/en/blog/kimi-k2-instruct-0905</guid>
-      <pubDate>Wed, 30 Dec 2026 08:50:18 GMT</pubDate>
-      <description>Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters.</description>
-      <content:encoded><![CDATA[<h3>Kimi K2-Instruct-0905</h3>
-<p>Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters.</p>
-<p>View on Hugging Face</p>
-<h3>Model Introduction</h3>
-<p>Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters.</p>
-<h3>Key Features</h3>
-<ul>
-<li>Enhanced agentic coding intelligence: Kimi K2-Instruct-0905 demonstrates significant improvements in performance on public benchmarks and real-world coding agent tasks.</li>
-<li>Improved frontend coding experience: Kimi K2-Instruct-0905 offers advancements in both the aesthetics and practicality of frontend programming.</li>
-<li>Extended context length: Kimi K2-Instruct-0905’s context window has been increased from 128k to 256k tokens, providing better support for long-horizon tasks.</li>
-</ul>
-<h3>Model Summary</h3>
-<p>Architecture Mixture-of-Experts (MoE)</p>
-<p>Total Parameters 1T</p>
-<p>Activated Parameters 32B</p>
-<p>Number of Layers (Dense layer included) 61</p>
-<p>Number of Dense Layers 1</p>
-<p>Attention Hidden Dimension 7168</p>
-<p>MoE Hidden Dimension (per Expert) 2048</p>
-<p>Number of Attention Heads 64</p>
-<p>Number of Experts 384</p>
-<p>Selected Experts per Token 8</p>
-<p>Number of Shared Experts 1</p>
-<p>Vocabulary Size 160K</p>
-<p>Context Length 256K</p>
-<p>Attention Mechanism MLA</p>
-<p>Activation Function SwiGLU</p>
-<h3>Evaluation Results</h3>
-<p>Benchmark Metric K2-Instruct-0905 K2-Instruct-0711 Qwen3-Coder-480B-A35B-Instruct GLM-4.5 DeepSeek-V3.1 Claude-Sonnet-4 Claude-Opus-4</p>
-<p>SWE-Bench verified ACC 69.2 ± 0.63 65.8 69.6* 64.2* 66.0* 72.7* 72.5*</p>
-<p>SWE-Bench Multilingual ACC 55.9 ± 0.72 47.3 54.7* 52.7 54.5* 53.3* —</p>
-<p>Multi-SWE-Bench ACC 33.5 ± 0.28 31.3 32.7 31.7 29.0 35.7 —</p>
-<p>Terminal-Bench ACC 44.5 ± 2.03 37.5 37.5* 39.9* 31.3* 36.4* 43.2*</p>
-<p>SWE-Dev ACC 66.6 ± 0.72 61.9 64.7 63.2 53.3 67.1 —</p>
-<p>All K2-Instruct-0905 numbers are reported as mean ± std over five independent, full-test-set runs. Before each run we prune the repository so that every Git object unreachable from the target commit disappears; this guarantees the agent sees only the code that would legitimately be available at that point in history.</p>
-<p>Except for Terminal-Bench (Terminus-2), every result was produced with our in-house evaluation harness. The harness is derived from SWE-agent, but we clamp the context windows of the Bash and Edit tools and rewrite the system prompt to match the task semantics. All baseline figures denoted with an asterisk (*) are excerpted directly from their official report or public leaderboard; the remaining metrics were evaluated by us under conditions identical to those used for K2-Instruct-0905.</p>
-<p>For SWE-Dev we go one step further: we overwrite the original repository files and delete any test file that exercises the functions the agent is expected to generate, eliminating any indirect hints about the desired implementation.</p>
-<h3>Deployment</h3>
-<p>You can access Kimi K2&#39;s API on https://platform.moonshot.ai , we provide OpenAI/Anthropic-compatible API for you.</p>
-<p>The Anthropic-compatible API maps temperature by real_temperature = request_temperature * 0.6 for better compatible with existing applications.</p>
-<p>Our model checkpoints are stored in the block-fp8 format, you can find it on Huggingface .</p>
-<p>Currently, Kimi-K2 is recommended to run on the following inference engines:</p>
-<ul>
-<li>vLLM</li>
-<li>SGLang</li>
-<li>KTransformers</li>
-<li>TensorRT-LLM</li>
-</ul>
-<p>Deployment examples for vLLM and SGLang can be found in the Model Deployment Guide .</p>
-<h3>Model Usage</h3>
-<h3>Chat Completion</h3>
-<p>Once the local inference service is up, you can interact with it through the chat endpoint:</p>
-<p>def simple_chat ( client : OpenAI , model_name : str ) :</p>
-<p>messages = [</p>
-<p>{ &quot;role&quot; : &quot;system&quot; , &quot;content&quot; : &quot;You are Kimi, an AI assistant created by Moonshot AI.&quot; } ,</p>
-<p>{ &quot;role&quot; : &quot;user&quot; , &quot;content&quot; : [ { &quot;type&quot; : &quot;text&quot; , &quot;text&quot; : &quot;Please give a brief self-introduction.&quot; } ] } ,</p>
-<p>]</p>
-<p>response = client . chat . completions . create (</p>
-<p>model = model_name ,</p>
-<p>messages = messages ,</p>
-<p>stream = False ,</p>
-<p>temperature = 0.6 ,</p>
-<p>max_tokens = 256</p>
-<p>)</p>
-<p>print ( response . choices [ 0 ] . message . content )</p>
-<p>The recommended temperature for Kimi-K2-Instruct-0905 is temperature = 0.6 .</p>
-<p>If no special instructions are required, the system prompt above is a good default.</p>
-<h3>Tool Calling</h3>
-<p>Kimi-K2-Instruct-0905 has strong tool-calling capabilities. To enable them, you need to pass the list of available tools in each request, then the model will autonomously decide when and how to invoke them.</p>
-<p>The following example demonstrates calling a weather tool end-to-end:</p>
-<p># Your tool implementation</p>
-<p>def get_weather ( city : str ) - &gt; dict :</p>
-<p>return { &quot;weather&quot; : &quot;Sunny&quot; }</p>
-<p># Tool schema definition</p>
-<p>tools = [ {</p>
-<p>&quot;type&quot; : &quot;function&quot; ,</p>
-<p>&quot;function&quot; : {</p>
-<p>&quot;name&quot; : &quot;get_weather&quot; ,</p>
-<p>&quot;description&quot; : &quot;Retrieve current weather information. Call this when the user asks about the weather.&quot; ,</p>
-<p>&quot;parameters&quot; : {</p>
-<p>&quot;type&quot; : &quot;object&quot; ,</p>
-<p>&quot;required&quot; : [ &quot;city&quot; ] ,</p>
-<p>&quot;properties&quot; : {</p>
-<p>&quot;city&quot; : {</p>
-<p>&quot;type&quot; : &quot;string&quot; ,</p>
-<p>&quot;description&quot; : &quot;Name of the city&quot;</p>
-<p>}</p>
-<p>} ]</p>
-<p># Map tool names to their implementations</p>
-<p>tool_map = {</p>
-<p>&quot;get_weather&quot; : get_weather</p>
-<p>}</p>
-<p>def tool_call_with_client ( client : OpenAI , model_name : str ) :</p>
-<p>messages = [</p>
-<p>{ &quot;role&quot; : &quot;system&quot; , &quot;content&quot; : &quot;You are Kimi, an AI assistant created by Moonshot AI.&quot; } ,</p>
-<p>{ &quot;role&quot; : &quot;user&quot; , &quot;content&quot; : &quot;What&#39;s the weather like in Beijing today? Use the tool to check.&quot; }</p>
-<p>]</p>
-<p>finish_reason = None</p>
-<p>while finish_reason is None or finish_reason == &quot;tool_calls&quot; :</p>
-<p>completion = client . chat . completions . create (</p>
-<p>model = model_name ,</p>
-<p>messages = messages ,</p>
-<p>temperature = 0.6 ,</p>
-<p>tools = tools , # tool list defined above</p>
-<p>tool_choice = &quot;auto&quot;</p>
-<p>)</p>
-<p>choice = completion . choices [ 0 ]</p>
-<p>finish_reason = choice . finish_reason</p>
-<p>if finish_reason == &quot;tool_calls&quot; :</p>
-<p>messages . append ( choice . message )</p>
-<p>for tool_call in choice . message . tool_calls :</p>
-<p>tool_call_name = tool_call . function . name</p>
-<p>tool_call_arguments = json . loads ( tool_call . function . arguments )</p>
-<p>tool_function = tool_…</p>]]></content:encoded>
-      <category>Kimi</category>
-      <category>研究博客</category>
-    </item>
     <item>
       <title>Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI</title>
       <link>https://www.kimi.com/en/blog/kimi-k3-2-flash</link>
@@ -699,7 +576,7 @@
 <p>We completed full evaluation workflow validation on Two NVIDIA H20 8-GPU servers, with sequential execution taking approximately 15 hours. To improve evaluation efficiency, scripts have been optimized for long-running inference scenarios, including streaming inference, automatic retry, and checkpoint resumption mechanisms.</p>
 <h3>An Open Invitation</h3>
 <p>Weights are open. The knowledge to run them correctly must be too.</p>
-<p>We are expanding vendor coverage and seeking lighter agentic tests. Contact Us: [email protected]</p>]]></content:encoded>
+<p>We are expanding vendor coverage and seeking lighter agentic tests. Contact Us: contact-kvv@kimi.com</p>]]></content:encoded>
       <category>Kimi</category>
       <category>研究博客</category>
     </item>
@@ -741,6 +618,129 @@
 <ul>
 <li>To ensure a fast, lightweight experience, we selectively employ a subset of tool…</li>
 </ul>]]></content:encoded>
+      <category>Kimi</category>
+      <category>研究博客</category>
+    </item>
+    <item>
+      <title>Kimi K2-Instruct-0905</title>
+      <link>https://www.kimi.com/en/blog/kimi-k2-instruct-0905</link>
+      <guid isPermaLink="true">https://www.kimi.com/en/blog/kimi-k2-instruct-0905</guid>
+      <pubDate>Thu, 04 Sep 2025 16:00:00 GMT</pubDate>
+      <description>Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters.</description>
+      <content:encoded><![CDATA[<h3>Kimi K2-Instruct-0905</h3>
+<p>Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters.</p>
+<p>View on Hugging Face</p>
+<h3>Model Introduction</h3>
+<p>Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters.</p>
+<h3>Key Features</h3>
+<ul>
+<li>Enhanced agentic coding intelligence: Kimi K2-Instruct-0905 demonstrates significant improvements in performance on public benchmarks and real-world coding agent tasks.</li>
+<li>Improved frontend coding experience: Kimi K2-Instruct-0905 offers advancements in both the aesthetics and practicality of frontend programming.</li>
+<li>Extended context length: Kimi K2-Instruct-0905’s context window has been increased from 128k to 256k tokens, providing better support for long-horizon tasks.</li>
+</ul>
+<h3>Model Summary</h3>
+<p>Architecture Mixture-of-Experts (MoE)</p>
+<p>Total Parameters 1T</p>
+<p>Activated Parameters 32B</p>
+<p>Number of Layers (Dense layer included) 61</p>
+<p>Number of Dense Layers 1</p>
+<p>Attention Hidden Dimension 7168</p>
+<p>MoE Hidden Dimension (per Expert) 2048</p>
+<p>Number of Attention Heads 64</p>
+<p>Number of Experts 384</p>
+<p>Selected Experts per Token 8</p>
+<p>Number of Shared Experts 1</p>
+<p>Vocabulary Size 160K</p>
+<p>Context Length 256K</p>
+<p>Attention Mechanism MLA</p>
+<p>Activation Function SwiGLU</p>
+<h3>Evaluation Results</h3>
+<p>Benchmark Metric K2-Instruct-0905 K2-Instruct-0711 Qwen3-Coder-480B-A35B-Instruct GLM-4.5 DeepSeek-V3.1 Claude-Sonnet-4 Claude-Opus-4</p>
+<p>SWE-Bench verified ACC 69.2 ± 0.63 65.8 69.6* 64.2* 66.0* 72.7* 72.5*</p>
+<p>SWE-Bench Multilingual ACC 55.9 ± 0.72 47.3 54.7* 52.7 54.5* 53.3* —</p>
+<p>Multi-SWE-Bench ACC 33.5 ± 0.28 31.3 32.7 31.7 29.0 35.7 —</p>
+<p>Terminal-Bench ACC 44.5 ± 2.03 37.5 37.5* 39.9* 31.3* 36.4* 43.2*</p>
+<p>SWE-Dev ACC 66.6 ± 0.72 61.9 64.7 63.2 53.3 67.1 —</p>
+<p>All K2-Instruct-0905 numbers are reported as mean ± std over five independent, full-test-set runs. Before each run we prune the repository so that every Git object unreachable from the target commit disappears; this guarantees the agent sees only the code that would legitimately be available at that point in history.</p>
+<p>Except for Terminal-Bench (Terminus-2), every result was produced with our in-house evaluation harness. The harness is derived from SWE-agent, but we clamp the context windows of the Bash and Edit tools and rewrite the system prompt to match the task semantics. All baseline figures denoted with an asterisk (*) are excerpted directly from their official report or public leaderboard; the remaining metrics were evaluated by us under conditions identical to those used for K2-Instruct-0905.</p>
+<p>For SWE-Dev we go one step further: we overwrite the original repository files and delete any test file that exercises the functions the agent is expected to generate, eliminating any indirect hints about the desired implementation.</p>
+<h3>Deployment</h3>
+<p>You can access Kimi K2&#39;s API on https://platform.moonshot.ai , we provide OpenAI/Anthropic-compatible API for you.</p>
+<p>The Anthropic-compatible API maps temperature by real_temperature = request_temperature * 0.6 for better compatible with existing applications.</p>
+<p>Our model checkpoints are stored in the block-fp8 format, you can find it on Huggingface .</p>
+<p>Currently, Kimi-K2 is recommended to run on the following inference engines:</p>
+<ul>
+<li>vLLM</li>
+<li>SGLang</li>
+<li>KTransformers</li>
+<li>TensorRT-LLM</li>
+</ul>
+<p>Deployment examples for vLLM and SGLang can be found in the Model Deployment Guide .</p>
+<h3>Model Usage</h3>
+<h3>Chat Completion</h3>
+<p>Once the local inference service is up, you can interact with it through the chat endpoint:</p>
+<p>def simple_chat ( client : OpenAI , model_name : str ) :</p>
+<p>messages = [</p>
+<p>{ &quot;role&quot; : &quot;system&quot; , &quot;content&quot; : &quot;You are Kimi, an AI assistant created by Moonshot AI.&quot; } ,</p>
+<p>{ &quot;role&quot; : &quot;user&quot; , &quot;content&quot; : [ { &quot;type&quot; : &quot;text&quot; , &quot;text&quot; : &quot;Please give a brief self-introduction.&quot; } ] } ,</p>
+<p>]</p>
+<p>response = client . chat . completions . create (</p>
+<p>model = model_name ,</p>
+<p>messages = messages ,</p>
+<p>stream = False ,</p>
+<p>temperature = 0.6 ,</p>
+<p>max_tokens = 256</p>
+<p>)</p>
+<p>print ( response . choices [ 0 ] . message . content )</p>
+<p>The recommended temperature for Kimi-K2-Instruct-0905 is temperature = 0.6 .</p>
+<p>If no special instructions are required, the system prompt above is a good default.</p>
+<h3>Tool Calling</h3>
+<p>Kimi-K2-Instruct-0905 has strong tool-calling capabilities. To enable them, you need to pass the list of available tools in each request, then the model will autonomously decide when and how to invoke them.</p>
+<p>The following example demonstrates calling a weather tool end-to-end:</p>
+<p># Your tool implementation</p>
+<p>def get_weather ( city : str ) - &gt; dict :</p>
+<p>return { &quot;weather&quot; : &quot;Sunny&quot; }</p>
+<p># Tool schema definition</p>
+<p>tools = [ {</p>
+<p>&quot;type&quot; : &quot;function&quot; ,</p>
+<p>&quot;function&quot; : {</p>
+<p>&quot;name&quot; : &quot;get_weather&quot; ,</p>
+<p>&quot;description&quot; : &quot;Retrieve current weather information. Call this when the user asks about the weather.&quot; ,</p>
+<p>&quot;parameters&quot; : {</p>
+<p>&quot;type&quot; : &quot;object&quot; ,</p>
+<p>&quot;required&quot; : [ &quot;city&quot; ] ,</p>
+<p>&quot;properties&quot; : {</p>
+<p>&quot;city&quot; : {</p>
+<p>&quot;type&quot; : &quot;string&quot; ,</p>
+<p>&quot;description&quot; : &quot;Name of the city&quot;</p>
+<p>}</p>
+<p>} ]</p>
+<p># Map tool names to their implementations</p>
+<p>tool_map = {</p>
+<p>&quot;get_weather&quot; : get_weather</p>
+<p>}</p>
+<p>def tool_call_with_client ( client : OpenAI , model_name : str ) :</p>
+<p>messages = [</p>
+<p>{ &quot;role&quot; : &quot;system&quot; , &quot;content&quot; : &quot;You are Kimi, an AI assistant created by Moonshot AI.&quot; } ,</p>
+<p>{ &quot;role&quot; : &quot;user&quot; , &quot;content&quot; : &quot;What&#39;s the weather like in Beijing today? Use the tool to check.&quot; }</p>
+<p>]</p>
+<p>finish_reason = None</p>
+<p>while finish_reason is None or finish_reason == &quot;tool_calls&quot; :</p>
+<p>completion = client . chat . completions . create (</p>
+<p>model = model_name ,</p>
+<p>messages = messages ,</p>
+<p>temperature = 0.6 ,</p>
+<p>tools = tools , # tool list defined above</p>
+<p>tool_choice = &quot;auto&quot;</p>
+<p>)</p>
+<p>choice = completion . choices [ 0 ]</p>
+<p>finish_reason = choice . finish_reason</p>
+<p>if finish_reason == &quot;tool_calls&quot; :</p>
+<p>messages . append ( choice . message )</p>
+<p>for tool_call in choice . message . tool_calls :</p>
+<p>tool_call_name = tool_call . function . name</p>
+<p>tool_call_arguments = json . loads ( tool_call . function . arguments )</p>
+<p>tool_function = tool_…</p>]]></content:encoded>
       <category>Kimi</category>
       <category>研究博客</category>
     </item>

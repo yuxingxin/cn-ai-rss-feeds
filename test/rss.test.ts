@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseDeepSeekNewsDate } from "../src/generators/deepseek.ts";
-import { parseKimiChangelogMarkdown } from "../src/generators/kimi.ts";
+import { extractKimiBlogIndexDates, parseKimiChangelogMarkdown } from "../src/generators/kimi.ts";
 import { parseMinimaxModelsMarkdown } from "../src/generators/minimax.ts";
 import { parseZhipuReleasesMarkdown } from "../src/generators/zhipu.ts";
 import { foldSameFamilyModels, isDerivativeModelId } from "../src/generators/cn-open-models.ts";
@@ -131,6 +131,16 @@ agent: test
   assert.equal(items[0]!.title, "Kimi 开放平台：托管智能体新增 GitHub 仓库资源");
   assert.notEqual(items[0]!.url, items[1]!.url);
   assert.ok(items[0]!.publishedAt.getTime() > items[1]!.publishedAt.getTime());
+});
+
+test("extractKimiBlogIndexDates extracts dates from escaped RSC payloads and plain JSON", () => {
+  const html = String.raw`
+    <script>self.__next_f.push([1,"{\"id\":\"kimi-k2-instruct-0905\",\"href\":\"/en/blog/kimi-k2-instruct-0905\",\"date\":\"2025-09-05\"}"])</script>
+    <script type="application/json">{"date":"2026-12-22","href":"/blog/kimi-k3-2-flash"}</script>
+  `;
+  const dates = extractKimiBlogIndexDates(html);
+  assert.equal(dates.get("kimi-k2-instruct-0905")?.toISOString(), "2025-09-04T16:00:00.000Z");
+  assert.equal(dates.get("kimi-k3-2-flash")?.toISOString(), "2026-12-21T16:00:00.000Z");
 });
 
 test("parseMinimaxModelsMarkdown parses date headings and card entries", () => {
