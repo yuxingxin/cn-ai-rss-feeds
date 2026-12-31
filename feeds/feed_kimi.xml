@@ -59,10 +59,22 @@
       <category>研究博客</category>
     </item>
     <item>
+      <title>Kimi 开放平台：Tier0 速率限制提升</title>
+      <link>https://platform.kimi.com/docs/changelog?entry=202612-3aa3b3e6</link>
+      <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=202612-3aa3b3e6</guid>
+      <pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate>
+      <description>Tier0 账户的并发额度由 1 提升至 3，RPM 由 3 提升至 10，TPD 调整为 Unlimited；TPM（500,000）、联网搜索 QPS（1）和充值门槛保持不变。新用户与存量 Tier0 用户同时生效。 详见 充值与限速。</description>
+      <content:encoded><![CDATA[<h3>Tier0 速率限制提升</h3>
+<p>Tier0 账户的并发额度由 1 提升至 3，RPM 由 3 提升至 10，TPD 调整为 Unlimited；TPM（500,000）、联网搜索 QPS（1）和充值门槛保持不变。新用户与存量 Tier0 用户同时生效。</p>
+<p>详见 <a href="https://platform.kimi.com/docs/pricing/limits.md">充值与限速</a>。</p>]]></content:encoded>
+      <category>Kimi</category>
+      <category>开放平台</category>
+    </item>
+    <item>
       <title>Kimi 开放平台：Kimi K3.2 Flash 模型上线</title>
       <link>https://platform.kimi.com/docs/changelog?entry=202612-2b1ee7a7</link>
       <guid isPermaLink="true">https://platform.kimi.com/docs/changelog?entry=202612-2b1ee7a7</guid>
-      <pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate>
+      <pubDate>Mon, 30 Nov 2026 15:59:00 GMT</pubDate>
       <description>Kimi 首个 Flash 模型 kimi k3.2 flash 发布，支持 100 万 tokens 上下文窗口与原生图片、视频输入，主打速度、成本和性能平衡。 详见 Kimi K3.2 Flash 模型介绍 与 模型推理价格说明。</description>
       <content:encoded><![CDATA[<h3>Kimi K3.2 Flash 模型上线</h3>
 <p>Kimi 首个 Flash 模型 <code>kimi-k3.2-flash</code> 发布，支持 100 万 tokens 上下文窗口与原生图片、视频输入，主打速度、成本和性能平衡。</p>
@@ -741,51 +753,6 @@
 <p>tool_call_name = tool_call . function . name</p>
 <p>tool_call_arguments = json . loads ( tool_call . function . arguments )</p>
 <p>tool_function = tool_…</p>]]></content:encoded>
-      <category>Kimi</category>
-      <category>研究博客</category>
-    </item>
-    <item>
-      <title>Kimi K2: Open Agentic Intelligence</title>
-      <link>https://www.kimi.com/en/blog/kimi-k2</link>
-      <guid isPermaLink="true">https://www.kimi.com/en/blog/kimi-k2</guid>
-      <pubDate>Thu, 10 Jul 2025 16:00:00 GMT</pubDate>
-      <description>Kimi K2 is our latest Mixture-of-Experts model with 32 billion activated parameters and 1 trillion total parameters. It achieves state-of-the-art performance in frontier knowledge, math, and coding among non-thinking models.</description>
-      <content:encoded><![CDATA[<h3>Kimi K2: Open Agentic Intelligence</h3>
-<p>Update(0905) ：We have an updated weight that enhances agentic coding and supports 256K context ， see here</p>
-<p>Kimi K2 is our latest Mixture-of-Experts model with 32 billion activated parameters and 1 trillion total parameters. It achieves state-of-the-art performance in frontier knowledge, math, and coding among non-thinking models. But it goes further — meticulously optimized for agentic tasks, Kimi K2 does not just answer; it acts.</p>
-<p>And now, it is within your reach. Today, we are open-sourcing:</p>
-<ul>
-<li>Kimi-K2-Base: The foundation model, a strong start for researchers and builders who want full control for fine-tuning and custom solutions.</li>
-<li>Kimi-K2-Instruct: The post-trained model best for drop-in, general-purpose chat and agentic experiences. It is a reflex-grade model without long thinking.</li>
-</ul>
-<p>With Kimi K2, advanced agentic intelligence is more open and accessible than ever. We can&#39;t wait to see what you build.</p>
-<h3>Use cases</h3>
-<p>Give Kimi K2 your tools and describe your task.</p>
-<p>It automatically understands how to use the tools and gets the job done. You don&#39;t have to write any complex workflow for agentic applications.</p>
-<p>Imagine using Kimi K2 to explore remote-work salaries with the Salary Data Analysis example, where 16 IPython calls generate stats, visualizations, and an interactive webpage of insights. Dive into the Stanford NLP Genealogy, and get Kimi K2 to generate an interactive site built through 5 web searches, 4 browsings, 3 clicks, 5 scrolls, 6 edits, and 2 deployments. Or plan your dream Coldplay Tour 2025 in London with Kimi K2, it crafted the plan for you through 17 seamless tool calls spanning search, calendar, Gmail, flights, Airbnb, and restaurant bookings.</p>
-<p>Bring Kimi K2 to your command line. It edits files. It runs commands.</p>
-<p>Kimi K2 understands your environment, decides what actions to take, and executes them seamlessly.</p>
-<p>For clarity, the terminal displays only a summary of each trajectory. In every example, Kimi K2 orchestrates multiple tools and commands behind the scenes to accomplish complex objectives. For instance, Kimi K2 can automate Minecraft development in JavaScript: it manages rendering, runs and debugs test cases, captures logs on failure, and iteratively improves the code until all tests succeed. For pre/post norm analysis, Kimi K2 uses the Weights &amp; Biases (wandb) data reader to extract insights from language model experiments and generates a polished analysis report. When converting a Flask project to Rust, Kimi K2 systematically refactors the codebase and runs performance benchmarks to ensure robust results.</p>
-<h3>Benchmarking Kimi K2</h3>
-<h3>Open Agentic Intelligence</h3>
-<p>Pre-training is the crucial foundation for Agentic Intelligence , establishing the priors that makes reinforcement learning (RL) exploration tractable, efficient, and generalizable. However, as Ilya Sutskever also observes, human data is a finite &quot;fossil fuel&quot;, and its growth is lagging far behind the pace of compute. This makes token efficiency during pre-training a new critical coefficient in the AI scaling laws.</p>
-<p>Post-training is pivotal in the &quot; Era of Experience &quot; (David Silver, Richard Sutton, 2025). In this era, LLMs increasingly learn from their own self-generated interactions, receiving rewards that free them from the limits of human data and enable them to surpass human capabilities.</p>
-<p>Kimi K2 is forged from these very insights.</p>
-<h3>MuonClip Optimizer</h3>
-<p>Without rigor, given an approximately finite pretraining dataset and a fixed model configuration, a more token-efficient optimizer generates more intelligence. Our previous work Moonlight has demonstrated that the Muon optimizer substantially outperforms the widely-used AdamW optimizer for LLM training.</p>
-<p>Kimi K2 was designed to further scale up Moonlight, which employs an architecture similar to DeepSeek-V3. Based on scaling-law analysis, we reduce the number of heads for long-context efficiency, and increase MoE sparsity for greater token efficiency. While scaling up, we encountered a persistent challenge: training instability caused by exploding attention logits, an issue that occurs more frequently with Muon but less with AdamW in our experiments. Existing solutions such as logit soft-capping and query-key normalization were found inadequate.</p>
-<p>To address this, we introduce the MuonClip optimizer that improves Muon with our proposed qk-clip technique. Specifically, qk-clip stabilizes training by directly rescaling the weight matrices of the query and key projections after Muon updates, thus controlling the scale of attention logits at the source. Concretely, the query and key projections are scaled as follows:</p>
-<p>q i = η α W q x i q_i = \eta^{\alpha} W_q x_i q i = η α W q x i</p>
-<p>k i = η 1 − α W k x i k_i = \eta^{1-\alpha} W_k x_i k i = η 1 − α W k x i</p>
-<p>where α \alpha α is a balancing hyperparameter, so the attention logit becomes:</p>
-<p>( η α q i ) ⊤ ( η 1 − α k j ) = η   q i ⊤ k j (\eta^{\alpha} q_i)^\top (\eta^{1-\alpha} k_j) = \eta\, q_i^\top k_j ( η α q i ) ⊤ ( η 1 − α k j ) = η q i ⊤ k j</p>
-<p>The adaptive factor η \eta η (with threshold t t t ) is set after every step based on the max attention logit in this step:</p>
-<p>η = min ⁡ ( t max ⁡ i , j ( q i ⊤ k j ) , 1 ) \eta = \min(\frac{t}{\displaystyle\max_{i,j}\bigl(q_i^\top k_j\bigr)}, 1) η = min ( i , j max ( q i ⊤ k j ) t , 1 )</p>
-<p>where t t t is a pre-set threshold. This is a general technique that can be possibly applied to other stabilization use cases.</p>
-<p>Our experiments show that MuonClip effectively prevents logit explosions while maintaining downstream task performance. In practice, Kimi K2 was pre-trained on 15.5T tokens using MuonClip with zero training spike, demonstrating MuonClip as a robust solution for stable, large-scale LLM training.</p>
-<h3>Agentic Capabilities</h3>
-<p>The enhanced agentic capabilities of Kimi K2 originate from two important aspects — large-scale agentic data synthesis and general reinforcement learning.</p>
-<p>Large-Scale Agentic Data Synthesis for Tool Use Learning: To teach the model…</p>]]></content:encoded>
       <category>Kimi</category>
       <category>研究博客</category>
     </item>

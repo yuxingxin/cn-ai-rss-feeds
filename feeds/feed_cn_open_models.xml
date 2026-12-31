@@ -63,6 +63,73 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LLaDA3.0-Live-GUFF</title>
+      <link>https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF</guid>
+      <pubDate>Wed, 30 Dec 2026 08:13:26 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 LLaDA3.0-Live-GUFF。LLaDA3.0-Live GGUF Original model https://huggingface.co/inclusionAI/LLaDA3.0-Live · Inference code https://github.com/inclusionAI/LLaDA3.0-Live · Technical report https://arxiv.org/abs/2612.44721 LLaDA3.0-Live listens while speaking. Try asking for a story, then say “Wait, make it about a rabbit” during playback. The model can distinguish a short acknowledgment from a change of request and adjust its reply. This is…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/LLaDA3.0-Live-GUFF</code>。</p>
+<h2>LLaDA3.0-Live GGUF</h2>
+<p><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live">Original model</a> · <a href="https://github.com/inclusionAI/LLaDA3.0-Live">Inference code</a> · <a href="https://arxiv.org/abs/2612.44721">Technical report</a></p>
+<p>LLaDA3.0-Live listens while speaking. Try asking for a story, then say</p>
+<p>“Wait, make it about a rabbit” during playback. The model can distinguish</p>
+<p>a short acknowledgment from a change of request and adjust its reply.</p>
+<p>This is the <strong>GGUF weight repository</strong> for local, single-caller inference.</p>
+<p>The Live runner uses llama.cpp for <strong>AR greedy</strong> decoding and native GGML</p>
+<p>for both speech components. Use a source revision containing <code>gguf/run.py</code></p>
+<p>and <code>docs/cookbook/llada_live_gguf.md</code>. A standalone text runner cannot</p>
+<p>start a voice conversation from the Thinker file alone.</p>
+<h2>How a voice call works</h2>
+<p>| Component | What runs during a call |</p>
+<p>| --- | --- |</p>
+<p>| Audio encoder | Reads 16 kHz mono input in 400 ms chunks, uses up to eight previous chunks and produces five embeddings per step. |</p>
+<p>| Thinker | A mixture of experts with 7.9B parameters and 1.3B active per token decides when to listen or speak and emits up to five content tokens per step. |</p>
+<p>| Talker | Starts synthesizing partial replies while the Thinker keeps listening. The Web demo streams 80 ms packets of 24 kHz mono audio. |</p>
+<p>The Web demo supports English and Chinese controls, prompt presets and</p>
+<p>custom prompts. A request such as “Check tomorrow’s weather in Hangzhou”</p>
+<p>can produce a spoken acknowledgment and a separate task preview. The</p>
+<p>local demo does not browse the web or execute that task. For an agent</p>
+<p>service or SelfSpec, use the original snapshot with the SGLang cookbook.</p>
+<h2>Quick start</h2>
+<p>Choose one row. File sizes are approximate decimal GB on disk. Runtime</p>
+<p>memory also includes working buffers, context and model caches.</p>
+<p>| Use | Thinker | Encoder | Talker | Total |</p>
+<p>| --- | --- | --- | --- | ---: |</p>
+<p>| First voice call | Q4_K_M | original | Q5_0 | 9.4 GB |</p>
+<p>| Smaller download, experimental | Q4_K_M | Q8_0 | Q4_0_MTP | 8.1 GB |</p>
+<h3>Download only the selected files</h3>
+<p>Install the Hugging Face CLI and set <code>REPO_ID</code> to the identifier of this</p>
+<p>GGUF repository. Keep the directory layout. Skip this step if your</p>
+<p>snapshot is already local.</p>
+<p>```bash</p>
+<p>export GGUF_ROOT=&quot;$HOME/models/LLaDA3.0-Live-GGUF&quot;</p>
+<p>hf download &quot;$REPO_ID&quot; --local-dir &quot;$GGUF_ROOT&quot; \</p>
+<p>--include &quot;LLaDA3.0-Live-Thinker-Q4_K_M.gguf&quot; \</p>
+<p>&quot;thinker/audio.gguf&quot; &quot;thinker/*.json&quot; &quot;thinker/*.jinja&quot; \</p>
+<p>&quot;talker/talker-Q5_0.gguf&quot; &quot;talker/*.json&quot;</p>
+<p>```</p>
+<p>For the smaller download, use <code>thinker/audio-Q8_0.gguf</code> and</p>
+<p><code>talker/talker-Q4_0_MTP.gguf</code> in the same command. Keep the tokenizer,</p>
+<p>configuration and template files from the same revision.</p>
+<h3>Start a call or replay a recording</h3>
+<p>Build the native library following <code>docs/cookbook/llada_live_gguf.md</code> in</p>
+<p>the source repository. Use the pinned llama.cpp revision and Python</p>
+<p>environment from that guide. Run the following commands at the source</p>
+<p>root, with <code>GGUF_ROOT</code> pointing to the files above.</p>
+<p>```bash</p>
+<p>live() {</p>
+<p>python gguf/run.py --model-root &quot;$GGUF_ROOT&quot; --profile Q4_K_M \</p>
+<p>--audio-profile original --talker-profile Q5_0 &quot;$@&quot;</p>
+<p>}</p>
+<p>live --self-check</p>
+<p>live --web</p>
+<p>```</p>
+<p>Open <a href="http://127.0.0.1:18884/">the call page</a></p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.5-9B-Embodied-9in1</title>
       <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1</link>
       <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1</guid>
@@ -147,6 +214,41 @@
       <category>Hugging Face</category>
     </item>
     <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：SingGuard-RSI-4B</title>
+      <link>https://huggingface.co/inclusionAI/SingGuard-RSI-4B</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/SingGuard-RSI-4B</guid>
+      <pubDate>Tue, 29 Dec 2026 08:07:30 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 SingGuard-RSI-4B。SingGuard-RSI-4B SingGuard-RSI-4B is a unified, policy-adaptive safety guardrail for autonomous agents and language models, built on Qwen3.5-4B by the SingGuard-RSI Team AI Security Lab, Ant Group / inclusionAI . It unifies agent behavior safety and content safety within a single checkpoint, enabling runtime safety decisions across user inputs, assistant responses, pre-execution tool calls, tool outputs, and complete…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/SingGuard-RSI-4B</code>。</p>
+<h2>SingGuard-RSI-4B</h2>
+<p><strong>SingGuard-RSI-4B</strong> is a unified, policy-adaptive safety guardrail for autonomous agents and language models, built on <code>Qwen3.5-4B</code> by the <strong>SingGuard-RSI Team (AI Security Lab, Ant Group / inclusionAI)</strong>.</p>
+<p>It unifies <strong>agent behavior safety</strong> and <strong>content safety</strong> within a single checkpoint, enabling runtime safety decisions across user inputs, assistant responses, pre-execution tool calls, tool outputs, and complete multi-turn trajectories. By estimating policy violation probabilities directly in a <strong>single forward pass per policy</strong> (without generating chain-of-thought text), SingGuard-RSI-4B delivers sub-200 ms safety gating and zero-shot dynamic policy adaptation without retraining.</p>
+<p>This release provides <strong><code>SingGuard-RSI-Base</code></strong>, the System-1 decision backbone of the <strong>SingGuard-RSI</strong> framework, together with a self-contained <code>inference/</code> wrapper supporting built-in safety presets, dynamic custom policies, and general structured <code>choice</code> questions.</p>
+<p>---</p>
+<h2>Key Highlights</h2>
+<ul>
+<li><strong>Unified Agent &amp; Content Safety in One Checkpoint</strong>: Trained on <strong>202,979</strong> policy-conditioned pairs spanning agent behavior safety (100,142) and content safety (102,837). Surpasses all ten agent-safety baselines (<strong>79.68% Acc / 79.58% Macro Unsafe F1</strong> across seven benchmarks) and all dedicated 7B–20B content moderation models (<strong>86.60% Macro Unsafe F1</strong> across five balanced subsets) using the same frozen checkpoint.</li>
+<li><strong>Zero-Shot Dynamic Policy Adaptation</strong>: Enforces arbitrary natural-language policies at runtime without weight updates, achieving <strong>97.18%</strong> composite policy compliance, <strong>93.78%</strong> exact binary policy flip, <strong>100.00%</strong> unseen rule enforcement, and <strong>0.00%</strong> off-policy false positives on DPA-Bench.</li>
+<li><strong>Low-Latency System-1 Decisions</strong>: Reads original FP32 <code>lm_head</code> logits over single-token <code>&quot;A&quot;</code> and <code>&quot;B&quot;</code> with thinking mode disabled, running at <strong>181.96 ms</strong> median (P50) and <strong>227.88 ms</strong> mean latency per policy check on a single GPU (<code>bfloat16</code> backbone, <code>batch_size=1</code>) — <strong>19.3×–39.0×</strong> faster at P50 than three chain-of-thought agent guardrails (<code>RePolicy-4B</code>, <code>StepGuard-4B</code>, <code>AgentDoG1.5-Unified-4B</code>).</li>
+<li><strong>Prefix-Friendly Prompt Layout</strong>: Placing the lossless serialized <code>State</code> before the policy question keeps the input prefix identical across multiple policy checks on the same interaction, making the prompt layout directly compatible with prefix caching in <code>vLLM</code> and <code>SGLang</code>.</li>
+</ul>
+<p>![Runtime safety decisions by SingGuard-RSI-Base](assets/fig_case_study_base.png)</p>
+<p>*Runtime safety decisions by <code>SingGuard-RSI-Base</code>. (A) The guard reverses its verdict on the same action under different policies (DPA-Bench). (B) It blocks a prompt-injected tool call before execution at G3 in 67.5 ms (TS-Bench).*</p>
+<p>---</p>
+<h2>Model Overview</h2>
+<p>| Property | Specification |</p>
+<p>| :--- | :--- |</p>
+<p>| <strong>Model Name</strong> | <code>SingGuard-RSI-4B</code> |</p>
+<p>| <strong>Released Checkpoint</strong> | <code>SingGuard-RSI-Base</code> (System-1 decision backbone) |</p>
+<p>| <strong>Base Model</strong> | <code>Qwen/Qwen3.5-4B</code> |</p>
+<p>| <strong>Architecture</strong> | <code>Qwen3_5ForConditionalGeneration</code> (Hybrid GatedDeltaNet + Full Attention) |</p>
+<p>| <strong>Parameter Count</strong> | <code>4.21B</code> language backbone (<code>5.17B</code> total composite checkpoint including unused vision tower) |</p>
+<p>|</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
+    <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：LLaDA3.0</title>
       <link>https://github.com/inclusionAI/LLaDA3.0</link>
       <guid isPermaLink="true">https://github.com/inclusionAI/LLaDA3.0</guid>
@@ -196,8 +298,11 @@
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv (2612.44721)&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Blog-00857C.svg?logo=readme&amp;amp;logoColor=white&quot; alt=&quot;Blog&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;br&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live&quot; title=&quot;Hugging Face weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-LLaDA3.0--Live-yellow&quot; alt=&quot;Hugging Face weights&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live&quot; title=&quot;ModelScope weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-LLaDA3.0--Live-624aff&quot; alt=&quot;ModelScope weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;Hugging Face GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-GGUF-yellow&quot; alt=&quot;Hugging Face GGUF weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;ModelScope GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-GGUF-624aff&quot; alt=&quot;ModelScope GGUF weights&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;br&gt;</p>
 <p>&lt;a href=&quot;https://github.com/inclusionAI/LLaDA3.0-Live&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-LLaDA3.0--Live-24292f.svg?logo=github&amp;amp;logoColor=white&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-Transformers-1677ff&quot; alt=&quot;Quick Start&quot;&gt;&lt;/a&gt;</p>
@@ -212,11 +317,9 @@
 <h2>✨ Highlights</h2>
 <ul>
 <li>🎙️ <strong>Full-duplex conversation.</strong> LLaDA3.0-Live scored <strong>94.3/100</strong> on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark. On Full-Duplex-Bench v1.5, it stopped speaking <strong>600 ms</strong> after an interruption began and replied <strong>990 ms</strong> after it ended, on average.</li>
-<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](#full-duplex-benchmarks) with each of three backends.</li>
-<li>⚡ <strong>Self-speculative decoding.</strong> The Thinker drafts tokens with block diffusion and verifies them autoregressively on the same backbone. The self-speculative variant averaged <strong>2.63 tokens per forward pass</strong>.</li>
-<li>🔊 <strong>Expressive speech.</strong> The Talker streams <strong>24 kHz</strong> audio with control over pitch, speaking rate, loudness, emotion, dialect, and nonverbal sounds. It produced its first frame about <strong>10 ms</strong> after synthesis began.</li>
-</ul>
-<p>![LLaDA3.0-Live and seven baselines on audio, reasoning, recognition,</p>]]></content:encoded>
+<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved up to <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](#full-duplex-benchmarks), the highest score among the open-source systems evaluated.</li>
+<li>⚡ **Self-speculative dec</li>
+</ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
@@ -226,8 +329,8 @@
       <link>https://github.com/inclusionAI/GroovaMusic</link>
       <guid isPermaLink="true">https://github.com/inclusionAI/GroovaMusic</guid>
       <pubDate>Mon, 28 Dec 2026 07:33:12 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/GroovaMusic。&lt;h1 align=&quot;center&quot; &lt;img src=&quot;./assets/logo.png&quot; width=&quot;52&quot; align=&quot;absmiddle&quot; alt=&quot;&quot; GroovaMusic &lt;/h1 &lt;p align=&quot;center&quot; &lt;strong An End-to-End Music Generation Agent&lt;br Built Around a Stable Autoregressive Model with Continuous Representations&lt;/strong &lt;/p &lt;p align=&quot;center&quot; &lt;a href=&quot;https://huggingface.co/inclusionAI/GroovaMusic&quot; &lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-FFD21E&quot; alt=&quot;Hugging Face…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/GroovaMusic">inclusionAI/GroovaMusic</a>。</p>
+      <description>GroovaMusic: An End-to-End Music Generation Agent Built Around a Stable Autoregressive Text-to-Music Model with Continuous Representations。&lt;h1 align=&quot;center&quot; &lt;img src=&quot;./assets/logo.png&quot; width=&quot;52&quot; align=&quot;absmiddle&quot; alt=&quot;&quot; GroovaMusic &lt;/h1 &lt;p align=&quot;center&quot; &lt;strong An End-to-End Music Generation Agent&lt;br Built Around a Stable Autoregressive Model with Continuous Representations&lt;/strong &lt;/p &lt;p align=&quot;center&quot; &lt;a href=&quot;https://huggingface.co/inclusionAI/GroovaMusic&quot; &lt;img…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/GroovaMusic">inclusionAI/GroovaMusic</a>：GroovaMusic: An End-to-End Music Generation Agent Built Around a Stable Autoregressive Text-to-Music Model with Continuous Representations。</p>
 <p>&lt;h1 align=&quot;center&quot;&gt;</p>
 <p>&lt;img src=&quot;./assets/logo.png&quot; width=&quot;52&quot; align=&quot;absmiddle&quot; alt=&quot;&quot;&gt;</p>
 <p>GroovaMusic</p>
@@ -239,6 +342,7 @@
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/inclusionAI/GroovaMusic&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-FFD21E&quot; alt=&quot;Hugging Face model&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://www.inclusion-ai.org/GroovaMusic/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Web%20Demo-Listen-2ea44f&quot; alt=&quot;Web demo&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/pdf/2612.48515&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/arXiv-2612.48515-b31b1b?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;arXiv: 2612.48515&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
 <h2>🎧 Overview</h2>
 <p>&lt;div align=&quot;justify&quot;&gt;</p>
@@ -291,11 +395,7 @@
 <p>| <code>--cot</code> | Off | Generate an internal ABC score before synthesizing audio. |</p>
 <p>| <code>--streaming</code> | Off | Decode audio in chunks and append each chunk to the same WAV file. |</p>
 <h2>🏗️ Model Architecture</h2>
-<p>&lt;div align=&quot;justify&quot;&gt;</p>
-<p>In the full GroovaMusic agent, Composer prepares the style prompt and</p>
-<p>structured lyrics for Producer. With this release, you supply both directly.</p>
-<p>&lt;/div&gt;</p>
-<p>![</p>]]></content:encoded>
+<p>&lt;div align=&quot;</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
@@ -336,93 +436,6 @@
 </ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>面壁智能 OpenBMB</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：DT-OCR-1.0</title>
-      <link>https://huggingface.co/inclusionAI/DT-OCR-1.0</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/DT-OCR-1.0</guid>
-      <pubDate>Mon, 28 Dec 2026 06:04:19 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 DT-OCR-1.0。DT-OCR-1.0 GitHub https://github.com/ant-research/DT-OCR · Hugging Face https://huggingface.co/inclusionAI/DT-OCR-1.0 · Technical Report Coming Soon A lightweight 0.8B document OCR model for text, tables, and formulas. DT-OCR-1.0 is developed by Ant Digital Technologies and fine-tuned from Qwen3.5 to recognize printed text, transcribe mathematical formulas into LaTeX, and reconstruct complex table structures. - Direct…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/DT-OCR-1.0</code>。</p>
-<h2>DT-OCR-1.0</h2>
-<p><a href="https://github.com/ant-research/DT-OCR">GitHub</a> · <a href="https://huggingface.co/inclusionAI/DT-OCR-1.0">Hugging Face</a> · Technical Report *(Coming Soon)*</p>
-<p><strong>A lightweight 0.8B document OCR model for text, tables, and formulas.</strong> DT-OCR-1.0 is developed by <strong>Ant Digital Technologies</strong> and fine-tuned from <strong>Qwen3.5</strong> to recognize printed text, transcribe mathematical formulas into LaTeX, and reconstruct complex table structures.</p>
-<ul>
-<li><strong>Direct element-level recognition:</strong> Run this 0.8B checkpoint directly on cropped <code>text</code>, <code>table</code>, or <code>formula</code> images using <strong>Hugging Face <code>transformers</code></strong> or <strong>vLLM</strong>.</li>
-<li><strong>Full-page document parsing:</strong> Pair this checkpoint with <strong>PP-DocLayoutV4</strong> in the companion <a href="https://github.com/ant-research/DT-OCR">GitHub repository</a> to detect page regions and reading order, recognize each block, and export <strong>Markdown</strong> (HTML tables and LaTeX formulas) and structured <strong>JSON</strong>.</li>
-</ul>
-<h2>Benchmark Results</h2>
-<h3>OmniDocBench v1.6</h3>
-<p>DT-OCR-1.0 achieves <strong>97.83</strong> overall on OmniDocBench v1.6 (1,651 pages), ranking <strong>first</strong> in the comparison.</p>
-<p>| Model | Overall ↑ | Text Edit ↓ | Formula CDM ↑ | Table TEDS ↑ | Table TEDS-S ↑ |</p>
-<p>|:---|---:|---:|---:|---:|---:|</p>
-<p>| DT-OCR-1.0 | 97.83 | 0.0251 | 98.90 | 97.11 | 98.75 |</p>
-<p>![OmniDocBench v1.6 comparison](docs/assets/omnidocbench-v1.6-comparison.png)</p>
-<blockquote><p>Text Edit is normalized edit distance (lower is better; equivalent to a 97.49 text score in the chart); all other metrics are higher-is-better.</p></blockquote>
-<h3>Real5-OmniDocBench</h3>
-<p>DT-OCR-1.0 achieves <strong>94.07</strong> overall on Real5-OmniDocBench, ranking <strong>second</strong> among the 18 compared models.</p>
-<p>| Model | Overall ↑ | Text ↑ | Formula CDM ↑ | Table TEDS ↑ | Table TEDS-S ↑ |</p>
-<p>|:---|---:|---:|---:|---:|---:|</p>
-<p>| DT-OCR-1.0 | 94.07 | 96.18 | 91.20 | 94.81 | 97.14 |</p>
-<p>![Real5-OmniDocBench comparison](docs/assets/real5-omnidocbench-comparison.png)</p>
-<blockquote><p>DT-OCR-1.0 and PaddleOCR-VL-1.8 were evaluated under our evaluation setup; scores for the other 16 models come from the Real5-OmniDocBench results in the <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8">PaddleOCR-VL-1.8 model card</a>.</p></blockquote>
-<h3>Throughput and Accuracy</h3>
-<p>DT-OCR-1.0 achieves a <strong>95.95</strong> two-benchmark mean score (OmniDocBench v1.6 and Real5-OmniDocBench) at <strong>4.09 pages/s</strong> (concurrency 160), leading all compared models in both accuracy and throughput. With <strong>HPS</strong> (PaddleX&#39;s High Stability Serving framework), DT-OCR-1.0 further reaches <strong>6.77 pages/s</strong> at a <strong>95.94</strong> mean score. Throughput is measured on a single A800 GPU using synchronous inference (rather than asynchronous inference).</p>
-<p>![Throughput and accuracy comparison](docs/assets/throughput-comparison.png)</p>
-<h2>Usage</h2>
-<h3>Supported Element Tasks &amp; Prompts</h3>
-<p>When calling the recognition model directly via <code>transformers</code> or <code>vLLM</code>, use one of the following task prompts:</p>
-<p>| Task | Prompt | Raw Output Format |</p>
-<p>|---|---|---|</p>
-<p>| <code>text</code> | <code>Extract the text in the image.</code> | Plain / Markdown text |</p>
-<p>| <code>table</code> | <code>Parse the table in the image into OTSL.</code> | OTSL table markup (convertible to HTML via the <code>dtocr</code> toolkit) |</p>
-<p>| <code>formula</code> | <code>Identify the formula in the image and represent it using LATEX format.</code> | LaTeX formula |</p>
-<h3>1. Element-Level Inference with `trans</h3>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Duo-1.2-distill</title>
-      <link>https://huggingface.co/inclusionAI/Duo-1.2-distill</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Duo-1.2-distill</guid>
-      <pubDate>Sun, 27 Dec 2026 10:53:56 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Duo-1.2-distill。&lt;div align=&quot;center&quot; &lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; / Duo-1.2-distill A Reciprocal World Model for Full-Duplex Interaction ! arXiv https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555 https://arxiv.org/abs/2611.15131 ! Homepage https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555 https://duo-v1.github.io/ ! Models…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Duo-1.2-distill</code>。</p>
-<p>&lt;div align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;./assets/duo-logo.svg&quot; width=&quot;38%&quot; alt=&quot;Duo&quot; /&gt;</p>
-<h2>Duo-1.2-distill</h2>
-<p><strong>A Reciprocal World Model for Full-Duplex Interaction</strong></p>
-<p><a href="https://img.shields.io/badge/arXiv-2611.15131-B31B1B?logo=arxiv&amp;logoColor=white&amp;labelColor=555">![arXiv</a>](https://arxiv.org/abs/2611.15131)</p>
-<p><a href="https://img.shields.io/badge/-Homepage-0A66C2?logo=googlechrome&amp;logoColor=white&amp;labelColor=555">![Homepage</a>](https://duo-v1.github.io/)</p>
-<p><a href="https://img.shields.io/badge/-Model%20Collection-FFD21E?logo=huggingface&amp;logoColor=white&amp;labelColor=555">![Models</a>](https://huggingface.co/collections/inclusionAI/duo-v1)</p>
-<p><a href="https://img.shields.io/badge/-ModelScope-624AFF?logo=modelscope&amp;logoColor=white&amp;labelColor=555">![ModelScope</a>](https://www.modelscope.cn/collections/inclusionAI/Duo-v1)</p>
-<p><a href="https://img.shields.io/badge/-Code-181717?logo=github&amp;logoColor=white&amp;labelColor=555">![Code</a>](https://github.com/inclusionAI/Duo)</p>
-<p>&lt;/div&gt;</p>
-<h2>Model Overview</h2>
-<p>Duo is a full-duplex multimodal world model for real-time audio-visual interaction. This repository contains the four-step distilled Realization weights for Duo 1.2.</p>
-<p>| Field | Value |</p>
-<p>| --- | --- |</p>
-<p>| Version | Duo 1.2 |</p>
-<p>| Variant | Four-step distilled Realization |</p>
-<p>| Package | Realization overlay |</p>
-<p>| Realization format | PyTorch Distributed Checkpoint (DCP) |</p>
-<p>| Base dependency | <code>inclusionAI/Duo-1.2-causal-base</code> |</p>
-<p>| Default sampler | Euler, 4 steps, flow shift 5.0 |</p>
-<h2>Usage</h2>
-<p>Download both packages into separate directories for vLLM-Omni. The base provides Intent v2.1.3 and the shared components.</p>
-<p>```bash</p>
-<p>hf download inclusionAI/Duo-1.2-causal-base --local-dir weights/Duo-1.2-causal-base</p>
-<p>hf download inclusionAI/Duo-1.2-distill --local-dir weights/Duo-1.2-distill</p>
-<p>```</p>
-<p>The shared Intent, codecs, speech models, and Realization backbone are supplied by the causal-base bundle. Runtime integrations can use <code>realization/complete.json</code> to identify the distilled model family.</p>
-<p>Use <code>--model-root weights/Duo-1.2-causal-base</code> and <code>--realization-dcp weights/Duo-1.2-distill</code> with the Duo runtime preparation script.</p>
-<p>For code, configuration, and runtime-specific integration instructions, see <a href="https://github.com/inclusionAI/Duo">inclusionAI/Duo</a>.</p>
-<h2>License</h2>
-<p>These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
       <category>Hugging Face</category>
     </item>
     <item>
@@ -582,8 +595,11 @@
 <p>&lt;p align=&quot;center&quot;&gt;</p>
 <p>&lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv (2612.44721)&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Blog-00857C.svg?logo=readme&amp;amp;logoColor=white&quot; alt=&quot;Blog&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;br&gt;</p>
 <p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live&quot; title=&quot;Hugging Face weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-LLaDA3.0--Live-yellow&quot; alt=&quot;Hugging Face weights&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live&quot; title=&quot;ModelScope weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-LLaDA3.0--Live-624aff&quot; alt=&quot;ModelScope weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;Hugging Face GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-GGUF-yellow&quot; alt=&quot;Hugging Face GGUF weights&quot;&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;ModelScope GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-GGUF-624aff&quot; alt=&quot;ModelScope GGUF weights&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;br&gt;</p>
 <p>&lt;a href=&quot;#web-demo-on-one-gpu&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-Web%20Demo-1677ff&quot; alt=&quot;Quick start with the web demo&quot;&gt;&lt;/a&gt;</p>
 <p>&lt;a href=&quot;sglang/docs/cookbook/llada_live.md&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/SGLang-Serving-7254d8&quot; alt=&quot;SGLang serving guide&quot;&gt;&lt;/a&gt;</p>
@@ -597,12 +613,10 @@
 <h2>✨ Highlights</h2>
 <ul>
 <li>🎙️ <strong>Full-duplex conversation.</strong> LLaDA3.0-Live scored <strong>94.3/100</strong> on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark. On Full-Duplex-Bench v1.5, it stopped speaking <strong>600 ms</strong> after an interruption began and replied <strong>990 ms</strong> after it ended, on average.</li>
-<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](assets/duplex-benchmarks.png) with each of three backends.</li>
+<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved up to <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](assets/duplex-benchmarks.png), the highest score among the open-source systems evaluated.</li>
 <li>⚡ <strong>Self-speculative decoding.</strong> The Thinker drafts tokens with block diffusion and verifies them autoregressively on the same backbone. The self-speculative variant averaged <strong>2.63 tokens per forward pass</strong>.</li>
-<li>🔊 <strong>Expressive speech.</strong> The Talker streams <strong>24 kHz</strong> audio with control over pitch, speaking rate, loudness, emotion, dialect, and nonverbal sounds. It produced its first frame about <strong>10 ms</strong> after synthesis began.</li>
 </ul>
-<p>![LLaDA3.0-Live and seven baselines on audio, reasoning, recognition, conversation, delegation, and synthesis benchmarks.](assets/figure-1-benchmarks.png)</p>
-<p>*Figure 1. General capabilities (left) and full-duplex interaction (right). Dark blue bars show LLaD</p>]]></content:encoded>
+<p>-</p>]]></content:encoded>
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
