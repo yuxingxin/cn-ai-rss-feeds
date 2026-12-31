@@ -418,7 +418,7 @@
 <p>&lt;strong&gt;API Guide&lt;/strong&gt; &amp;nbsp; &lt;a href=&quot;https://platform.modelbest.ai/console/docs/api/o5_5&quot;&gt;Global&lt;/a&gt; / &lt;a href=&quot;https://platform.modelbest.cn/console/docs/api/o5_5&quot;&gt;CN&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;#quick-start&quot;&gt;Quick Start&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;#examples&quot;&gt;Examples&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;#model-weights&quot;&gt;Model Weights&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;#evaluation&quot;&gt;Evaluation&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://github.com/OpenBMB/MiniCPM-o&quot;&gt;GitHub&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://openbmb-dev.modelbest.co/en/model/minicpm-o-5-5&quot;&gt;Blog&lt;/a&gt; &amp;ensp;|&amp;ensp; &lt;a href=&quot;https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/main/README_zh.md&quot;&gt;中文&lt;/a&gt;</p>
+<p>&lt;a href=&quot;#quick-start&quot;&gt;Quick Start&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;#examples&quot;&gt;Examples&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;#model-weights&quot;&gt;Model Weights&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;#evaluation&quot;&gt;Evaluation&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://github.com/OpenBMB/MiniCPM-o&quot;&gt;GitHub&lt;/a&gt; &amp;nbsp;·&amp;nbsp; &lt;a href=&quot;https://openbmb.cn/en/model/minicpm-o-5-5&quot;&gt;Blog&lt;/a&gt; &amp;ensp;|&amp;ensp; &lt;a href=&quot;https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/main/README_zh.md&quot;&gt;中文&lt;/a&gt;</p>
 <p>&lt;/p&gt;</p>
 <p>MiniCPM-o 5.5 is the world&#39;s first <strong>native full-duplex omni-modal agent model</strong>. Built on a <strong>35B-A3B MoE</strong> architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions.</p>
 <h2>Highlights</h2>
@@ -432,11 +432,48 @@
 <li><strong>🧩 Customizable full-duplex interaction:</strong> <strong><a href="https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/DuFlex_en.md">DuFlex</a></strong> is a native full-duplex interaction paradigm that makes the model&#39;s real-time perception, turn-taking, and action policies directly steerable through lightweight harness design. By configuring multimodal context streams, behavioral prompts, and tool schemas without external state-machine scaffolding, developers can specify what the model monitors, when it speaks proactively or acts silently, and whether outputs render as speech or structured UI.</li>
 </ul>
 <ul>
-<li><strong>🖥️ Parallel foreground–background agent execution:</strong> **[CPM-o Desktop](https://github.com/Ope</li>
+<li><strong>🖥️ Parallel foreground–background agent execution:</strong> **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Des</li>
 </ul>]]></content:encoded>
       <category>国内开源模型</category>
       <category>面壁智能 OpenBMB</category>
       <category>Hugging Face</category>
+    </item>
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源项目：Realtime-Venus-Omni-1.5</title>
+      <link>https://github.com/inclusionAI/Realtime-Venus-Omni-1.5</link>
+      <guid isPermaLink="true">https://github.com/inclusionAI/Realtime-Venus-Omni-1.5</guid>
+      <pubDate>Thu, 24 Dec 2026 06:07:31 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/Realtime-Venus-Omni-1.5。&lt;div align=&quot;center&quot; &lt;img src=&quot;demos/web/images/venus-logo-white.gif&quot; width=&quot;92&quot; alt=&quot;Realtime-Venus-Omni-1.5&quot; / Realtime-Venus-Omni-1.5 Faster responses · Stronger streaming understanding · Native tool use in full-duplex conversations Venus Team, Ant Group · Tsinghua University &lt;p align=&quot;center&quot; &lt;strong English&lt;/strong | &lt;a href=&quot;README_ZH.md&quot; 简体中文&lt;/a &lt;/p &lt;p align=&quot;center&quot; &lt;a href=&quot;https://realtime-venus.github.…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/Realtime-Venus-Omni-1.5">inclusionAI/Realtime-Venus-Omni-1.5</a>。</p>
+<p>&lt;div align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;demos/web/images/venus-logo-white.gif&quot; width=&quot;92&quot; alt=&quot;Realtime-Venus-Omni-1.5&quot; /&gt;</p>
+<h2>Realtime-Venus-Omni-1.5</h2>
+<p><strong>Faster responses · Stronger streaming understanding · Native tool use in full-duplex conversations</strong></p>
+<p>Venus Team, Ant Group · Tsinghua University</p>
+<p>&lt;p align=&quot;center&quot;&gt;&lt;strong&gt;English&lt;/strong&gt; | &lt;a href=&quot;README_ZH.md&quot;&gt;简体中文&lt;/a&gt;&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;https://realtime-venus.github.io/&quot;&gt;&lt;img src=&quot;assets/badges/project-page.svg&quot; height=&quot;18&quot; alt=&quot;Project Page&quot; /&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/Realtime-Venus-Omni-1.5&quot;&gt;&lt;img src=&quot;assets/badges/hugging-face.svg&quot; height=&quot;18&quot; alt=&quot;Realtime-Venus-Omni-1.5 on Hugging Face&quot; /&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://www.modelscope.cn/models/inclusionAI/Realtime-Venus-Omni-1.5&quot;&gt;&lt;img src=&quot;assets/badges/modelscope.svg&quot; height=&quot;18&quot; alt=&quot;Realtime-Venus-Omni-1.5 on ModelScope&quot; /&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;https://arxiv.org/pdf/2612.45903&quot;&gt;&lt;img src=&quot;assets/badges/arxiv.svg&quot; height=&quot;18&quot; alt=&quot;Technical report on arXiv, 2612.45903&quot; /&gt;&lt;/a&gt;</p>
+<p>&lt;a href=&quot;LICENSE&quot; title=&quot;Code license: Apache 2.0&quot;&gt;&lt;img src=&quot;assets/badges/license.svg&quot; height=&quot;18&quot; alt=&quot;Code license: Apache 2.0&quot; /&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>[Highlights](#highlights) · [Quick start](#quick-start) · [Results](#results) · [Evaluation](#evaluation) · [Code Map](#code-map) · [Citation](#citation)</p>
+<p>&lt;/div&gt;</p>
+<p>Realtime-Venus-Omni-1.5 is an upgraded version of Realtime-Venus-Omni (V1) for full-duplex voice and video conversations. Both models have <strong>9B</strong> parameters.</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;a href=&quot;assets/turn-taking.png&quot;&gt;&lt;img src=&quot;assets/turn-taking.png&quot; width=&quot;100%&quot; alt=&quot;Turn-taking with 1 s chunks in V1 and 500 ms chunks in V1.5&quot; /&gt;&lt;/a&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>With <strong>500 ms chunks</strong>, Realtime-Venus-Omni-1.5 makes two turn-taking decisions per second, enabling faster interruption handling and earlier responses.</p>
+<p>1. <strong>Faster interruption handling.</strong> When the user interrupts at 6.0 s, the assistant can stop speaking at <strong>6.5 s instead of 7.0 s</strong>.</p>
+<p>2. <strong>Earlier responses.</strong> When the user finishes speaking at 7.2 s, the Thinker’s chunk buffering time drops from 800 ms to <strong>300 ms</strong>, allowing it to decide to reply at <strong>7.5 s instead of 8.0 s</strong>.</p>
+<h2>Highlights</h2>
+<p>⚡ <strong>Faster responses.</strong> We reduced the streaming chunk size from 1 s to 500 ms. Mean model-side turn-taking latency fell <strong>56.1%</strong>, from 1.87 s (V1) to <strong>0.82 s</strong> (V1.5). On <a href="https://arxiv.org/pdf/2612.45903#page=20">Full-Duplex-Bench v1</a>, Realtime-Venus-Omni-1.5 ranks among the most responsive full-duplex omni-modal models. In video calls on mobile phones, end-to-end response latency averaged 1.824 s for Realtime-Venus-Omni-1.5 and 1.802 s for Doubao.</p>
+<p>👀 <strong>Stronger streaming understanding.</strong> With standard context, Realtime-Venus-Omni-1.5 ranked first among the 9B open-source models evaluated on <strong>7 of 8</strong> <a href="https://arxiv.org/pdf/2612.45903#page=22">video understanding benchmarks</a>. It outperformed Sage-Interaction and GPT-Realtime-2 on all five <a href="https://arxiv.org/pdf/2612.45903#page=23">online video interaction benchmarks</a> and ranked first among 9B open-source models on <strong>4 of 5</strong>.</p>
+<p>🛠️ <strong>Native tool use in full-duplex conversations.</strong> Realtime-Venus-Omni-1.5 can call [tools you register](harness/README.md#reg</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>GitHub</category>
     </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：cyber-jev-bench</title>
@@ -580,46 +617,6 @@
       <category>国内开源模型</category>
       <category>书生 InternLM</category>
       <category>Hugging Face</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源项目：LLaDA3.0-Live</title>
-      <link>https://github.com/inclusionAI/LLaDA3.0-Live</link>
-      <guid isPermaLink="true">https://github.com/inclusionAI/LLaDA3.0-Live</guid>
-      <pubDate>Wed, 23 Dec 2026 07:10:29 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 新建开源仓库 inclusionAI/LLaDA3.0-Live。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot; &lt;/p &lt;h1 align=&quot;center&quot; LLaDA3.0-Live&lt;br Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot; &lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv 2612.44721 &quot; &lt;/a…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 GitHub 发布了开源项目 <a href="https://github.com/inclusionAI/LLaDA3.0-Live">inclusionAI/LLaDA3.0-Live</a>。</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot;&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;LLaDA3.0-Live&lt;br&gt;Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv (2612.44721)&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Blog-00857C.svg?logo=readme&amp;amp;logoColor=white&quot; alt=&quot;Blog&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live&quot; title=&quot;Hugging Face weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-LLaDA3.0--Live-yellow&quot; alt=&quot;Hugging Face weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live&quot; title=&quot;ModelScope weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-LLaDA3.0--Live-624aff&quot; alt=&quot;ModelScope weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;Hugging Face GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-GGUF-yellow&quot; alt=&quot;Hugging Face GGUF weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;ModelScope GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-GGUF-624aff&quot; alt=&quot;ModelScope GGUF weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;a href=&quot;#web-demo-on-one-gpu&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-Web%20Demo-1677ff&quot; alt=&quot;Quick start with the web demo&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;sglang/docs/cookbook/llada_live.md&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/SGLang-Serving-7254d8&quot; alt=&quot;SGLang serving guide&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;#bibtex&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Cite-BibTeX-b5212f&quot; alt=&quot;BibTeX&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;strong&gt;Inclusion AI&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;AntAfu&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;Venus Team&lt;/strong&gt;&lt;br&gt;</p>
-<p>Ant Group</p>
-<p>&lt;/p&gt;</p>
-<p><strong>LLaDA3.0-Live</strong> is an open-source, full-duplex speech-to-speech model for Chinese and English. It listens while it speaks, so it can keep talking through a brief “mm-hmm” or pause when you interrupt. If an agent is searching in the background, you can say “Actually, check Friday instead” to update the request by voice.</p>
-<h2>✨ Highlights</h2>
-<ul>
-<li>🎙️ <strong>Full-duplex conversation.</strong> LLaDA3.0-Live scored <strong>94.3/100</strong> on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark. On Full-Duplex-Bench v1.5, it stopped speaking <strong>600 ms</strong> after an interruption began and replied <strong>990 ms</strong> after it ended, on average.</li>
-<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved up to <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](assets/duplex-benchmarks.png), the highest score among the open-source systems evaluated.</li>
-<li>⚡ <strong>Self-speculative decoding.</strong> The Thinker drafts tokens with block diffusion and verifies them autoregressively on the same backbone. The self-speculative variant averaged <strong>2.63 tokens per forward pass</strong>.</li>
-</ul>
-<p>-</p>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>GitHub</category>
     </item>
     <item>
       <title>[美团 LongCat] 开源模型发布：WBench-Long-weights</title>
