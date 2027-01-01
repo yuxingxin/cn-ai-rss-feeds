@@ -5,8 +5,52 @@
     <link>https://github.com/yuxingxin/cn-ai-rss-feeds</link>
     <description>聚合小米 MiMo、美团 LongCat、蚂蚁百灵 InclusionAI、书生 InternLM、面壁 OpenBMB、智源 BAAI、腾讯混元、阶跃星辰 StepFun 官方 GitHub 与 Hugging Face 首发动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:16:34 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 14:14:13 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yuxingxin/cn-ai-rss-feeds/main/feeds/feed_cn_open_models.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：Uni-Merge-Qwen3.8-27B-General-10in1</title>
+      <link>https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1</link>
+      <guid isPermaLink="true">https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1</guid>
+      <pubDate>Thu, 31 Dec 2026 14:14:13 GMT</pubDate>
+      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 Uni-Merge-Qwen3.8-27B-General-10in1。Uni-Merge-Qwen3.8-27B-General-10in1 🌐 Project Page https://www.inclusion-ai.org/Uni-merge/ · 🧰 GitHub Toolkit https://github.com/inclusionAI/Uni-merge · 📄 Paper arXiv:2612.38977 https://arxiv.org/abs/2612.38977 · PDF https://arxiv.org/pdf/2612.38977 · 🤗 Collection https://huggingface.co/collections/inclusionAI/uni-merge · Base: Qwen3.8-27B https://huggingface.co/Qwen/Qwen3.8-27B · ✉️ Contact…</description>
+      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1</code>。</p>
+<h2>Uni-Merge-Qwen3.8-27B-General-10in1</h2>
+<p><a href="https://www.inclusion-ai.org/Uni-merge/">🌐 Project Page</a> · <a href="https://github.com/inclusionAI/Uni-merge">🧰 GitHub Toolkit</a> · <a href="https://arxiv.org/abs/2612.38977">📄 Paper (arXiv:2612.38977)</a> · <a href="https://arxiv.org/pdf/2612.38977">PDF</a> · <a href="https://huggingface.co/collections/inclusionAI/uni-merge">🤗 Collection</a> · <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Base: Qwen3.8-27B</a> · [✉️ Contact](mailto:yelan.lj@antgroup.com,yanhong.sjtu@gmail.com)</p>
+<p><strong>Standing on the shoulders of giants</strong>, <strong>Uni-Merge-Qwen3.8-27B-General-10in1</strong> fuses <strong>10 open-source Full-BF16 specialists (5 LLM + 5 MLLM)</strong> built on <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen/Qwen3.8-27B</a> into a single <code>bfloat16</code> checkpoint via <strong>TR-CalibFlow (Base-Anchored Trust-Region CalibFlow)</strong> — zero retraining, zero inference overhead. Across 24 unified benchmarks, it improves <strong>23 / 24 benchmarks</strong> and lifts overall average accuracy from <code>66.25 → 71.06</code> (<strong>+4.81</strong>) with <strong>105.15%</strong> general benchmark retention. Headline gains over Base: <strong>GPQA-Diamond</strong> <code>48.0 → 72.2</code> (<strong>+24.2</strong>), <strong>AIME-2026</strong> <code>67.5 → 84.2</code> (<strong>+16.7</strong>), <strong>LiveCodeBench</strong> <code>38.9 → 53.1</code> (<strong>+14.2</strong>), <strong>Terminal-Bench-2.1</strong> <code>0.0 → 9.5</code> (<strong>+9.5</strong>), <strong>HallusionBench</strong> <code>70.6 → 78.1</code> (<strong>+7.5</strong>), <strong>EmbSpatial</strong> <code>72.7 → 79.3</code> (<strong>+6.6</strong>), <strong>MMStar</strong> <code>67.1 → 73.1</code> (<strong>+6.0</strong>), <strong>MMMU</strong> <code>66.8 → 71.0</code> (<strong>+4.2</strong>), <strong>olmOCR-Bench</strong> <code>43.8 → 47.9</code> (<strong>+4.1</strong>), <strong>MMLU-Pro</strong> <code>78.1 → 81.9</code> (<strong>+3.8</strong>), <strong>BFCL-v3 Multi-Turn</strong> <code>35.0 → 38.5</code> (<strong>+3.5</strong>), and <strong>IFEval</strong> <code>85.2 → 87.8</code> (<strong>+2.6</strong>).</p>
+<h2>Highlights (Gains vs Base)</h2>
+<h3>General Benchmarks (General-7)</h3>
+<p>| Benchmark | Base | UniMerge | Δ vs Base |</p>
+<p>| :--- | ---: | ---: | ---: |</p>
+<p>| HallusionBench | 70.6 | <strong>78.1</strong> | <strong>+7.5</strong> |</p>
+<p>| MMStar | 67.1 | <strong>73.1</strong> | <strong>+6.0</strong> |</p>
+<p>| MMMU | 66.8 | <strong>71.0</strong> | <strong>+4.2</strong> |</p>
+<p>| MMLU-Pro | 78.1 | <strong>81.9</strong> | <strong>+3.8</strong> |</p>
+<p>| IFEval | 85.2 | <strong>87.8</strong> | <strong>+2.6</strong> |</p>
+<p>| C-Eval | 86.3 | <strong>88.7</strong> | <strong>+2.4</strong> |</p>
+<p>| MMBench-EN | 90.0 | <strong>91.5</strong> | <strong>+1.5</strong> |</p>
+<p>| <strong>General Improved Avg (7 benchmarks)</strong> | <strong>77.73</strong> | <strong>81.73</strong> | <strong>+4.00</strong> |</p>
+<h3>Specialist Benchmarks</h3>
+<p>| Specialist Category | Benchmark | Base | UniMerge | Δ vs Base |</p>
+<p>| :--- | :--- | ---: | ---: | ---: |</p>
+<p>| <strong>Math &amp; Reasoning</strong> | GPQA-Diamond | 48.0 | <strong>72.2</strong> | <strong>+24.2</strong> |</p>
+<p>| <strong>Math &amp; Reasoning</strong> | AIME-2026 | 67.5 | <strong>84.2</strong> | <strong>+16.7</strong> |</p>
+<p>| <strong>Math &amp; Reasoning</strong> | MATH-500 | 83.0 | <strong>85.4</strong> | <strong>+2.4</strong> |</p>
+<p>| <strong>Coding</strong> | LiveCodeBench | 38.9 | <strong>53.1</strong> | <strong>+14.2</strong> |</p>
+<p>| <strong>Coding</strong> | HumanEval+ | 89.6 | <strong>90.2</strong> | <strong>+0.6</strong> |</p>
+<p>| <strong>Agent &amp; CLI</strong> | Terminal-Bench-2.1 (CLI) | 0.0 | <strong>9.5</strong> | <strong>+9.5</strong> |</p>
+<p>| <strong>Agent &amp; Tool Use</strong> | BFCL-v3 Multi-Turn *(800 eps)* | 35.0 | <strong>38.5</strong> | <strong>+3.5</strong> |</p>
+<p>| <strong>Spatial &amp; Vision</strong> | EmbSpatial | 72.7 | <strong>79.3</strong> | <strong>+6.6</strong> |</p>
+<p>| <strong>Document &amp; OCR</strong> | olmOCR-Bench | 43.8 | <strong>47.9</strong> | <strong>+4.1</strong> |</p>
+<p>| <strong>Document &amp; OCR</strong> | DocVQA | 94.1 | <strong>95.0</strong> | <strong>+0.9</strong> |</p>
+<p>| <strong>Structured Decision</strong> | Jev-Decisions (off) | 62.8 | <strong>64.4</strong> | <strong>+1.6</strong> |</p>
+<p>| <strong>Structured Decision</strong> | Jev-Decisions (low) | 67.6 | <strong>68.8</strong> | <strong>+1.2</strong> |</p>
+<p>| <strong>Writing</strong> | StyleTune-100 | 97.2 | <strong>98.2</strong> | <strong>+1.0</strong> |</p>
+<p>| <strong>GUI Grounding</strong> | ScreenSpot-Pro | 59.0 | <strong>59.7</strong> | <strong>+0.7</strong> |</p>
+<p>| <strong>GUI Grounding</strong> | ScreenSpot-v2 | 96.1 | **9</p>]]></content:encoded>
+      <category>国内开源模型</category>
+      <category>蚂蚁百灵 InclusionAI</category>
+      <category>Hugging Face</category>
+    </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LLaDA3.0-Air-Preview</title>
       <link>https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview</link>
@@ -283,46 +327,6 @@
       <category>国内开源模型</category>
       <category>蚂蚁百灵 InclusionAI</category>
       <category>GitHub</category>
-    </item>
-    <item>
-      <title>[蚂蚁百灵 InclusionAI] 开源模型发布：LLaDA3.0-Live</title>
-      <link>https://huggingface.co/inclusionAI/LLaDA3.0-Live</link>
-      <guid isPermaLink="true">https://huggingface.co/inclusionAI/LLaDA3.0-Live</guid>
-      <pubDate>Mon, 28 Dec 2026 14:18:33 GMT</pubDate>
-      <description>蚂蚁百灵 InclusionAI 在 Hugging Face 开源发布 LLaDA3.0-Live。&lt;p align=&quot;center&quot; &lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot; &lt;/p &lt;h1 align=&quot;center&quot; LLaDA3.0-Live&lt;br Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1 &lt;p align=&quot;center&quot; &lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot; &lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv 2612.44721 &quot; &lt;/a…</description>
-      <content:encoded><![CDATA[<p><strong>蚂蚁百灵 InclusionAI</strong> 在 Hugging Face 发布了开源模型 <code>inclusionAI/LLaDA3.0-Live</code>。</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;img src=&quot;assets/teams.png&quot; width=&quot;440&quot; alt=&quot;Ant Group, Inclusion AI, LLaDA and Venus&quot;&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;h1 align=&quot;center&quot;&gt;LLaDA3.0-Live&lt;br&gt;Listening, Speaking, and Delegating in Real-Time Full Duplex&lt;/h1&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;a href=&quot;https://arxiv.org/abs/2612.44721&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Technical%20Report-2612.44721-b5212f.svg?logo=arxiv&amp;amp;logoColor=white&quot; alt=&quot;Technical Report on arXiv (2612.44721)&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Blog-00857C.svg?logo=readme&amp;amp;logoColor=white&quot; alt=&quot;Blog&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live&quot; title=&quot;Hugging Face weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-LLaDA3.0--Live-yellow&quot; alt=&quot;Hugging Face weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live&quot; title=&quot;ModelScope weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-LLaDA3.0--Live-624aff&quot; alt=&quot;ModelScope weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;Hugging Face GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoint-GGUF-yellow&quot; alt=&quot;Hugging Face GGUF weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://modelscope.cn/models/inclusionAI/LLaDA3.0-Live-GUFF&quot; title=&quot;ModelScope GGUF weights&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/%F0%9F%A4%96%20Checkpoint-GGUF-624aff&quot; alt=&quot;ModelScope GGUF weights&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;a href=&quot;https://github.com/inclusionAI/LLaDA3.0-Live&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/GitHub-LLaDA3.0--Live-24292f.svg?logo=github&amp;amp;logoColor=white&quot; alt=&quot;GitHub&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;#quick-start&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Quick%20Start-Transformers-1677ff&quot; alt=&quot;Quick Start&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;https://github.com/inclusionAI/LLaDA3.0-Live/tree/HEAD/docs/cookbook&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Inference-Cookbook-7254d8&quot; alt=&quot;Inference Cookbook&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;a href=&quot;#bibtex&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Cite-BibTeX-b5212f&quot; alt=&quot;BibTeX&quot;&gt;&lt;/a&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;p align=&quot;center&quot;&gt;</p>
-<p>&lt;strong&gt;Inclusion AI&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;AntAfu&lt;/strong&gt; &amp;nbsp;·&amp;nbsp; &lt;strong&gt;Venus Team&lt;/strong&gt;&lt;br&gt;</p>
-<p>Ant Group</p>
-<p>&lt;/p&gt;</p>
-<p><strong>LLaDA3.0-Live</strong> is an open-source, full-duplex speech-to-speech model for Chinese and English. It listens while it speaks, so it can keep talking through a brief “mm-hmm” or pause when you interrupt. If an agent is searching in the background, you can say “Actually, check Friday instead” to update the request by voice.</p>
-<h2>✨ Highlights</h2>
-<ul>
-<li>🎙️ <strong>Full-duplex conversation.</strong> LLaDA3.0-Live scored <strong>94.3/100</strong> on the Artificial Analysis Intelligence Index Conversational Dynamics benchmark. On Full-Duplex-Bench v1.5, it stopped speaking <strong>600 ms</strong> after an interruption began and replied <strong>990 ms</strong> after it ended, on average.</li>
-<li>🤖 <strong>Asynchronous delegation.</strong> You can give <a href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus</a> new instructions by voice while it works on your desktop. LLaDA3.0-Live achieved up to <strong>53.0% Pass@1</strong> on [Full-Duplex-Bench v3](#full-duplex-benchmarks), the highest score among the open-source systems evaluated.</li>
-<li>⚡ **Self-speculative dec</li>
-</ul>]]></content:encoded>
-      <category>国内开源模型</category>
-      <category>蚂蚁百灵 InclusionAI</category>
-      <category>Hugging Face</category>
     </item>
     <item>
       <title>[蚂蚁百灵 InclusionAI] 开源项目：GroovaMusic</title>
